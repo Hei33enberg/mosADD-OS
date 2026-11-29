@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-11-29 — Web · Server
+
+**Signing in to mosADD in a new browser no longer stops your other devices from reading new encrypted messages.**
+
+- If your account has a vault, a browser where the vault is not unlocked yet can no longer replace the key your other devices use, so new encrypted messages keep arriving on them.
+- That browser starts receiving encrypted messages as soon as you unlock your vault there.
+- Accounts without a vault work as before.
+
+Released 22:45 UTC · `69ac37d0b` · https://mosadd.com/changelog#2026-11-29-2245
+
 ## 2026-11-29 — Web
 
 **The download buttons on mosadd.com point to the current apps and show their real size.**
