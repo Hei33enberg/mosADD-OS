@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-11-29 — Web
+
+**The download buttons on mosadd.com point to the current apps and show their real size.**
+
+- The Android button in the footer of the home page now downloads the current Android app, 2.1.4. Before, it pointed to an older file that was no longer there.
+- Download sizes on the install, pricing and help pages are now measured from the files themselves: Android 56.3 MB, Windows 148.4 MB.
+- The GitHub link in the footer opens the full list of releases, newest first, instead of a page that offered an older Android build.
+
+`463c0fca4` · https://mosadd.com/changelog#2026-11-29
+
 ## 2026-11-23 — Web
 
 **In the Android app, the mAYL header sits below the phone's status bar instead of under it.**
