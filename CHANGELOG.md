@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-11-23 — Web
+
+**In the Android app, the mAYL header sits below the phone's status bar instead of under it.**
+
+- On Android phones, mAYL's inbox, thread and single-mail views now start below the status bar, so the header and its buttons are fully visible and tappable.
+- mDM and mIRC already kept this space; mAYL now keeps the same space when it opens full screen.
+- The iPhone app and mosadd.com in a browser look exactly as before.
+
+Released 22:50 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-23-2250
+
 ## 2026-11-23 — Web · Server
 
 **Accounts that sign in with a PIN keep their message keys on the server, encrypted, so the keys are no longer stuck in one browser.**
