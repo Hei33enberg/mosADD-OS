@@ -35,9 +35,9 @@ const SURFACES: { file: string; re: RegExp; what: string }[] = [
   { file: "README.md", re: /^(\d+) tools in `@mosadd\/mcp`/m, what: "README tools section" },
   { file: "packages/mcp/server.json", re: /(\d+)\s+MCP tools/, what: "MCP registry manifest description" },
   // The npm-visible description — what `npm view @mosadd/mcp description` and the npmjs.com
-  // page show. Added 2026-07-30 (LINEAR-4813): it already said 73 but nothing enforced it.
+  // page show. Added 2026-07-30: it already said 73 but nothing enforced it.
   { file: "packages/mcp/package.json", re: /—\s*(\d+)\s+tools\s+—/, what: "package.json description" },
-  // Added 2026-08-01 (content-truth audit, LINEAR-5057 E-17): six surfaces the gate did
+  // Added 2026-08-01 (content-truth audit): six surfaces the gate did
   // not pin had silently drifted to 69/66/71/22/4 while TOOL_COUNT was 73. Every public
   // file that hand-types a total is now listed here — if you add a surface with a
   // number, add it to this array in the same PR.
@@ -46,7 +46,7 @@ const SURFACES: { file: string; re: RegExp; what: string }[] = [
   { file: "examples/README.md", re: /\*\*(\d+) live MCP tools across/, what: "examples README header" },
   { file: "packages/mcp/README.md", re: /One key, one server, (\d+) tools/, what: "@mosadd/mcp README intro" },
   { file: "packages/mcp/README.md", re: /\*\*(\d+) callable tools\*\* in total/, what: "@mosadd/mcp README breakdown" },
-  // Added 2026-09-04 (kanon 1.1 review, LINEAR-5870): three more public files hand-typed a total
+  // Added 2026-09-04 (docs review): three more public files hand-typed a total
   // and had sat at 77 through two bumps (82, 84) because nothing pinned them. Both realm llms.txt
   // lines are pinned separately — a single /(\d+) tools/ would only ever see the first.
   // The package's own number, 85 on 2026-09-29, pinned where a text describes @mosadd/mcp itself.
@@ -208,7 +208,7 @@ const MODULE_SURFACES: { file: string; what: string; re: (label: string) => RegE
     // "mDM (14) + mIRC (24) + … ; capabilities: mTALK (6) + mRAG (4) + …"
     re: (label) => new RegExp(`\\b${label}_?\\s*\\((\\d+)\\)\\s*[+=;]`),
   },
-  // Added 2026-09-04 (kanon 1.1 review, LINEAR-5870). Measured that day: examples/README.md had
+  // Added 2026-09-04 (docs review). Measured that day: examples/README.md had
   // its header bumped to 85 while its own addends still read mDM (14) / mRAG (4) / comms (4) — a
   // breakdown summing to 78 under a headline of 85, the exact shape this gate exists for. The
   // realm llms.txt and the Smithery copy carried mDM 14 / mIRC 24 / mRAG 4 from alpha.33.
