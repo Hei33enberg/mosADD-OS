@@ -42,7 +42,7 @@ function keyPair() {
 const sigs = (text, signers) =>
   signers.map((k) => ({ keyid: endpointsKeyId(k.pub), alg: 'ed25519', sig: sign(null, Buffer.from(text, 'utf8'), k.priv).toString('base64') }));
 
-/** Root-signed content, like infra/lenovo/endpoints-root.ts on the hub operator's machine. */
+/** Root-signed content, like the hub operator's signing tool. */
 function sealContent({ endpoints, online, root, version, issued = Date.now() - 60_000, ttlMs = 180 * DAY, nextRoot = null }) {
   const text = JSON.stringify({
     type: 'm0s-endpoints-content',
