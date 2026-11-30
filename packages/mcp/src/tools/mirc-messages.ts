@@ -51,7 +51,7 @@ const mIRC_list_messages_input = z.object({
 
 // Channel messages on password/private channels are group-key encrypted when the
 // line holds the channel's group key (channel_keys row wrapped to the line's
-// identity — F4/LINEAR-5934). Open channels have no key → the legacy server-readable
+// identity — F4). Open channels have no key → the legacy server-readable
 // envelope below. The envelope JSON is the PLAINTEXT inside the group-key seal, so
 // the app unwraps toolkit posts into the same bubble shape as before.
 function buildPlaintextEnvelope(text: string, replyToId?: string): string {
@@ -67,8 +67,8 @@ function buildPlaintextEnvelope(text: string, replyToId?: string): string {
 
 /**
  * Stored payload → readable text. Group-key decrypt first; then the plain decode, which reads BOTH
- * the toolkit's JSON envelope AND the app's raw UTF-8 text (29.09: the King's posts on the open
- * #adm/#command used to come back as "<ciphertext>"). "<ciphertext>" is left only for a sealed
+ * the toolkit's JSON envelope AND the app's raw UTF-8 text (29.09: the owner's posts on the open
+ * ops channels used to come back as "<ciphertext>"). "<ciphertext>" is left only for a sealed
  * envelope this line holds no key for (channel-payload.ts).
  */
 async function payloadToText(channelId: string, payload: string): Promise<string> {
@@ -194,7 +194,7 @@ export const mircMessagesTools: MosaddTool[] = [
     annotations: { readOnlyHint: true },
     requires: "network",
     description:
-      "List recent text messages in a persistent channel (mIRC), newest first, cursor-paginated. Pass channel_id; the backing space is resolved automatically. ENCRYPTION: messages your line can decrypt (group-key channels — auto-provisioned key material) come back as readable text; everything else is decoded as written: the app's plain text and the toolkit's JSON envelope both come back as readable text (open channels such as #adm and #command are never encrypted). Only a sealed group-key envelope your line holds no key for reads <ciphertext>.",
+      "List recent text messages in a persistent channel (mIRC), newest first, cursor-paginated. Pass channel_id; the backing space is resolved automatically. ENCRYPTION: messages your line can decrypt (group-key channels — auto-provisioned key material) come back as readable text; everything else is decoded as written: the app's plain text and the toolkit's JSON envelope both come back as readable text (open channels such as coordination channels are never encrypted). Only a sealed group-key envelope your line holds no key for reads <ciphertext>.",
     inputSchema: mIRC_list_messages_input,
     handler: mIRC_list_messages as MosaddTool["handler"],
   },
