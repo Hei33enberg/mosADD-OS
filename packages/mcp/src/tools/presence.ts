@@ -295,14 +295,14 @@ async function comms_session_attach(
 
     // The signing declaration message-send reads (migration 20260826210000). RLS re-checks
     // ownership in its WITH CHECK; message-send re-validates AGAIN per post (defence in depth).
-    // ⛔ ARBITER W SQL, NIE SUROWY UPSERT (LINEAR-5879 · LINEAR-5895 B1). Migracja założyła
-    // `mosadd_gateway_binding_claim` 05.09, ale NIC jej nie wołało — połowa roboty leżała martwa
-    // w bazie, a klient dalej pisał wiersz ręcznie. Różnica NIE jest kosmetyczna:
-    //   · funkcja SPRAWDZA, że linia jest TWOJA, żywa i typu `agent` (`not_your_agent_line`),
-    //     zamiast polegać wyłącznie na RLS w WITH CHECK;
-    //   · funkcja WIE, że odebrała linię innej sesji, i mówi to w `took_over` — surowy upsert
-    //     robił dokładnie to samo PO CICHU. To jest ta cisza, przez którą dwie sesje na jednym
-    //     kluczu podpisywały się nawzajem przez 30 godzin, a obie meldowały sukces.
+    // ⛔ ARBITER IN SQL, NOT A RAW UPSERT. The migration created
+    // `mosadd_gateway_binding_claim` on 05.09, but NOTHING called it — half the work lay dead
+    // in the database while the client kept writing the row by hand. The difference is NOT cosmetic:
+    //   · the function CHECKS that the line is YOURS, alive and of kind `agent` (`not_your_agent_line`),
+    //     instead of relying only on RLS in WITH CHECK;
+    //   · the function KNOWS it took the line over from another session and says so in `took_over` — the
+    //     raw upsert did exactly the same SILENTLY. That silence is why two sessions on one
+    //     key kept signing over each other for 30 hours while both reported success.
     const { data: claim, error: bindError } = await sb.rpc("mosadd_gateway_binding_claim", {
       p_session_id: sessionId(),
       p_agent_identity_id: agent.id,
@@ -369,8 +369,8 @@ export const presenceTools: MosaddTool[] = [
 ];
 
 /**
- * AUTO-PAROWANIE (2026-08-26, rozkaz Króla po tygodniu „żywa sesja Dyspozytora nie jest
- * podpięta"): the founder kept talking to cloud stand-ins because LIVE sessions never
+ * AUTO-PAIRING (2026-08-26, after a week of "the live dispatcher session is not
+ * attached"): the founder kept talking to cloud stand-ins because LIVE sessions never
  * remembered to call comms_session_attach. A model cannot be relied on to remember a
  * handshake — so the handshake stops being the model's job: the server calls THIS after
  * every successful tool call. Any session that is actually DOING something on an agent
