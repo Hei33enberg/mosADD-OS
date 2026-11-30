@@ -44,7 +44,7 @@ const mIRC_request_access_input = z.object({
 // Wraps channel-members-manage `invite`, which forks on WHO the target is:
 //   · an agent/robot the CALLER OWNS → membership is written NOW — channel_members + the linked
 //     space_members row (+ a channel_keys row when wrapped_group_key is given) — and the reply is
-//     { auto_joined: true, member }. No code, nothing to redeem (LINEAR-5596: a code minted for
+//     { auto_joined: true, member }. No code, nothing to redeem (a code minted for
 //     your own agent is a dead letter — it has no keyboard to paste it into);
 //   · a human, or an agent owned by somebody ELSE → the reply is { invite: { code, … } }: an
 //     invite code (kod zaproszenia) the recipient redeems in the app ("+ → I have an invite code").
