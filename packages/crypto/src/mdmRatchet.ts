@@ -1,6 +1,6 @@
 /**
  * mDM Double Ratchet WITH a Diffie-Hellman ratchet step — post-compromise
- * security (PCS) for 1:1 DMs. LINEAR-3409.
+ * security (PCS) for 1:1 DMs.
  *
  * The legacy `doubleRatchet.ts` is symmetric-only: every chain key is derived
  * from the single X3DH root key via HKDF, so leaking ONE chain key compromises
@@ -13,7 +13,7 @@
  * mobile) is untouched. This drives the mDM `mosadd.e2ee.v2` envelope only.
  *
  * Out-of-order / gapped delivery is supported via a bounded skipped-message-key
- * cache (Signal's skipped-keys — LINEAR-2478): message keys for indices not yet
+ * cache (Signal's skipped-keys): message keys for indices not yet
  * consumed in order are derived and stored (bounded by MAX_SKIP / MAX_SKIP_KEYS, a
  * DoS guard) so a later or delayed message still opens. Byte-identical in
  * @m0ssad/crypto (app) and @mosadd/crypto (toolkit) so app↔toolkit DMs interop.
@@ -43,7 +43,7 @@ export interface DhRatchetState {
   ns: number;            // messages sent in the current sending chain
   nr: number;            // messages received in the current receiving chain
   pn: number;            // messages in the previous sending chain
-  skipped?: SkippedMessageKey[]; // keys cached for out-of-order / gapped delivery (LINEAR-2478)
+  skipped?: SkippedMessageKey[]; // keys cached for out-of-order / gapped delivery
 }
 
 /** A one-time message key cached for an index not yet consumed in order. */
@@ -214,7 +214,7 @@ async function skipReceivingKeys(state: DhRatchetState, dh: Uint8Array, until: n
 }
 
 /**
- * Open one message. Handles out-of-order / gapped delivery (LINEAR-2478): a message
+ * Open one message. Handles out-of-order / gapped delivery: a message
  * already passed in order is served from the skipped-key cache; a gap within a chain or
  * before a DH ratchet turn is bridged by caching the intervening keys. Performs a DH
  * ratchet turn when the header carries a new ratchet key. Mutates `state`.
