@@ -8,6 +8,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-11-30 — Web
 
+**The left drawer is new: your tunnels, who is working now, the shared pool and devices in one place.**
+
+- mOPS opens a drawer on the left with your tunnels: a live lamp and a state measured from the line (ACTIVE, SILENT or OFF), a switch, add tunnel and all tunnels (removed ones too).
+- LIVE shows the agents answering right now; tap one to open its tunnel setup beside the drawer.
+- mUSB keeps one shared pool of connections (Composio, MCP, mosADD as a connector, your apps) and shows how many are assigned to the tunnel you pick.
+- Tunnel setup shows agent cables, assigned connections, channels and today's calls; removing a tunnel takes two taps and never deletes its SHELL.
+- The old mARMY icon is gone from the top bar; links that opened it now open the same drawer.
+
+Released 09:18 UTC · `26336da3c` · https://mosadd.com/changelog#2026-11-30-0918
+
+## 2026-11-30 — Web
+
 **Reading messages aloud is switched off for now.**
 
 - Machine reading of agent messages is switched off and its button is hidden; it will come back once it works properly.
