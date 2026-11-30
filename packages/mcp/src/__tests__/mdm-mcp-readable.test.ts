@@ -1,28 +1,28 @@
 /**
- * ZAMEK (27.09.2026, nastepstwo LINEAR-6089, POPRAWKA po niezaleznej weryfikacji toru mdm-brama):
- * wiadomosc wyslana przez mDM_send z MCP ma byc CZYTELNA u nadawcy i u odbiorcy — na KAZDYM
- * kluczu tej samej tozsamosci, nie tylko na tym, ktory ja wyslal — a aplikacja ma mowic PRAWDE,
- * gdy czegos pokazac nie moze.
+ * LOCK (27.09.2026, follow-up fix after independent verification of the mDM gateway path):
+ * a message sent by mDM_send from MCP must be READABLE for the sender and for the recipient — on EVERY
+ * key of the same identity, not only on the one that sent it — and the app must tell the TRUTH
+ * when it cannot show something.
  *
- * Co zmierzono 27.09:
- *   1. mDM_send przez brame rodzil NOWA tozsamosc co wywolanie (keystore w pamieci na zadanie HTTP).
- *   2. Pierwsza poprawka (alpha.53) dala tozsamosc stala per KLUCZ API i pozwolila linii agenta
- *      podmieniac pek w katalogu. Tozsamosc ma WIELE aktywnych kluczy (general@: 8, wszystkie
- *      uzywane w 3 dni; 7 z 17 agentow ma po kilka), wiec pek przeskakiwal miedzy tozsamosciami:
- *      kopia s1. otwierala sie tylko pod kluczem, ktory ja zapisal, a kopie r1. przestawaly sie
- *      otwierac u odbiorcy po nastepnej wysylce innym kluczem.
- *   3. alpha.53 pisala tez `txt` + s1. pod ziarnem z klucza API na kluczu CZLOWIEKA — aplikacja
- *      (mdmE2ee.ts readOwnMdmMessage) nie otwiera takiej kopii i podawala FALSZYWY powod
- *      („wyslane z innego urzadzenia" / „odblokuj tozsamosc") zamiast „wyslane przez MCP".
+ * What was measured on 27.09:
+ *   1. mDM_send through the gateway created a NEW identity on every call (in-memory keystore per HTTP request).
+ *   2. The first fix (alpha.53) gave a stable identity per API KEY and let an agent line
+ *      replace its bundle in the directory. An identity has MANY active keys (one agent identity: 8, all
+ *      used within 3 days; 7 of 17 agents have several), so the bundle jumped between identities:
+ *      the s1. copy opened only under the key that wrote it, and the r1. copies stopped
+ *      opening for the recipient after the next send with another key.
+ *   3. alpha.53 also wrote `txt` + s1. under the API-key seed on a PERSON's key — the app
+ *      (mdmE2ee.ts readOwnMdmMessage) does not open such a copy and gave a FALSE reason
+ *      ("sent from another device" / "unlock your identity") instead of "sent by MCP".
  *
- * Naprawa u zrodla = regula Krola (DECYZJE-KROLA 20.09 12:56Z „E2EE wewnetrzne = zero"): gdy
- * strona rozmowy jest linia agenta, DM idzie JAWNIE — tak samo robi aplikacja (peerIsAgent).
- * Jawny tekst czyta kazdy klucz linii i aplikacja odbiorcy na kazdym urzadzeniu; pek nie jest
- * potrzebny, wiec nie ma czego podmieniac. Czlowiek↔czlowiek zostaje E2EE, a MCP na kluczu
- * czlowieka NIE rusza jego peku z aplikacji, nie pisze kopii s1. i znakuje koperte `text`.
+ * Fix at the source = the owner's rule (20.09: no E2EE on internal conversations): when one
+ * side of the conversation is an agent line, the DM goes IN THE CLEAR — the app does the same (peerIsAgent).
+ * Plain text is readable by every key of the line and by the recipient's app on every device; no bundle is
+ * needed, so there is nothing to replace. Person↔person stays E2EE, and MCP on a person's
+ * key does NOT touch the bundle from their app, writes no s1. copy and marks the envelope `text`.
  *
- * Prawdziwa kryptografia (X3DH + Double Ratchet + AES-GCM + HKDF z @mosadd/crypto), zero atrap
- * szyfru. Kazde "zadanie" bramy = SWIEZY serwer z danym kluczem API — jak handler bramy.
+ * Real cryptography (X3DH + Double Ratchet + AES-GCM + HKDF from @mosadd/crypto), no fake
+ * ciphers. Every gateway "request" = a FRESH server with the given API key — like the gateway handler.
  */
 
 import { execFileSync } from "node:child_process";
@@ -179,9 +179,9 @@ async function appReadOwn(
 }
 
 const KEY_A = "mosadd_sk_live_0123456789abcdef0123456789abcdef";
-const KEY_B = "mosadd_sk_live_fedcba9876543210fedcba9876543210"; // druga, rownolegle aktywna, ta sama linia
-const LINE = "general-line-identity";
-const KING = "king-identity";
+const KEY_B = "mosadd_sk_live_fedcba9876543210fedcba9876543210"; // a second key, active in parallel, same line
+const LINE = "agent-line-identity";
+const OWNER = "owner-identity";
 const PEER = "peer-human-identity";
 
 type SendOut = {
@@ -194,11 +194,11 @@ type SendOut = {
 };
 type ListOut = { messages: Array<{ text: string; sender_identity_id: string; encrypted: boolean }> };
 
-describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplikacji (zamek 27.09)", () => {
-  it("KAT: tozsamosc z ziarna jest bit w bit ta, ktora wylicza aplikacja", async () => {
+describe("mDM_send from MCP — readable on every key, true reasons in the app (lock 27.09)", () => {
+  it("KAT: the identity derived from the seed is bit for bit the one the app derives", async () => {
     const seed = new Uint8Array(32).map((_, i) => i + 1);
     const m = await deriveOwnMaterialFromSeed(seed);
-    // policzone @noble/curves+hashes 2.0.1 z drzewa mosADD (tych samych, na ktorych stoi web)
+    // computed with @noble/curves+hashes 2.0.1 from the mosADD tree (the same ones the web client uses)
     expect(toBase64(m.identity.publicKey)).toBe("kGJhDa1OHhlUYRQ0ZgztQfIucOPLxkdOK2iBJpNEWEU=");
     expect(toBase64(m.signingIdentity.publicKey)).toBe("4XxF9XwcOS25C+G8oS/NGXor6ahKsOklnpq3JUQHfVY=");
     expect(toBase64(m.signedPrekey.pair.publicKey)).toBe("0/QU9p52caXSkyjLx/PH4C/9A/UzOZaPRecMtVBQj0Y=");
@@ -209,7 +209,7 @@ describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplik
     );
   });
 
-  it("dwa zadania bramy z tym samym kluczem = JEDNA tozsamosc (nie nowa co wywolanie)", async () => {
+  it("two gateway requests with the same key = ONE identity (not a new one per call)", async () => {
     const b = new Backend();
     const a = await gatewayRequest(b, LINE, KEY_A).providers.keys.getOwnMaterial();
     const c = await gatewayRequest(b, LINE, KEY_A).providers.keys.getOwnMaterial();
@@ -217,19 +217,19 @@ describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplik
     expect(toBase64(a.signedPrekey.pair.publicKey)).toBe(toBase64(c.signedPrekey.pair.publicKey));
   });
 
-  it("linia agenta, DWA klucze naprzemiennie: jawny txt, kazdy klucz czyta wszystko, Krol czyta w aplikacji, katalog nietkniety", async () => {
+  it("agent line, TWO keys alternating: plain txt, every key reads everything, the owner reads in the app, directory untouched", async () => {
     const b = new Backend();
     b.kinds.set(LINE, "agent");
-    await appOf(b, KING, 7);
+    await appOf(b, OWNER, 7);
 
-    const s1 = (await tool("mDM_send")({ to: KING, text: "meldunek z klucza A" }, gatewayRequest(b, LINE, KEY_A))) as SendOut;
-    const s2 = (await tool("mDM_send")({ to: KING, text: "meldunek z klucza B" }, gatewayRequest(b, LINE, KEY_B))) as SendOut;
-    const s3 = (await tool("mDM_send")({ to: KING, text: "znow klucz A" }, gatewayRequest(b, LINE, KEY_A))) as SendOut;
+    const s1 = (await tool("mDM_send")({ to: OWNER, text: "report from key A" }, gatewayRequest(b, LINE, KEY_A))) as SendOut;
+    const s2 = (await tool("mDM_send")({ to: OWNER, text: "report from key B" }, gatewayRequest(b, LINE, KEY_B))) as SendOut;
+    const s3 = (await tool("mDM_send")({ to: OWNER, text: "key A again" }, gatewayRequest(b, LINE, KEY_A))) as SendOut;
     for (const s of [s1, s2, s3]) {
       expect(s).toMatchObject({ encrypted: false, mode: "plaintext_agent_lane", sender_copy: true, recipient_copy: true, identity: "untouched" });
     }
 
-    // Katalog kluczy: ZERO zapisow — pek linii nie istnieje, wiec nie ma czego przestawiac.
+    // Key directory: ZERO writes — the line has no bundle, so there is nothing to switch.
     expect(b.publishes).toBe(0);
     expect(b.bundles.has(LINE)).toBe(false);
 
@@ -238,104 +238,104 @@ describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplik
       expect(row.selfPayload).toBeNull();
       expect(row.recipientSelfPayload).toBeNull();
     }
-    // Krol w aplikacji, na DOWOLNYM urzadzeniu: jawny tekst, bez kluczy i bez ratchetu.
-    expect(b.rows.map(appPlaintext)).toEqual(["meldunek z klucza A", "meldunek z klucza B", "znow klucz A"]);
+    // The owner in the app, on ANY device: plain text, no keys and no ratchet.
+    expect(b.rows.map(appPlaintext)).toEqual(["report from key A", "report from key B", "key A again"]);
 
-    // Nadawca: KAZDY klucz linii, swieze zadanie (pusta pamiec wyslanych), czyta WSZYSTKIE trzy.
+    // Sender: EVERY key of the line, fresh request (empty sent memory), reads ALL three.
     for (const k of [KEY_A, KEY_B]) {
-      const read = (await tool("mDM_list")({ contact_id: KING }, gatewayRequest(b, LINE, k))) as ListOut;
-      expect(read.messages.map((m) => m.text)).toEqual(["meldunek z klucza A", "meldunek z klucza B", "znow klucz A"]);
+      const read = (await tool("mDM_list")({ contact_id: OWNER }, gatewayRequest(b, LINE, k))) as ListOut;
+      expect(read.messages.map((m) => m.text)).toEqual(["report from key A", "report from key B", "key A again"]);
     }
   });
 
-  it("watek wlasny linii (dm:ja:ja): zapis kluczem A, odczyt kluczem B", async () => {
+  it("the line's own thread (dm:me:me): written with key A, read with key B", async () => {
     const b = new Backend();
     b.kinds.set(LINE, "agent");
-    await tool("mDM_send")({ to: LINE, text: "notatka do siebie" }, gatewayRequest(b, LINE, KEY_A));
+    await tool("mDM_send")({ to: LINE, text: "note to self" }, gatewayRequest(b, LINE, KEY_A));
     const row = b.rows.at(-1)!;
     expect(row.threadId).toBe(`dm:${LINE}:${LINE}`);
     expect(row.messageType).toBe("txt");
     const read = (await tool("mDM_list")({ contact_id: LINE }, gatewayRequest(b, LINE, KEY_B))) as ListOut;
-    expect(read.messages.map((m) => m.text)).toEqual(["notatka do siebie"]);
+    expect(read.messages.map((m) => m.text)).toEqual(["note to self"]);
     expect(b.publishes).toBe(0);
   });
 
-  it("czlowiek pisze przez MCP DO linii agenta: jawnie (jak peerIsAgent w aplikacji)", async () => {
+  it("a person writes through MCP TO an agent line: in the clear (like peerIsAgent in the app)", async () => {
     const b = new Backend();
     b.kinds.set(LINE, "agent");
-    await appOf(b, KING, 7);
-    const s = (await tool("mDM_send")({ to: LINE, text: "rozkaz" }, gatewayRequest(b, KING, KEY_A))) as SendOut;
+    await appOf(b, OWNER, 7);
+    const s = (await tool("mDM_send")({ to: LINE, text: "instruction" }, gatewayRequest(b, OWNER, KEY_A))) as SendOut;
     expect(s.mode).toBe("plaintext_agent_lane");
-    expect(appPlaintext(b.rows.at(-1)!)).toBe("rozkaz");
-    const lineRead = (await tool("mDM_list")({ contact_id: KING }, gatewayRequest(b, LINE, KEY_B))) as ListOut;
-    expect(lineRead.messages.map((m) => m.text)).toEqual(["rozkaz"]);
+    expect(appPlaintext(b.rows.at(-1)!)).toBe("instruction");
+    const lineRead = (await tool("mDM_list")({ contact_id: OWNER }, gatewayRequest(b, LINE, KEY_B))) as ListOut;
+    expect(lineRead.messages.map((m) => m.text)).toEqual(["instruction"]);
   });
 
-  it("klucz CZLOWIEKA do czlowieka: E2EE, pek z aplikacji nietkniety, bez s1., typ `text` — aplikacja mowi PRAWDZIWY powod", async () => {
+  it("a PERSON's key to a person: E2EE, app bundle untouched, no s1., type `text` — the app gives the TRUE reason", async () => {
     const b = new Backend();
-    const kingSeed = new Uint8Array(32).fill(7);
-    const kingApp = await appOf(b, KING, 7);
-    const kingBundle = toBase64(b.bundles.get(KING)!);
+    const ownerSeed = new Uint8Array(32).fill(7);
+    const ownerApp = await appOf(b, OWNER, 7);
+    const ownerBundle = toBase64(b.bundles.get(OWNER)!);
     const peerApp = await appOf(b, PEER, 5);
 
-    const s = (await tool("mDM_send")({ to: PEER, text: "tajne" }, gatewayRequest(b, KING, KEY_A))) as SendOut;
+    const s = (await tool("mDM_send")({ to: PEER, text: "secret" }, gatewayRequest(b, OWNER, KEY_A))) as SendOut;
     expect(s).toMatchObject({ encrypted: true, mode: "e2ee", identity: "foreign", sender_copy: false, recipient_copy: false });
     const row = b.rows.at(-1)!;
     expect(row.messageType).toBe("text");
     expect(row.selfPayload).toBeNull();
-    expect(appPlaintext(row)).not.toContain("tajne");
+    expect(appPlaintext(row)).not.toContain("secret");
     expect(b.publishes).toBe(0);
-    expect(toBase64(b.bundles.get(KING)!)).toBe(kingBundle);
+    expect(toBase64(b.bundles.get(OWNER)!)).toBe(ownerBundle);
 
-    // Odbiorca czyta przez ratchet (koperta niesie naglowek X3DH do JEGO peku z aplikacji).
-    expect(new TextDecoder().decode(await decryptFromPeer(peerApp, KING, row.payload))).toBe("tajne");
-    // Wlasciciel w aplikacji: tresci nie ma (MCP nie zna ziarna aplikacji) i powod jest PRAWDZIWY.
-    expect(await appReadOwn(kingSeed, kingApp, KING, row)).toEqual({ text: null, reason: "agent" });
+    // The recipient reads through the ratchet (the envelope carries an X3DH header to THEIR app bundle).
+    expect(new TextDecoder().decode(await decryptFromPeer(peerApp, OWNER, row.payload))).toBe("secret");
+    // The owner in the app: no content (MCP does not know the app seed) and the reason is TRUE.
+    expect(await appReadOwn(ownerSeed, ownerApp, OWNER, row)).toEqual({ text: null, reason: "agent" });
   });
 
-  // 29.09 (ZERO SZYFROWANIA, rozkaz Krola 28.09): notatka do siebie z MCP idzie JAWNIE — do 28.09
-  // byla koperta E2EE, ktora aplikacja otwierala kluczami z ziarna; teraz nie ma czego otwierac.
-  it("klucz czlowieka, notatka do siebie: jawny txt — aplikacja czyta goly tekst na kazdym urzadzeniu", async () => {
+  // 29.09 (owner decision 28.09: no encryption on agent-line conversations): a note to self from MCP goes IN THE CLEAR —
+  // until 28.09 it was an E2EE envelope the app opened with seed keys; now there is nothing to open.
+  it("a person's key, note to self: plain txt — the app reads bare text on every device", async () => {
     const b = new Backend();
-    await appOf(b, KING, 7);
-    const s = (await tool("mDM_send")({ to: KING, text: "do siebie z MCP" }, gatewayRequest(b, KING, KEY_A))) as SendOut;
+    await appOf(b, OWNER, 7);
+    const s = (await tool("mDM_send")({ to: OWNER, text: "note to self from MCP" }, gatewayRequest(b, OWNER, KEY_A))) as SendOut;
     expect(s).toMatchObject({ encrypted: false, mode: "plaintext_agent_lane", identity: "untouched" });
     const row = b.rows.at(-1)!;
     expect(row.messageType).toBe("txt");
     expect(row.selfPayload).toBeNull();
-    expect(appPlaintext(row)).toBe("do siebie z MCP");
+    expect(appPlaintext(row)).toBe("note to self from MCP");
     expect(b.publishes).toBe(0);
   });
 
-  it("czlowiek BEZ peku: MCP nie publikuje sam (ani mDM_send, ani autoPublishKeys); jawne mDM_publish_keys moze", async () => {
+  it("a person WITHOUT a bundle: MCP does not publish on its own (neither mDM_send nor autoPublishKeys); an explicit mDM_publish_keys may", async () => {
     const b = new Backend();
-    b.kinds.set(KING, "human");
+    b.kinds.set(OWNER, "human");
     await appOf(b, PEER, 5);
-    const s = (await tool("mDM_send")({ to: PEER, text: "x" }, gatewayRequest(b, KING, KEY_A))) as SendOut;
+    const s = (await tool("mDM_send")({ to: PEER, text: "x" }, gatewayRequest(b, OWNER, KEY_A))) as SendOut;
     expect(s.identity).toBe("absent");
-    expect(b.bundles.has(KING)).toBe(false);
+    expect(b.bundles.has(OWNER)).toBe(false);
 
-    createMosaddServer({ apiKey: KEY_A, autoPublishKeys: true, providers: { dm: new Lane(b, KING), voice: new InMemoryVoiceProvider(KING) } });
+    createMosaddServer({ apiKey: KEY_A, autoPublishKeys: true, providers: { dm: new Lane(b, OWNER), voice: new InMemoryVoiceProvider(OWNER) } });
     await new Promise((r) => setTimeout(r, 50));
-    expect(b.bundles.has(KING)).toBe(false);
+    expect(b.bundles.has(OWNER)).toBe(false);
     expect(b.publishes).toBe(0);
 
-    const p = (await tool("mDM_publish_keys")({}, gatewayRequest(b, KING, KEY_A))) as { published: boolean; identity: string };
+    const p = (await tool("mDM_publish_keys")({}, gatewayRequest(b, OWNER, KEY_A))) as { published: boolean; identity: string };
     expect(p).toMatchObject({ published: true, identity: "published" });
   });
 
-  it("jawne mDM_publish_keys na kluczu czlowieka NIE nadpisuje peku z aplikacji", async () => {
+  it("an explicit mDM_publish_keys on a person's key does NOT overwrite the app bundle", async () => {
     const b = new Backend();
-    await appOf(b, KING, 7);
-    const before = toBase64(b.bundles.get(KING)!);
-    const p = (await tool("mDM_publish_keys")({}, gatewayRequest(b, KING, KEY_A))) as { published: boolean; identity: string; note?: string };
+    await appOf(b, OWNER, 7);
+    const before = toBase64(b.bundles.get(OWNER)!);
+    const p = (await tool("mDM_publish_keys")({}, gatewayRequest(b, OWNER, KEY_A))) as { published: boolean; identity: string; note?: string };
     expect(p).toMatchObject({ published: false, identity: "foreign" });
     expect(p.note).toBeTruthy();
-    expect(toBase64(b.bundles.get(KING)!)).toBe(before);
+    expect(toBase64(b.bundles.get(OWNER)!)).toBe(before);
     expect(b.publishes).toBe(0);
   });
 
-  it("autoPublishKeys na linii agenta: zero zapisow w katalogu (zaden z jej kluczy nie przestawia peku)", async () => {
+  it("autoPublishKeys on an agent line: zero directory writes (none of its keys switches the bundle)", async () => {
     const b = new Backend();
     b.kinds.set(LINE, "agent");
     for (const k of [KEY_A, KEY_B]) {
@@ -346,31 +346,31 @@ describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplik
     expect(b.bundles.has(LINE)).toBe(false);
   });
 
-  it("stara koperta E2EE od Krola z kopia r1. (pek linii sprzed poprawki) dalej czytelna w bramie", async () => {
+  it("an old E2EE envelope from the owner with an r1. copy (line bundle from before the fix) is still readable in the gateway", async () => {
     const b = new Backend();
     b.kinds.set(LINE, "agent");
-    const king = await appOf(b, KING, 7);
-    // pek linii opublikowany przez alpha.53 z ziarna klucza A
+    const owner = await appOf(b, OWNER, 7);
+    // the line bundle published by alpha.53 from the seed of key A
     b.bundles.set(LINE, serializePublicBundle(await new SeededMdmKeyStore(await deriveMdmSeedFromSecret(KEY_A)).getOwnMaterial()));
-    const kingLane = new Lane(b, KING);
-    const lineBundle = (await fetchVerifiedBundle(kingLane, LINE))!;
-    const inner = new TextEncoder().encode("rozkaz od Krola");
-    await encryptForPeer(king, kingLane, LINE, new TextEncoder().encode("pierwsza"));
-    const env = await encryptForPeer(king, kingLane, LINE, inner);
-    await kingLane.send({
+    const ownerLane = new Lane(b, OWNER);
+    const lineBundle = (await fetchVerifiedBundle(ownerLane, LINE))!;
+    const inner = new TextEncoder().encode("instruction from the owner");
+    await encryptForPeer(owner, ownerLane, LINE, new TextEncoder().encode("first"));
+    const env = await encryptForPeer(owner, ownerLane, LINE, inner);
+    await ownerLane.send({
       to: LINE,
-      threadId: `dm:${[KING, LINE].sort().join(":")}`,
+      threadId: `dm:${[OWNER, LINE].sort().join(":")}`,
       payload: env,
       messageType: "txt",
-      recipientSelfPayload: await sealForPeerRecoverable(king, lineBundle, inner),
+      recipientSelfPayload: await sealForPeerRecoverable(owner, lineBundle, inner),
     });
-    const read = (await tool("mDM_list")({ contact_id: KING }, gatewayRequest(b, LINE, KEY_A))) as ListOut;
-    expect(read.messages.find((m) => m.sender_identity_id === KING)?.text).toBe("rozkaz od Krola");
+    const read = (await tool("mDM_list")({ contact_id: OWNER }, gatewayRequest(b, LINE, KEY_A))) as ListOut;
+    expect(read.messages.find((m) => m.sender_identity_id === OWNER)?.text).toBe("instruction from the owner");
   });
 
-  // Straznik rozjazdu z aplikacja: dwie reguly, na ktorych stoi ta poprawka, czytane ze zrodla
-  // aplikacji na origin/main repo mosADD (MOSADD_WEB_REPO albo C:/Projects/mosADD). Bez repo obok
-  // (np. CI bez siostrzanego drzewa) — pominiety, nie zielony na slepo.
+  // Drift guard against the app: the two rules this fix stands on, read from the app source
+  // on origin/main of the mosADD repo (MOSADD_WEB_REPO, else the default path below). Without that repo
+  // next to this one (e.g. CI without the sibling tree) the test is skipped, not blindly green.
   const webRepo = process.env.MOSADD_WEB_REPO ?? "C:/Projects/mosADD";
   const appSource = (path: string): string | null => {
     try {
@@ -381,7 +381,7 @@ describe("mDM_send z MCP — czytelne na kazdym kluczu, prawdziwe powody w aplik
   };
   const mdmE2ee = appSource("apps/web/src/lib/mdmE2ee.ts");
   const ircApi = appSource("apps/web/src/lib/ircApi.ts");
-  it.skipIf(!mdmE2ee || !ircApi)("kontrakt aplikacji: `text` = powod agent, s1. = kopia dla mnie, agent = jawnie", () => {
+  it.skipIf(!mdmE2ee || !ircApi)("app contract: `text` = reason agent, s1. = my own copy, agent = in the clear", () => {
     expect(mdmE2ee).toContain('reason: msg.message_type === "text" ? "agent" : "device"');
     expect(mdmE2ee).toContain("const kopiaDlaMnie = doSiebie || (!!msg.self_payload && msg.self_payload.startsWith(SELF_TAG));");
     expect(mdmE2ee).toContain('const SELF_TAG = "s1.";');
