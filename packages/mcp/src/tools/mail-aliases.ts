@@ -2,7 +2,7 @@
 // mail-aliases.ts — back-compat mp0st_* aliases for mAYL_* tools
 // =============================================================================
 // The mosADD re-arch (2026-06-27) renamed the email module from `mp0st` to
-// `mAYL` (LINEAR-3938 / 3985). The canonical tool names are mAYL_* — see
+// `mAYL`. The canonical tool names are mAYL_* — see
 // `tools/mail.ts`. THIS module exposes back-compat aliases so any agent already
 // wired to mp0st_send / mp0st_view / etc. KEEPS WORKING in this release.
 //
