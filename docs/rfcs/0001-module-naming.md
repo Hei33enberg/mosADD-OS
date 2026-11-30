@@ -3,7 +3,6 @@
 - **Status:** Accepted
 - **Date:** 2026-05-27
 - **Authors:** mosadd core team
-- **Tracking:** [LINEAR-2140](https://linear.app/ip-ra/issue/LINEAR-2140)
 
 ## Summary
 
