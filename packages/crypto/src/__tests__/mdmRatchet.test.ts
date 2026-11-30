@@ -22,7 +22,7 @@ async function pair(): Promise<{ alice: DhRatchetState; bob: DhRatchetState }> {
   return { alice, bob };
 }
 
-describe("mDM Double Ratchet (DH step / PCS — LINEAR-3409)", () => {
+describe("mDM Double Ratchet (DH step / PCS)", () => {
   it("delivers a single first message A→B", async () => {
     const { alice, bob } = await pair();
     const { header, ct } = await ratchetEncrypt(alice, enc("hello bob"));
@@ -80,7 +80,7 @@ describe("mDM Double Ratchet (DH step / PCS — LINEAR-3409)", () => {
     await expect(ratchetDecrypt(bob, m0.header, m1.ct)).rejects.toBeTruthy();
   });
 
-  it("out-of-order WITHIN a chain: msgs sent 0,1,2 delivered 2,0,1 all decrypt (LINEAR-2478)", async () => {
+  it("out-of-order WITHIN a chain: msgs sent 0,1,2 delivered 2,0,1 all decrypt", async () => {
     const { alice, bob } = await pair();
     const m0 = await ratchetEncrypt(alice, enc("m0"));
     const m1 = await ratchetEncrypt(alice, enc("m1"));
