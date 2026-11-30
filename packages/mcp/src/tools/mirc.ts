@@ -3,7 +3,7 @@
  *
  * IRC-style persistent channels (Discord/Slack semantics). Channels live forever
  * until deleted, members come and go. Ephemeral / no-account / single-action
- * channels are PRESETS of mIRC (planned: LINEAR-3523 — TTL `expires_at` +
+ * channels are PRESETS of mIRC (planned: TTL `expires_at` +
  * guest-link + voice), not a separate module. The killed mROOM is absorbed here.
  *
  * Phase 1 alpha: wired to the mosadd backend's `channel-manage` Edge Function (strangler-fig).
