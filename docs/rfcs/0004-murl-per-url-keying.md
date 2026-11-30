@@ -59,7 +59,7 @@ slug as `open` (auto-create) exactly as it does unknown domains today.
 RAK calls `mURL_read_channel` / `mURL_post` with the article's **canonical URL** (not the bare
 domain) → its own room. The relay just forwards the canonical URL as the `domain`/url arg + the
 reader's `from` nick. Seed-on-publish: agent posts the TL;DR to the article URL. No subdomain
-hack, no mIRC, no per-article id bookkeeping — the URL *is* the key. See LINEAR-4017.
+hack, no mIRC, no per-article id bookkeeping — the URL *is* the key.
 
 ## Non-goals / later
 - The drop-in `<script>` embed surface (`comms_embed_create` + `embed-keys` EF) stays undeployed —
