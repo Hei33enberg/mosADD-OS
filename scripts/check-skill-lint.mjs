@@ -205,7 +205,7 @@ try {
 /*
  * WHICH TREES THE HONESTY LINT WALKS.
  *
- * WIDENED 2026-07-30 (LINEAR-4838). This walk used to skip `apps` outright and collect only `.md`
+ * WIDENED 2026-07-30. This walk used to skip `apps` outright and collect only `.md`
  * files. Both exclusions pointed at the same blind spot, and it was the worst possible one: the
  * entire PUBLIC MARKETING SITE lives in `apps/dev/app/**` as `.tsx`, plus `apps/dev/public/llms.txt`
  * — the file we hand to language models. So the one tree with the widest audience was the one tree
