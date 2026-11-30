@@ -24,7 +24,7 @@ Becoming a maintainer:
 4. Nominated by an existing maintainer, ratified by the Sovereign
 
 ### The Sovereign (BDFL)
-**Hei33enberg (Joseph Matthew Damian White)** — founder. Holds the vision, the final word, and the trademark. See [MAINTAINERS.md](./MAINTAINERS.md) for areas and [REALM.md → Succession](./REALM.md#succession--absorption-proofing) for what happens if the Sovereign is ever absent or captured.
+**Hei33enberg (∆²²³Ra²²⁶Ra Inc.)** — founder. Holds the vision, the final word, and the trademark. See [MAINTAINERS.md](./MAINTAINERS.md) for areas and [REALM.md → Succession](./REALM.md#succession--absorption-proofing) for what happens if the Sovereign is ever absent or captured.
 
 ## Decision making
 
