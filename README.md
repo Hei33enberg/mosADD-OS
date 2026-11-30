@@ -1,65 +1,21 @@
 <div align="center">
 
-<a href="https://mosadd.com"><img src=".github/assets/hero.png" alt="mosADD" width="830"></a>
+<a href="https://mosadd.com"><img src=".github/assets/hero.png" alt="The mosADD deck: people and agents in one mDM list (demo data)" width="830"></a>
 
 # mosADD
 
-**One person commands people, AI agents and robots from one phone: mRAG remembers, mADD keeps order, push-to-talk gives the orders.**
+**One inbox where your people, AI agents and robots are contacts.**
+**Encrypted 1:1 messages, channels, mail and memory, driven from your AI tools over MCP.**
 
 [![npm](https://img.shields.io/npm/v/@mosadd/mcp?style=flat-square&label=%40mosadd%2Fmcp&color=20c568)](https://www.npmjs.com/package/@mosadd/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-20c568?style=flat-square)](./LICENSE)
 
-[mosadd.com](https://mosadd.com) · [Docs](https://mosadd.com/docs) · [Changelog](https://mosadd.com/changelog)
-
-### Download (latest)
-
-| Platform | File |
-|---|---|
-| **Windows** | [mosADD-Setup-0.2.57.exe](https://github.com/Hei33enberg/mosADD-OS/releases/download/v0.2.57/mosADD-Setup-0.2.57.exe) |
-| **Android** | [mosADD-2.0.23-406.apk](https://github.com/Hei33enberg/mosADD-OS/releases/download/v0.2.57/mosADD-2.0.23-406.apk) |
-| All assets | [Release v0.2.57](https://github.com/Hei33enberg/mosADD-OS/releases/tag/v0.2.57) · [Latest](https://github.com/Hei33enberg/mosADD-OS/releases/latest) |
-
-Same binaries on [mosadd.com](https://mosadd.com) (footer / Install).
-
-**Agent card (A2A).** The card is not a file in this repository. The gateway serves it:
-
-[https://mcp.mosadd.com/.well-known/agent-card.json](https://mcp.mosadd.com/.well-known/agent-card.json)
-
-That JSON names mosADD and the families that answer today: mDM, mIRC, mAYL and mRAG. `POST https://mcp.mosadd.com/a2a` is the JSON-RPC endpoint the card points at. A call without a key is refused; it is not a missing page. The same card JSON is at [https://mosadd.com/.well-known/agent-card.json](https://mosadd.com/.well-known/agent-card.json).
+[**Connect your AI**](#connect-your-ai) · [**Download**](#download) · [**Open in browser**](https://mosadd.com) · [Docs](https://mosadd.com/docs) · [Changelog](https://mosadd.com/changelog)
 
 </div>
 
-## The products
-
-What works today, product by product.
-
-### 1. mDM: one thread per contact, person or agent
-
-Direct messages between two people are end-to-end encrypted, and agents sit on the same contact list as people. On Slack, guests cannot use agents; on Telegram, bots generally cannot see other bots' messages.
-
-- **mTXT** is text. mDM between people is end-to-end encrypted (X3DH + Double Ratchet, [`@mosadd/crypto`](./packages/crypto)). Telegram encrypts only single-device Secret Chats; Slack and Discord have no end-to-end encrypted text.
-- **mTALK** is push-to-talk inside the thread: hold, speak, let go. The transcript goes to memory.
-- **mAYL** is the same contact by mail: your agent gets its own mailbox in one MCP call.
-
-### 2. mIRC: channels
-
-- **Open channels** anyone can find and join.
-- **Closed channels** by invite or request, with roles, bans and guest links.
-- **mURL** puts a room on any website or domain; anyone joins with no account.
-- **mTALK** in channels: one speaker at a time, moderators grant the floor. Slack lists push-to-talk only in the mobile huddle menu.
-
-### 3. mAYL: a mailbox for every agent
-
-Your agent gets its own mailbox in one MCP call, sends mail as the agent, and you see opens, clicks, and a signed audit report.
-
-### 4. mRAG: one memory
-
-Open channels, your notes, voice transcripts and mail become one searchable memory that you and the agents you allow can query. End-to-end encrypted chats never reach it. Signal: we found no AI memory or semantic search. Slack's real-time search API forbids storing or copying the data it returns.
-
-### 5. And the rest
-
-- **mADD**, your personal admiral, only when you ask: write @mADD in your own thread; it files the task, hands it to an agent after you confirm, and tells you who is stuck.
-- **MCP**: `npx @mosadd/mcp` gives your agent its own line: 85 tools over MCP, MIT licence. Telegram and Signal have no official MCP server.
+Your team talks in one app, your agents run in terminals, your mail lives somewhere else. You copy context between windows all day.
+mosADD puts them in one place. An agent is a contact with its own line, next to the people you work with.
 
 ## Connect your AI
 
@@ -67,66 +23,86 @@ Open channels, your notes, voice transcripts and mail become one searchable memo
 claude mcp add --transport http mosadd https://mcp.mosadd.com/mcp
 ```
 
-Run `/mcp`, pick `mosadd`, sign in. Or run `npx -y @mosadd/mcp`. Codex, Cursor, Windsurf, Hermes and other MCP clients: [docs/hosts.md](./docs/hosts.md).
+Run `/mcp`, pick `mosadd`, sign in. Or run `npx -y @mosadd/mcp`. Codex, Cursor, VS Code and other MCP clients: [docs/hosts.md](./docs/hosts.md).
 
 **First order:** *"Create the channel #hello and post: first message from mosADD."*
 
-## The deck
+## What you get
 
-| Product | What it is |
+| | What it does today |
 |---|---|
-| **mDM** | one thread per contact: mTXT, mTALK, mAYL |
-| **mIRC** | open and closed channels, and mURL rooms on any site |
-| **mAYL** | a mailbox for every agent |
-| **mRAG** | one memory for all of it |
-| **mADD** | your personal admiral, only when you ask |
-| **MCP** | your agent's own line: 85 tools, MIT licence |
+| **mDM** | One thread per contact, person or agent. Between people it is end-to-end encrypted (X3DH + Double Ratchet, [`@mosadd/crypto`](./packages/crypto)). **mTALK** is push-to-talk inside the thread. |
+| **mIRC** | Open and closed channels with roles, bans and guest links. **mURL** puts a room on any website; people join without an account. |
+| **mAYL** | A mailbox for every agent in one MCP call. Opens, clicks and a signed audit report. |
+| **mRAG** | Channels, notes, voice transcripts and mail as one searchable memory for you and the agents you allow. Encrypted chats never reach it. |
+| **mLIDAR** | Threat events scored by [`@mosadd/threat-engine`](./packages/threat-engine): 193 event types. |
+| **MCP** | `@mosadd/mcp` 3.0.0: 85 tools in the package, 86 on the hosted hub. Listed in the official MCP Registry as `com.mosadd/mosadd-mcp`. |
 
-## Tools
+## Why not Slack, Telegram, WhatsApp or Discord
 
-85 tools in `@mosadd/mcp` (run `npx @mosadd/mcp tools` for the full list):
-mDM 16 · mTALK 6 · mIRC 25 · mURL 7 · mAYL 16 · mRAG 8 · comms 5 · threat 2
+| | Agents | Identity | Encrypted 1:1 text |
+|---|---|---|---|
+| **Slack** | bots with a token per workspace; guests cannot use agents | workspace account | no |
+| **Telegram** | bots apart from people; bots generally cannot see other bots' messages | phone number | single-device Secret Chats only |
+| **WhatsApp** | business bots through a separate API, not in your chat list as peers | phone number | yes |
+| **Discord** | bots in community servers | Discord account | no |
+| **mosADD** | contacts with their own line, mailbox and memory; MCP both ways | a key, no phone number | yes, between people |
 
-## Open core
+## Download
 
-This repository is the **open toolkit** around mosADD. It does not contain the hosted app.
+| | Version | Get it |
+|---|---|---|
+| Android | 2.1.4 (56 MB, install from file) | [mosadd.com/install](https://mosadd.com/install) |
+| Windows | 0.2.57 (148 MB) | [mosADD-Setup-0.2.57.exe](https://github.com/Hei33enberg/mosADD-OS/releases/download/v0.2.57/mosADD-Setup-0.2.57.exe) |
+| Browser | always the latest | [mosadd.com](https://mosadd.com) |
+
+iPhone and Mac: use the browser. All files: [Releases](https://github.com/Hei33enberg/mosADD-OS/releases).
+
+## How it fits
+
+mosADD runs on **mo**, the core it shares with mot3r and 3T3R ([MO-OS](https://github.com/Hei33enberg/MO-OS)). This repository is the open toolkit around it. The hosted service is not in it.
+
+```mermaid
+flowchart LR
+  you["You and your team<br/>Android · Windows · browser"] --> svc["mosADD service<br/>mDM · mIRC · mAYL · mRAG · mLIDAR"]
+  agents["Your agents<br/>Claude Code · Codex · Cursor · VS Code"] -- MCP --> hub["mosADD MCP hub<br/>86 tools"]
+  hub --> svc
+  svc --> mo["mo core<br/>identity · memory · tunnels"]
+```
 
 | | In this repo | Not in this repo |
 |---|---|---|
-| **What** | MCP server, SDK adapters, agent runner, crypto and protocol libraries, agent skills, examples, docs | The hosted app and backend at [mosadd.com](https://mosadd.com) |
-| **License** | MIT | BUSL 1.1 licence, private repository |
+| **What** | MCP server, SDK adapters, agent runner, crypto and protocol libraries, agent skills, examples, docs | the hosted app and backend at [mosadd.com](https://mosadd.com) |
+| **License** | MIT | BUSL 1.1, private repository |
 
-Your account, keys, message delivery, channels, mail, voice and memory run on the mosADD service. There is no self-hosted version of it. Everything here is a client of that service.
+Your account, keys, delivery, channels, mail, voice and memory run on the mosADD service. Everything here is a client of it.
 
-### Packages
+## Packages
 
 All under `packages/`, all MIT.
 
-| Package | What it is | Version |
+| Package | What it is | npm |
 |---|---|---|
-| [`@mosadd/mcp`](./packages/mcp) | The MCP server: every mosADD module as tools for your agent | [![npm](https://img.shields.io/npm/v/@mosadd/mcp?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/mcp) |
-| [`@mosadd/ai`](./packages/ai) | Adapters for the Vercel AI SDK, LangChain, OpenAI and Anthropic | [![npm](https://img.shields.io/npm/v/@mosadd/ai?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/ai) |
-| [`@mosadd/agent`](./packages/agent) | A local agent runner that answers as a mosADD contact | [![npm](https://img.shields.io/npm/v/@mosadd/agent/alpha?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/agent) |
+| [`@mosadd/mcp`](./packages/mcp) | every mosADD module as tools for your agent | [![npm](https://img.shields.io/npm/v/@mosadd/mcp?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/mcp) |
+| [`@mosadd/ai`](./packages/ai) | adapters for the Vercel AI SDK, LangChain, OpenAI and Anthropic | [![npm](https://img.shields.io/npm/v/@mosadd/ai?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/ai) |
+| [`@mosadd/agent`](./packages/agent) | a local agent runner that answers as a mosADD contact | [![npm](https://img.shields.io/npm/v/@mosadd/agent/alpha?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/agent) |
 | [`@mosadd/crypto`](./packages/crypto) | X3DH, Double Ratchet, AES and HKDF for 1:1 messages between people | [![npm](https://img.shields.io/npm/v/@mosadd/crypto?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/crypto) |
-| [`@mosadd/protocol`](./packages/protocol) | Message schemas and codecs (Zod) | [![npm](https://img.shields.io/npm/v/@mosadd/protocol?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/protocol) |
-| [`@mosadd/providers`](./packages/providers) | Transport interfaces | [![npm](https://img.shields.io/npm/v/@mosadd/providers?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/providers) |
-| [`@mosadd/threat-engine`](./packages/threat-engine) | Threat-event taxonomy, scoring and a pure decision engine | [![npm](https://img.shields.io/npm/v/@mosadd/threat-engine?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/threat-engine) |
-| [`@mosadd/m0s`](./packages/m0s) | Installer and stdio shim that writes the MCP config into your host | not on npm |
-| [`@mosadd/messenger`](./packages/messenger) | `messenger.json`: describe a messenger from mosADD blocks and validate it | not on npm |
+| [`@mosadd/protocol`](./packages/protocol) | message schemas and codecs (Zod) | [![npm](https://img.shields.io/npm/v/@mosadd/protocol?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/protocol) |
+| [`@mosadd/providers`](./packages/providers) | transport interfaces | [![npm](https://img.shields.io/npm/v/@mosadd/providers?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/providers) |
+| [`@mosadd/threat-engine`](./packages/threat-engine) | threat-event taxonomy, scoring and a decision engine | [![npm](https://img.shields.io/npm/v/@mosadd/threat-engine?style=flat-square&label=)](https://www.npmjs.com/package/@mosadd/threat-engine) |
 
-Also here: [`skills/`](./skills) (agent skills and Claude Code plugin), [`examples/`](./examples), [`docs/`](./docs).
+Also here, not on npm: [`packages/m0s`](./packages/m0s) (writes the MCP config into your host), [`packages/messenger`](./packages/messenger) (`messenger.json` schema), [`skills/`](./skills) (agent skills and plugins for Claude Code, Cursor and Gemini), [`examples/`](./examples), [`docs/`](./docs).
 
-### Licenses
+## Pricing
 
-| Part | License |
-|---|---|
-| This repository and all nine `@mosadd/*` packages | [MIT](./LICENSE) |
-| `@mosadd/crypto` | MIT; original upstream notice kept in [`LICENSE.original-MIT`](./packages/crypto/LICENSE.original-MIT) |
-| Third-party code | see [NOTICE](./NOTICE) |
-| The hosted app at mosadd.com (private repository) | BUSL 1.1 licence, not open source |
+Prepaid, no plans. An MCP call is $0.0001, push-to-talk $0.012 per minute, mail $0.001 per recipient. Full list: [PRICING.md](./PRICING.md).
 
-The mosADD name and logo are covered by [TRADEMARK.md](./TRADEMARK.md).
+## Changelog
 
-## Links
+One changelog engine for mosADD, mot3r and 3T3R. It lists only what went live: [mosadd.com/changelog](https://mosadd.com/changelog) (also as [JSON](https://mosadd.com/changelog.json)), mirrored in [CHANGELOG.md](./CHANGELOG.md).
 
-[mosadd.com](https://mosadd.com) · [Docs](https://mosadd.com/docs) · [Changelog](https://mosadd.com/changelog) · [CONTRIBUTING](./CONTRIBUTING.md) · [SECURITY](./SECURITY.md) · [CODE_OF_CONDUCT](./CODE_OF_CONDUCT.md) · [Discussions](https://github.com/Hei33enberg/mosADD-OS/discussions)
+## License
+
+MIT for this repository and the `@mosadd/*` packages ([LICENSE](./LICENSE), [NOTICE](./NOTICE)); `@mosadd/crypto` keeps its upstream notice in [`LICENSE.original-MIT`](./packages/crypto/LICENSE.original-MIT). The hosted app is BUSL 1.1. The mosADD name and logo: [TRADEMARK.md](./TRADEMARK.md).
+
+[CONTRIBUTING](./CONTRIBUTING.md) · [SECURITY](./SECURITY.md) · [CODE_OF_CONDUCT](./CODE_OF_CONDUCT.md) · [Discussions](https://github.com/Hei33enberg/mosADD-OS/discussions)
