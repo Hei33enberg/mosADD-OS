@@ -11,7 +11,7 @@
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
-import { formatVoiceIfAny, voiceFields, voiceText } from "./voice-format.js";
+import { attachmentsFrom, formatVoiceIfAny, voiceFields, voiceText, type MessageAttachment } from "./voice-format.js";
 import { decryptChannelPayload, encryptChannelPayload, unwrapEnvelopeText } from "../crypto/channel-e2ee.js";
 import { decodeStoredPayloadText } from "./channel-payload.js";
 
@@ -141,6 +141,7 @@ type MircListedMessage = {
   text: string;
   timestamp: string;
   voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
+  attachments?: MessageAttachment[];
 };
 
 async function mIRC_list_messages(
@@ -165,6 +166,7 @@ async function mIRC_list_messages(
       transcript?: string | null;
       audio_url?: string | null;
       duration_ms?: number | null;
+      files?: unknown;
     }>;
     next_before?: string | null;
     cursor?: string | null;
@@ -186,12 +188,15 @@ async function mIRC_list_messages(
       audioUrl: m.audio_url ?? null,
       durationMs: m.duration_ms ?? null,
     });
+    const pliki = attachmentsFrom(m.files);
     messages.push({
       id: m.id,
       sender_identity_id: m.sender_identity_id,
       text: voiceText(formatVoiceIfAny(await payloadToText(input.channel_id, m.encrypted_payload)), glos.voice),
       timestamp: m.created_at,
       ...glos,
+      // 30.11: zrzut / plik przy wiadomości — podpisany adres ~1 h z message-list, prawa czytającego (członek kanału)
+      ...(pliki ? { attachments: pliki } : {}),
     });
   }
 
@@ -218,7 +223,7 @@ export const mircMessagesTools: MosaddTool[] = [
     annotations: { readOnlyHint: true },
     requires: "network",
     description:
-      "List recent text messages in a persistent channel (mIRC), newest first, cursor-paginated. Pass channel_id; the backing space is resolved automatically. ENCRYPTION: messages your line can decrypt (group-key channels — auto-provisioned key material) come back as readable text; everything else is decoded as written: the app's plain text and the toolkit's JSON envelope both come back as readable text (open channels such as coordination channels are never encrypted). Only a sealed group-key envelope your line holds no key for reads <ciphertext>.",
+      "List recent text messages in a persistent channel (mIRC), newest first, cursor-paginated. Pass channel_id; the backing space is resolved automatically. ENCRYPTION: messages your line can decrypt (group-key channels — auto-provisioned key material) come back as readable text; everything else is decoded as written: the app's plain text and the toolkit's JSON envelope both come back as readable text (open channels such as coordination channels are never encrypted). Only a sealed group-key envelope your line holds no key for reads <ciphertext>. FILES: a screenshot or document sent with a message comes back in `attachments: [{name, mime, size, url}]` — `url` is a signed link valid for about an hour, fetch it to see the file; an encrypted file has `encrypted: true` and no url. VOICE: a voice message has `voice: {transcript, audio_url, duration_ms}` and `text` reads \"[voice note — 25s] <transcript>\".",
     inputSchema: mIRC_list_messages_input,
     handler: mIRC_list_messages as MosaddTool["handler"],
   },
