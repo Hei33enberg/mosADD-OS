@@ -194,7 +194,7 @@ describe('pinned IP: direct addresses are dialled at the IP the signed list name
   it('pinFor: the ip of a list entry on the same host, else the IP of a sslip.io / nip.io name, else none', () => {
     const list = { endpoints: [{ url: 'https://node.hub.test/mcp', service: 'mcp', ip: '2a05:f480::1' }] };
     expect(pinFor('https://node.hub.test/.well-known/x', list)).toBe('2a05:f480::1');
-    expect(pinFor('https://64-177-66-61.sslip.io/mcp', null)).toBe('64.177.66.61');
+    expect(pinFor('https://203-0-113-7.sslip.io/mcp', null)).toBe('203.0.113.7');
     expect(pinFor('https://1-2-3-4.nip.io/', null)).toBe('1.2.3.4');
     expect(pinFor('https://mcp.mosadd.dev/mcp', list)).toBeNull();
   });
@@ -219,11 +219,11 @@ describe('pinned IP: direct addresses are dialled at the IP the signed list name
       };
       return req;
     };
-    const r = await pinnedFetch('https://64-177-66-61.sslip.io/mcp', { method: 'POST', headers: { authorization: 'Bearer k' }, body: '{}' }, '64.177.66.61', { requestImpl: fake });
+    const r = await pinnedFetch('https://203-0-113-7.sslip.io/mcp', { method: 'POST', headers: { authorization: 'Bearer k' }, body: '{}' }, '203.0.113.7', { requestImpl: fake });
     expect(await r.json()).toEqual({ ok: true });
-    expect(seen.url).toBe('https://64-177-66-61.sslip.io/mcp');
-    expect(seen.all).toEqual([{ address: '64.177.66.61', family: 4 }]);
-    expect(seen.one).toEqual({ address: '64.177.66.61', family: 4 });
+    expect(seen.url).toBe('https://203-0-113-7.sslip.io/mcp');
+    expect(seen.all).toEqual([{ address: '203.0.113.7', family: 4 }]);
+    expect(seen.one).toEqual({ address: '203.0.113.7', family: 4 });
     expect(seen.opts.headers['content-length']).toBe(2);
   });
 
