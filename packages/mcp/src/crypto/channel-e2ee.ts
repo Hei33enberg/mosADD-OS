@@ -1,5 +1,5 @@
 /**
- * Channel E2EE for MCP toolkit LINES (F4 / LINEAR-5934).
+ * Channel E2EE for MCP toolkit LINES (F4).
  *
  * The mosadd.com app encrypts text on password/private channels with a per-channel
  * group key (AES-256-GCM + HMAC-SHA256), wrapped for each member to the member's
