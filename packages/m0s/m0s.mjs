@@ -517,12 +517,11 @@ function runCli(bin, args, { quiet = false } = {}) {
  */
 export const ENDPOINTS_KEYS = Object.freeze(['c/5Gg1IBB8wDjnRyEOrPGfU8s3C6s5zz99Yfk7aVam8=']);
 export const ENDPOINTS_PATH = '/.well-known/m0s-endpoints.json';
-/** Where to ask for the list before one is cached: the hub's names and its nodes' direct names (Tel Aviv, Mumbai). */
+/** Where to ask for the list before one is cached: the hub's names on two domains. */
 export const ENDPOINTS_BOOTSTRAP = Object.freeze([
   'https://api.mosadd.dev',
   'https://mcp.mosadd.dev',
-  'https://64-177-66-61.sslip.io',
-  'https://65-20-86-3.sslip.io',
+  'https://mcp.mosadd.com',
 ]);
 export const ENDPOINTS_REFRESH_MS = 5 * 60_000;
 const LIST_SERVICES = new Set(['api', 'mcp', 'hub']);
@@ -595,7 +594,7 @@ function checkVersion(version, issuedAt, expiresAt, prefix, bad) {
   if (version > Math.floor(iss / 1000) + BUCKET_S) throw new EndpointsError(`${prefix}version_ahead`);
 }
 
-/** The IP written into a sslip.io / nip.io name (64-177-66-61.sslip.io -> 64.177.66.61), else null. */
+/** The IP written into a sslip.io / nip.io name (1-2-3-4.sslip.io -> 1.2.3.4), else null. */
 export function ipFromName(hostname) {
   const m = /^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})\.(?:sslip|nip)\.io$/i.exec(String(hostname));
   if (!m) return null;
