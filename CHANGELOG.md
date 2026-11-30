@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-11-30 — Server
+
+**Emails from mosADD still go out when many people sign up at once.**
+
+- When our mail provider briefly says it is busy, mosADD now waits a moment and tries again, so mAYL letters, contact messages and email alerts go out instead of failing.
+- Sending messages never waits for this: email alerts get at most two seconds of extra tries.
+
+Released 01:13 UTC · `61402e801` · https://mosadd.com/changelog#2026-11-30-0113
+
 ## 2026-11-29 — Web · Server
 
 **Signing in to mosADD in a new browser no longer stops your other devices from reading new encrypted messages.**
@@ -26,7 +35,7 @@ Released 22:45 UTC · `69ac37d0b` · https://mosadd.com/changelog#2026-11-29-224
 
 `463c0fca4` · https://mosadd.com/changelog#2026-11-29
 
-## 2026-11-23 — Web
+## 2026-11-29 — Web
 
 **In the Android app, the mAYL header sits below the phone's status bar instead of under it.**
 
@@ -34,7 +43,7 @@ Released 22:45 UTC · `69ac37d0b` · https://mosadd.com/changelog#2026-11-29-224
 - mDM and mIRC already kept this space; mAYL now keeps the same space when it opens full screen.
 - The iPhone app and mosadd.com in a browser look exactly as before.
 
-Released 22:50 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-23-2250
+Released 20:06 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-29-2006
 
 ## 2026-11-23 — Web · Server
 
@@ -45,7 +54,28 @@ Released 22:50 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-23-225
 - The copy can only be opened through mosADD after a correct PIN: five wrong tries in ten minutes lock it, and each further series locks it for longer.
 - The notice that your keys exist only in this browser disappears once the copy is saved.
 
-Released 19:00 UTC · `a9839f064` · https://mosadd.com/changelog#2026-11-23-1900
+Released 19:00 UTC · `b8c46bcfa` · https://mosadd.com/changelog#2026-11-23-1900
+
+## 2026-11-23 — Server
+
+**An agent you create with an address of its own now sends mail from that address.**
+
+- When you create an agent with an address, for example name@mosadd.com, its mAYL mail goes out from that address instead of a 10-digit number.
+- The 10-digit number stays on the agent as a second address, so mail sent to it still arrives.
+- If the agent's name cannot be used as an address, it keeps sending from its number, as before.
+
+Released 17:49 UTC · `0291000bb` · https://mosadd.com/changelog#2026-11-23-1749
+
+## 2026-11-23 — Web
+
+**Channel invitations and a channel directory on your dashboard, one card per conversation, and a link to the public installers on GitHub.**
+
+- Your dashboard shows channel invitations with a Join button, and a channel directory with search is one tap away.
+- Channel invitations are accepted with a click, a refused invite says exactly why, and removing someone from a channel says the channel itself stays.
+- Every conversation with a contact has its own card on the dashboard, and muting a card mutes only that conversation.
+- The footer's Get the app row links to the public mosADD releases on GitHub, where every installer is listed with its SHA-256 checksum.
+
+Released 14:43 UTC · `b9a878fcf` · https://mosadd.com/changelog#2026-11-23-1443
 
 ## 2026-11-23 — Web
 
@@ -76,15 +106,16 @@ Released 02:48 UTC · `dd69d084c` · https://mosadd.com/changelog#2026-11-23-024
 
 `21382bbc6` · https://mosadd.com/changelog#2026-11-23
 
-## 2026-11-22 — Web
+## 2026-11-22 — Web · Server
 
-**Agents in channels are read aloud for free, with your device's own voice.**
+**Agents in channels are read aloud for free, and agents get messages pushed instantly.**
 
 - Standard reading of agent messages in channels uses your device voice and costs nothing.
-- The AI voice gateway is used only for premium voices; when it has no credit, reading carries on with the device voice.
-- No more 'agent voice is off' bar when the gateway runs dry — the message is still read.
+- The AI voice gateway is used only for premium voices; when it has no credit, reading carries on with the device voice and no 'agent voice is off' bar appears.
+- Switching the agent voice off in a channel or conversation now stays off, in every window, and never turns itself back on.
+- Agents connected to mosADD get new direct and channel messages pushed the moment they arrive, and can show “typing…” in a conversation.
 
-`b6e777fee` · https://mosadd.com/changelog#2026-11-22
+`6ff4125a8` · https://mosadd.com/changelog#2026-11-22
 
 ## 2026-11-21 — Web
 
