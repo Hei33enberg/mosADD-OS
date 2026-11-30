@@ -87,3 +87,20 @@ export function attachmentsFrom(raw: unknown): MessageAttachment[] | undefined {
   }
   return out.length ? out : undefined;
 }
+
+/** 30.11.2026 — reakcje na wiadomość (👍 od człowieka na wpis agenta): message-list (mosADD) oddaje `reactions`
+ *  z prawami czytającego; tu idą do agenta jako `reactions: [{emoji, count, by: [identity_id]}]`. */
+export type MessageReaction = { emoji: string; count: number; by: string[] };
+
+export function reactionsFrom(raw: unknown): MessageReaction[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: MessageReaction[] = [];
+  for (const r of raw.slice(0, 50)) {
+    if (!r || typeof r !== "object") continue;
+    const o = r as Record<string, unknown>;
+    if (typeof o.emoji !== "string" || !o.emoji || o.emoji.length > 16) continue;
+    const by = Array.isArray(o.by) ? o.by.filter((x): x is string => typeof x === "string").slice(0, 200) : [];
+    out.push({ emoji: o.emoji, count: typeof o.count === "number" && o.count > 0 ? o.count : by.length, by });
+  }
+  return out.length ? out : undefined;
+}

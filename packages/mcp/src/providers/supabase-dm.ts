@@ -20,7 +20,7 @@ import type {
   DmMessage,
 } from "@mosadd/providers";
 import { getSupabase, invokeFunction, readSupabaseEnv } from "./supabase.js";
-import { attachmentsFrom, type MessageAttachment } from "../tools/voice-format.js";
+import { attachmentsFrom, reactionsFrom, type MessageAttachment, type MessageReaction } from "../tools/voice-format.js";
 
 const PROTOCOL_VERSION = "mosadd.chat.v1";
 
@@ -69,6 +69,8 @@ export interface DmMessageExt extends DmMessage {
   durationMs?: number | null;
   /** 30.11: pliki wiadomości z message-list (fileEnrich.ts w mosADD) — podpisany adres, prawa czytającego. */
   files?: MessageAttachment[];
+  /** 30.11: reakcje z message-list (reactionEnrich.ts w mosADD) — prawa czytającego. */
+  reactions?: MessageReaction[];
 }
 
 export class SupabaseDmProvider implements DmProvider {
@@ -182,6 +184,7 @@ export class SupabaseDmProvider implements DmProvider {
         audio_url?: string | null;
         duration_ms?: number | null;
         files?: unknown;
+        reactions?: unknown;
       }>;
       cursor?: string | null;
       has_more?: boolean;
@@ -209,6 +212,7 @@ export class SupabaseDmProvider implements DmProvider {
         audioUrl: m.audio_url ?? null,
         durationMs: m.duration_ms ?? null,
         files: attachmentsFrom(m.files),
+        reactions: reactionsFrom(m.reactions),
       })),
       // history mode (`before`) returns `next_before`; incremental (`since`) returns `cursor`+`has_more`.
       nextCursor: data?.next_before ?? (data?.has_more ? (data?.cursor ?? null) : null),

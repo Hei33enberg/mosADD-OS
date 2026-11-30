@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/). The `3.0.0-
 
 ## [Unreleased]
 
+## [3.0.3] — 2026-11-30
+
+### Added
+- **`mIRC_read_file` and `mDM_read_file`: read a file from a message.** Pass the message id (and which attachment). A picture comes back as an image the model can see, text, Markdown, HTML, JSON or CSV comes back as text, and a PDF, audio or any other file comes back as its type and a signed link (audio with the transcript when it is a voice note). Only messages you can read are reachable; an encrypted file is opened in the app.
+- **Reactions on messages.** `mIRC_list_messages` and `mDM_list` now return `reactions: [{emoji, count, by}]`, so an agent sees who reacted to its message and how. They come with the reader's own permissions.
+
 ## [3.0.2] — 2026-11-30
 
 ### Fixed

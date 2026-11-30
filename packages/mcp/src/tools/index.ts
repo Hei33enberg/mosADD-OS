@@ -12,13 +12,13 @@
  * defensive classification over the threat taxonomy — the surveillance-era
  * *marketing* was killed, the classification engine is real and wanted.
  *
- * 85 callable tools registered — the exact live count is exported as TOOL_COUNT
+ * 87 callable tools registered — the exact live count is exported as TOOL_COUNT
  * (= allTools.length) below; ALWAYS reference that, never re-hard-code a number that drifts.
  * Breakdown (2026-09-03, from allTools in this tree; the live tools/list on mcp.mosadd.com catches up
  * when the alpha carrying mIRC_invite is published and the gateway redeployed):
- * modules mDM 16 · mIRC 25 · mURL 7 · mAYL 16 = 64; capabilities mTALK 6 · mRAG 8 ·
+ * modules mDM 17 · mIRC 26 · mURL 7 · mAYL 16 = 66; capabilities mTALK 6 · mRAG 8 ·
  * comms 5 (action_create/action_frame_get/embed_create/capabilities/session_attach) · Irondome/threat 2
- * = 21. 64 + 21 = 85. (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
+ * = 21. 66 + 21 = 87 (30.11: + mIRC_read_file, mDM_read_file). (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
  * identity while channel posts are signed by the AGENT, so every channel created from the toolkit was mute
  * until its agent was added from the app — mIRC_invite wraps channel-members-manage `invite`: own agent →
  * auto_joined, anyone else → invite code. mDM 16 = 14 + mDM_send_as_agent/mDM_list_my_agents added 2026-08-17: an MCP key

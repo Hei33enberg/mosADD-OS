@@ -16,7 +16,8 @@
 
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
-import { formatVoiceIfAny, voiceFields, voiceText, type MessageAttachment } from "./voice-format.js";
+import { formatVoiceIfAny, voiceFields, voiceText, type MessageAttachment, type MessageReaction } from "./voice-format.js";
+import { readAttachment } from "./file-read.js";
 import { invokeFunction, getSupabase, readSupabaseEnv } from "../providers/supabase.js";
 import {
   encryptForPeer,
@@ -75,6 +76,13 @@ const mDM_list_input = z.object({
   thread_label: ThreadSuffix.optional(),
   limit: z.number().int().min(1).max(200).default(50).optional(),
   cursor: z.string().optional().describe("Opaque pagination cursor from a previous response."),
+});
+
+const mDM_read_file_input = z.object({
+  contact_id: ContactRef.describe("Identity id of the contact the conversation is with."),
+  message_id: z.string().min(1).max(64).describe("Id of the message that carries the file (from mDM_list)."),
+  index: z.number().int().min(0).max(19).default(0).optional().describe("Which attachment of that message (0 = the first)."),
+  thread_label: ThreadSuffix.optional(),
 });
 
 const mDM_list_contacts_input = z.object({
@@ -404,6 +412,7 @@ async function mDM_list(
     encrypted: boolean;
     voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
     attachments?: MessageAttachment[];
+    reactions?: MessageReaction[];
   }>;
   next_cursor: string | null;
   threads: string[];
@@ -439,6 +448,8 @@ async function mDM_list(
         ...voiceFields(m),
         // 30.11: pliki (zrzut, dokument) z podpisanym adresem ~1 h — prawa czytającego (strona rozmowy)
         ...(m.files?.length ? { attachments: m.files } : {}),
+        // 30.11: reakcje (👍 na wpis) — prawa czytającego
+        ...(m.reactions?.length ? { reactions: m.reactions } : {}),
       };
       // Legacy plaintext envelope (deprecated path) — unpack directly.
       if (!isE2eeEnvelope(m.payload)) {
@@ -488,6 +499,16 @@ async function mDM_list(
     next_cursor: result.nextCursor,
     threads: [threadId],
   };
+}
+
+/** 30.11.2026 — read a file from a direct message: picture as an image for the model, text as text (file-read.ts). */
+async function mDM_read_file(input: z.infer<typeof mDM_read_file_input>, ctx: MosaddToolContext): Promise<Record<string, unknown>> {
+  const { messages } = await mDM_list({ contact_id: input.contact_id, thread_label: input.thread_label, limit: 200 }, ctx);
+  const m = messages.find((x) => x.id === input.message_id);
+  if (!m) throw new Error(`Message ${input.message_id} is not among the last 200 messages of this conversation.`);
+  const att = m.attachments?.[input.index ?? 0];
+  if (!att) throw new Error(`Message ${input.message_id} has no attachment #${input.index ?? 0} (it has ${m.attachments?.length ?? 0}).`);
+  return readAttachment(att, { transcript: m.voice?.transcript ?? null });
 }
 
 async function mDM_list_contacts(
@@ -665,6 +686,16 @@ export const mdmTools: MosaddTool[] = [
       "List recent direct messages with a specific contact. Pass contact_id as the identity_id from mDM_list_contacts. Decrypts end-to-end-encrypted messages from the contact automatically; legacy plaintext messages are shown as-is. Optionally filter to a single thread_label. FILES: a screenshot or document in the conversation comes back in `attachments: [{name, mime, size, url}]` — `url` is a signed link valid for about an hour, fetch it to see the file; an encrypted file has `encrypted: true` and no url. VOICE: a voice message has `voice: {transcript, audio_url, duration_ms}` and `text` reads \"[voice note — 25s] <transcript>\".",
     inputSchema: mDM_list_input,
     handler: mDM_list as MosaddTool["handler"],
+  },
+  {
+    name: "mDM_read_file",
+    title: "Read a file from a direct message",
+    annotations: { readOnlyHint: true },
+    requires: "network",
+    description:
+      "Read a file attached to a direct message: pass contact_id, message_id (from mDM_list) and index (0 = first attachment). A picture (PNG, JPEG, GIF, WebP up to 5 MB) comes back as an image you can see; text, Markdown, HTML, JSON, CSV and similar come back as text (up to 200 000 characters); a PDF or any other file comes back as its type and a signed link valid for about an hour; audio comes back as its link plus the transcript when it is a voice note. An encrypted file has to be opened in the app. Looks through the last 200 messages of the conversation.",
+    inputSchema: mDM_read_file_input,
+    handler: mDM_read_file as MosaddTool["handler"],
   },
   {
     name: "mDM_respond_request",
