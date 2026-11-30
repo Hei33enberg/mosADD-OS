@@ -2,11 +2,16 @@
 
 Two lists, and they are not the same:
 
-- **`@mosadd/mcp`** defines the tools of every mosADD module. Its total and the count per module are pinned by a
-  test (`packages/mcp/src/__tests__/tool-count-consistency.test.ts`) and stated in the [README](../README.md#tools).
+- **`@mosadd/mcp`** defines the tools of every mosADD module. Its total and the count per module are stated in
+  [the package](#the-package) below and pinned by a test (`packages/mcp/src/__tests__/tool-count-consistency.test.ts`).
   One line per tool: [packages/mcp/README.md](../packages/mcp/README.md).
 - **The hosted endpoint** `https://mcp.mosadd.com/mcp` serves every tool in `@mosadd/mcp` and tools of its own. Its
   list is whatever `tools/list` returns to you, and it changes without a release of this repository.
+
+## The package
+
+85 tools in `@mosadd/mcp` (run `npx @mosadd/mcp tools` for the full list):
+mDM 16 · mTALK 6 · mIRC 25 · mURL 7 · mAYL 16 · mRAG 8 · comms 5 · threat 2
 
 ## Asking the endpoint
 

@@ -32,7 +32,10 @@ const SURFACES: { file: string; re: RegExp; what: string }[] = [
   // green badge is the most confident-looking lie a repo can tell.
   // README rewritten 2026-09-29 (m.0S truth pass): the badge, the @alpha quickstart line and the long module
   // table are gone; the two sentences that carry the total are pinned instead.
-  { file: "README.md", re: /^(\d+) tools in `@mosadd\/mcp`/m, what: "README tools section" },
+  // 2026-11-30: README rewritten again for the world (95e033e) and kept short — it carries NO tool count and points
+  // at docs/tools.md, which is now the one place the package total and the per-module line live (pinned here and in
+  // MODULE_SURFACES). The README itself is held number-free by the test "README states no tool count" below.
+  { file: "docs/tools.md", re: /^(\d+) tools in `@mosadd\/mcp`/m, what: "docs/tools.md package section" },
   { file: "packages/mcp/server.json", re: /(\d+)\s+MCP tools/, what: "MCP registry manifest description" },
   // The npm-visible description — what `npm view @mosadd/mcp description` and the npmjs.com
   // page show. Added 2026-07-30: it already said 73 but nothing enforced it.
@@ -144,6 +147,14 @@ describe("hub tool count (texts about https://mcp.mosadd.dev/mcp)", () => {
     });
   }
 
+  // 2026-11-30: the README is the face of the project and stays short — no tool count of ANY kind (package or hub),
+  // because every number there drifted the day a tool shipped. It links docs/tools.md, where the counts live.
+  it("README states no tool count and links docs/tools.md", () => {
+    const readme = readFileSync(resolve(repoRoot, "README.md"), "utf8");
+    expect(readme.split(/\r?\n/).filter((l) => FIXED_COUNT.test(l)), "README.md states a tool count — move it to docs/tools.md").toEqual([]);
+    expect(readme).toContain("docs/tools.md");
+  });
+
   it("the gate fires: a text that says '88 tools' for the endpoint is caught, one about @mosadd/mcp is not", () => {
     expect(fixedHubCounts("m.0S is a hosted MCP endpoint with 88 tools.")).toHaveLength(1);
     expect(fixedHubCounts("The hub lists **88 MCP tools** today.")).toHaveLength(1);
@@ -219,8 +230,8 @@ const MODULE_SURFACES: { file: string; what: string; re: (label: string) => RegE
     re: (label) => new RegExp(`\\*\\*${label}\\*\\*\\s*\\((\\d+)\\)`),
   },
   {
-    file: "README.md",
-    what: "README tools line",
+    file: "docs/tools.md",
+    what: "docs/tools.md package line",
     // "mDM 16 · mIRC 25 · mURL 7 · mAYL 16 · mTALK 6 · mRAG 8 · comms 5 · threat 2"
     re: (label) => new RegExp(`\\b${label} (\\d+) ·`),
   },
