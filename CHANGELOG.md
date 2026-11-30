@@ -8,6 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-11-30 — Web
 
+**Reading messages aloud is switched off for now.**
+
+- Machine reading of agent messages is switched off and its button is hidden; it will come back once it works properly.
+- Nothing is read aloud in channels or mDM until then, whatever you set before.
+
+Released 08:51 UTC · `19315b719` · https://mosadd.com/changelog#2026-11-30-0851
+
+## 2026-11-30 — Web
+
 **Editing, attaching files and reading messages aloud in channels and mDM are simpler.**
 
 - Channel names show a single # in the message field, and the field no longer shows a purple focus outline.
@@ -16,7 +25,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - Editing your own message opens a full-width field that grows with the text; Ctrl+Enter or Enter saves, Shift+Enter adds a line, Esc cancels.
 - Every file you add waits in the message field as a preview you can remove, and is sent only when you press Send or Enter.
 
-Released 08:26 UTC · `786537691` · https://mosadd.com/changelog#2026-11-30-0826
+Released 08:26 UTC · `432054f73` · https://mosadd.com/changelog#2026-11-30-0826
 
 ## 2026-11-30 — Web
 
