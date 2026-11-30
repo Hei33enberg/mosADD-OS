@@ -22,7 +22,7 @@ export const BANNED = [
   { re: /\bno logs\b/i, why: `"no logs" - we don't claim that`, sample: 'We keep no logs.' },
   { re: /we can never be compelled/i, why: `false legal absolute`, sample: 'We can never be compelled to hand over data.' },
 
-  // mLIDAR / threat-detection over-claims (LINEAR-4838, 2026-07-14 audit): the taxonomy describes 193 event
+  // mLIDAR / threat-detection over-claims (2026-07-14 audit): the taxonomy describes 193 event
   // types, collectors emit 20; public indicator lists cannot detect live Pegasus; mLIDAR uploads detections
   // and is a 60-second poll while the desktop app is open.
   { re: /(only|first) (messenger|app|product)[^.]{0,40}detects?/i, why: `superlative detection claim - we are not the only or first anything here`, sample: 'The only messenger that detects spyware.' },
