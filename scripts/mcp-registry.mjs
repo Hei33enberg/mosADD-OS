@@ -20,7 +20,7 @@
 //   - message = the RFC3339 timestamp string (UTC, whole seconds), signed with Ed25519, signature sent as hex;
 //   - the registry refuses a timestamp more than 15 s away from its own clock. This script never trusts the local
 //     clock blindly: it reads the registry's Date header and signs the registry's time when the two differ by > 2 s
-//     (the HP machine drifted 21 s on 2026-09-04 and the login was refused);
+//     (a publishing machine drifted 21 s on 2026-09-04 and the login was refused);
 //   - DNS proof: TXT "v=MCPv1; k=ed25519; p=<base64>" at the APEX (not _mcp-auth.<domain>); a login for mosadd.com
 //     may publish com.mosadd/* and com.mosadd.*/*.
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign, verify } from 'node:crypto';
