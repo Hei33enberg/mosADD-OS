@@ -1,5 +1,5 @@
 /**
- * mDM end-to-end encryption — session layer (LINEAR-2357).
+ * mDM end-to-end encryption — session layer.
  *
  * Sits ABOVE the DmProvider. The provider moves opaque bytes; THIS module
  * decides what those bytes are: an X3DH handshake + Double Ratchet ciphertext
@@ -13,7 +13,7 @@
  *     run X3DH (responder) and derive the SAME root key.
  *   - Subsequent messages reuse the stored ratchet session (no header).
  *
- * SCOPE / known follow-ups (tracked on LINEAR-2357, NOT silently hidden):
+ * SCOPE / known follow-ups (tracked, NOT silently hidden):
  *   - Ratchet is strict in-order (no skipped-message keys) — fine for a single
  *     ordered thread; out-of-order/lossy transports need skipped-key handling.
  *   - Signed-prekey signature is carried but NOT yet verified (auth follow-up).
@@ -52,7 +52,7 @@ import type { DmProvider } from "@mosadd/providers";
 export const PREKEY_BUNDLE_VERSION = "mosadd.prekeys.v1" as const;
 /** Legacy symmetric-ratchet envelope (no PCS). Still DECODED for back-compat. */
 export const E2EE_ENVELOPE_VERSION = "mosadd.e2ee.v1" as const;
-/** Double-Ratchet-with-DH envelope — post-compromise security (LINEAR-3409). New sends use this. */
+/** Double-Ratchet-with-DH envelope — post-compromise security. New sends use this. */
 export const E2EE_ENVELOPE_VERSION_V2 = "mosadd.e2ee.v2" as const;
 
 const DEFAULT_ONE_TIME_PREKEYS = 8;
@@ -96,7 +96,7 @@ export interface PublicPrekeyBundle {
  */
 export interface MdmSessionRecord {
   ratchet?: RatchetState;       // v1 (legacy symmetric)
-  ratchet2?: DhRatchetState;    // v2 (DH ratchet, PCS — LINEAR-3409)
+  ratchet2?: DhRatchetState;    // v2 (DH ratchet, PCS)
   role: SessionRole;
   /** Handshake header still owed to the peer (initiator only, until first send). */
   pendingHandshake?: { ik: Uint8Array; ek: Uint8Array; opkId?: number };
@@ -194,7 +194,7 @@ function randomId(): number {
 
 // ---- Seed-backed keystore: ONE stable identity, not a new one per call ----
 //
-// ⛔ WHY (measured 27.09.2026, LINEAR-6089 follow-up): the hosted gateway builds a fresh
+// ⛔ WHY (measured 27.09.2026, follow-up fix): the hosted gateway builds a fresh
 // McpServer per HTTP request, so the default InMemoryMdmKeyStore minted a BRAND-NEW random
 // identity for every single mDM_send. Every envelope carried an X3DH header from an identity
 // that existed for one request and was never published — the sender could never read its own
@@ -202,7 +202,7 @@ function randomId(): number {
 // written (it needs the sender's PUBLISHED identity). The app (mosADD f95557f) now says WHY such
 // a bubble is unreadable; this is the source fix, so new messages are born readable.
 //
-// The fix mirrors the web client exactly (apps/web/src/lib/mdmKeyStore.ts, LINEAR-3521 P2): the
+// The fix mirrors the web client exactly (apps/web/src/lib/mdmKeyStore.ts): the
 // whole identity is derived by HKDF from ONE recoverable 32-byte seed, with the SAME labels, zero
 // one-time prekeys and signed-prekey id 1 — so the bundle is byte-identical on every process that
 // knows the seed. The web takes its seed from the login secret; an MCP runtime has no password,
@@ -451,20 +451,20 @@ export interface BundlePolicy {
 }
 
 /**
- * ⛔ WHO MAY WRITE THE KEY DIRECTORY FROM MCP (27.09.2026, poprawka po weryfikacji toru mdm-brama).
+ * ⛔ WHO MAY WRITE THE KEY DIRECTORY FROM MCP (27.09.2026, fix after independent verification of the mDM gateway path).
  *
  * The MCP identity is seeded from ONE API key. A mosADD identity has MANY active keys (every OAuth
- * connector mints its own — measured 27.09: 7 of 17 agent identities hold several, general@ alone
+ * connector mints its own — measured 27.09: 7 of 17 agent identities hold several, one of them
  * 8, all used within 3 days). A per-key identity that is allowed to (re)publish therefore makes the
  * directory FLAP between up to 8 identities: copies sealed under key A stop opening once key B
  * published, and envelopes sealed to "the" bundle open on one key only. So:
  *
- * - kind "agent": an agent LINE sends JAWNIE (plaintext) — rozkaz Króla 20.09 12:56Z „E2EE
- *   wewnętrzne = zero": linie↔linie, linie↔Król, człowiek→linia bez E2EE; the app does the same
+ * - kind "agent": an agent LINE sends IN THE CLEAR (plaintext) — owner decision 20.09 "no internal
+ *   E2EE": line↔line, line↔owner and person→line all without E2EE; the app does the same
  *   (ircApi.ts peerIsAgent). An agent never needs a bundle for mDM_send, so the AUTOMATIC paths
  *   write nothing. Only an explicit mDM_publish_keys still publishes (the caller asked for it).
  * - kind "human": the person's bundle is anchored to their login secret IN THE APP
- *   (mdmKeyStore.setIdentitySeed; kanon in hub-key-exchange: only the identity's own client
+ *   (mdmKeyStore.setIdentitySeed; rule in hub-key-exchange: only the identity's own client
  *   publishes). MCP never replaces it and never pre-empts it on an empty directory automatically
  *   — a bundle published from an API-key seed would be overwritten by the app later and strand
  *   everything sealed to it meanwhile. Explicit mDM_publish_keys may fill an EMPTY directory.
@@ -701,7 +701,7 @@ export async function encryptForPeer(
       oneTimePreKeyPublicKey: opk?.publicKey,
     });
     // New sessions use the DH ratchet (v2 / PCS). The initial remote ratchet key
-    // is the peer's signed prekey (the X3DH→DR handoff). LINEAR-3409.
+    // is the peer's signed prekey (the X3DH→DR handoff).
     const ratchet2 = await initRatchetInitiator(rootKey, peer.signedPrekey.publicKey);
     session = {
       ratchet2,
@@ -787,7 +787,7 @@ export async function decryptFromPeer(
   peerId: string,
   envelopeBytes: Uint8Array,
 ): Promise<Uint8Array> {
-  // v2 (DH ratchet / PCS) — LINEAR-3409.
+  // v2 (DH ratchet / PCS).
   if (peekEnvelopeVersion(envelopeBytes) === E2EE_ENVELOPE_VERSION_V2) {
     const env = parseEnvelopeV2(envelopeBytes);
     let session = await keystore.getSession(peerId);
@@ -833,7 +833,7 @@ export async function decryptFromPeer(
   if (step.messageIndex !== env.i) {
     throw new Error(
       `Out-of-order mDM message (expected ratchet index ${step.messageIndex}, got ${env.i}). ` +
-        `Skipped-key handling is a tracked follow-up (LINEAR-2357).`,
+        `Skipped-key handling is a tracked follow-up.`,
     );
   }
   const plaintext = await decryptBytes(step.messageKey, env.ct);
