@@ -13,7 +13,7 @@
  *
  * Auth: standard Supabase session JWT (the caller's RAG opt-in is read from
  * their account; opted-out callers get status='skipped_optout').
- * LINEAR-3998 (P4.1 PTT unify) — re-arch 2026-06-27.
+ * P4.1 PTT unify — re-arch 2026-06-27.
  */
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
