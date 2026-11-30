@@ -13,7 +13,7 @@ Kingdom titles carry plain OSS equivalents — full criteria in [REALM.md](./REA
 <!-- REALM:BEGIN — this block is generated from community/realm.json (by .github/workflows/realm-ledger.yml when Actions are on, by scripts/update-realm-ledger.mjs locally); edit community/realm.json, not this table -->
 | Name | GitHub | Level | Realm role | Contributions | Since |
 |---|---|---|---|---|---|
-| Joseph Matthew Damian White | [@Hei33enberg](https://github.com/Hei33enberg) | — | The Crown (founder, BDFL) | monorepo scaffold · MCP server skeleton · provider abstraction · governance | 2026 |
+| ∆²²³Ra²²⁶Ra Inc. | [@Hei33enberg](https://github.com/Hei33enberg) | — | The Crown (founder, BDFL) | monorepo scaffold · MCP server skeleton · provider abstraction · governance | 2026 |
 <!-- REALM:END -->
 
 We will add the first community contributors here as soon as we have them — on your first merged PR a maintainer adds you to `community/realm.json` and regenerates this table. (The GitHub workflow that automates it is currently dormant — Actions is switched off for this repo — so it's done by hand; same result, same PR.)
