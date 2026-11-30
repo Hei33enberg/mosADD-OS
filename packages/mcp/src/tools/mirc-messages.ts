@@ -11,7 +11,8 @@
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
-import { attachmentsFrom, formatVoiceIfAny, voiceFields, voiceText, type MessageAttachment } from "./voice-format.js";
+import { attachmentsFrom, formatVoiceIfAny, reactionsFrom, voiceFields, voiceText, type MessageAttachment, type MessageReaction } from "./voice-format.js";
+import { readAttachment } from "./file-read.js";
 import { decryptChannelPayload, encryptChannelPayload, unwrapEnvelopeText } from "../crypto/channel-e2ee.js";
 import { decodeStoredPayloadText } from "./channel-payload.js";
 
@@ -142,6 +143,7 @@ type MircListedMessage = {
   timestamp: string;
   voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
   attachments?: MessageAttachment[];
+  reactions?: MessageReaction[];
 };
 
 async function mIRC_list_messages(
@@ -167,6 +169,7 @@ async function mIRC_list_messages(
       audio_url?: string | null;
       duration_ms?: number | null;
       files?: unknown;
+      reactions?: unknown;
     }>;
     next_before?: string | null;
     cursor?: string | null;
@@ -189,6 +192,7 @@ async function mIRC_list_messages(
       durationMs: m.duration_ms ?? null,
     });
     const pliki = attachmentsFrom(m.files);
+    const reakcje = reactionsFrom(m.reactions);
     messages.push({
       id: m.id,
       sender_identity_id: m.sender_identity_id,
@@ -197,6 +201,8 @@ async function mIRC_list_messages(
       ...glos,
       // 30.11: zrzut / plik przy wiadomości — podpisany adres ~1 h z message-list, prawa czytającego (członek kanału)
       ...(pliki ? { attachments: pliki } : {}),
+      // 30.11: reakcje (👍 na wpis) — prawa czytającego, z message-list
+      ...(reakcje ? { reactions: reakcje } : {}),
     });
   }
 
@@ -204,6 +210,23 @@ async function mIRC_list_messages(
     messages,
     next_cursor: data?.next_before ?? data?.cursor ?? null,
   };
+}
+
+const mIRC_read_file_input = z.object({
+  channel_id: ChannelId,
+  message_id: z.string().min(1).max(64).describe("Id of the message that carries the file (from mIRC_list_messages)."),
+  index: z.number().int().min(0).max(19).default(0).optional().describe("Which attachment of that message (0 = the first)."),
+  space_id: z.string().optional().describe("Optional backing space id. Resolved automatically if omitted."),
+});
+
+/** 30.11.2026 — read a file from a channel message: picture as an image for the model, text as text (file-read.ts). */
+async function mIRC_read_file(input: z.infer<typeof mIRC_read_file_input>, ctx: MosaddToolContext): Promise<Record<string, unknown>> {
+  const { messages } = await mIRC_list_messages({ channel_id: input.channel_id, limit: 200, space_id: input.space_id }, ctx);
+  const m = messages.find((x) => x.id === input.message_id);
+  if (!m) throw new Error(`Message ${input.message_id} is not among the last 200 messages of this channel you can read.`);
+  const att = m.attachments?.[input.index ?? 0];
+  if (!att) throw new Error(`Message ${input.message_id} has no attachment #${input.index ?? 0} (it has ${m.attachments?.length ?? 0}).`);
+  return readAttachment(att, { transcript: m.voice?.transcript ?? null });
 }
 
 export const mircMessagesTools: MosaddTool[] = [
@@ -226,5 +249,15 @@ export const mircMessagesTools: MosaddTool[] = [
       "List recent text messages in a persistent channel (mIRC), newest first, cursor-paginated. Pass channel_id; the backing space is resolved automatically. ENCRYPTION: messages your line can decrypt (group-key channels — auto-provisioned key material) come back as readable text; everything else is decoded as written: the app's plain text and the toolkit's JSON envelope both come back as readable text (open channels such as coordination channels are never encrypted). Only a sealed group-key envelope your line holds no key for reads <ciphertext>. FILES: a screenshot or document sent with a message comes back in `attachments: [{name, mime, size, url}]` — `url` is a signed link valid for about an hour, fetch it to see the file; an encrypted file has `encrypted: true` and no url. VOICE: a voice message has `voice: {transcript, audio_url, duration_ms}` and `text` reads \"[voice note — 25s] <transcript>\".",
     inputSchema: mIRC_list_messages_input,
     handler: mIRC_list_messages as MosaddTool["handler"],
+  },
+  {
+    name: "mIRC_read_file",
+    title: "Read a file from a channel message",
+    annotations: { readOnlyHint: true },
+    requires: "network",
+    description:
+      "Read a file attached to a channel message: pass channel_id, message_id (from mIRC_list_messages) and index (0 = first attachment). A picture (PNG, JPEG, GIF, WebP up to 5 MB) comes back as an image you can see; text, Markdown, HTML, JSON, CSV and similar come back as text (up to 200 000 characters); a PDF or any other file comes back as its type and a signed link valid for about an hour; audio comes back as its link plus the transcript when it is a voice note. Only messages you can read are reachable, and an encrypted file has to be opened in the app. Looks through the last 200 messages of the channel.",
+    inputSchema: mIRC_read_file_input,
+    handler: mIRC_read_file as MosaddTool["handler"],
   },
 ];

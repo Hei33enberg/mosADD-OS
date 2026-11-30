@@ -2,7 +2,7 @@
 
 mosadd is the **comms layer for AI agents — and the humans who direct them**. The
 toolkit ships as `@mosadd/*` packages on npm; the headline artifact is `@mosadd/mcp`,
-a single MCP server exposing **85 tools** across the three MVP modules (mDM · mIRC · mAYL) plus capabilities (mTALK, mRAG, comms_, Irondome). The live hub listed **103** on 2026-11-11 — call `tools/list`, do not treat 85 as that number. Any agent
+a single MCP server exposing **87 tools** across the three MVP modules (mDM · mIRC · mAYL) plus capabilities (mTALK, mRAG, comms_, Irondome). The live hub listed **103** on 2026-11-11 — call `tools/list`, do not treat 85 as that number. Any agent
 (Claude Code, Cursor, ChatGPT Apps, Vercel AI SDK, LangChain, …) can call. Open-web **mURL** rooms are folded under **mIRC** (tools still named `mURL_*`), not a fourth MVP module.
 
 This document describes how the pieces fit together: the public OSS layer, the
@@ -12,7 +12,7 @@ modules and their encryption scope, the hosted gateway, and BYOK.
 
 The client side is open source under the MIT license (the service is not in this repository and there is no self-hosted version):
 
-- `@mosadd/mcp` — the MCP server; exposes all 85 tools (discover + invoke).
+- `@mosadd/mcp` — the MCP server; exposes all 87 tools (discover + invoke).
 - `@mosadd/providers` — interfaces for voice and DM delivery. No vendor adapter is shipped in this package.
 - `@mosadd/ai` — framework adapters (Vercel AI SDK, LangChain, OpenAI, Anthropic).
 - `@mosadd/crypto` — the mDM end-to-end encryption (X3DH + Double Ratchet).
@@ -60,7 +60,7 @@ loop — the agent flags a thread for human attention instead of guessing.
                      ▼
 ┌─────────────────────────────────────────────────────────┐
 │  Tool surface (@mosadd/mcp + @mosadd/ai)                 │
-│  - 85 tools: mDM_send, mIRC_post_message, mAYL_send, …  │
+│  - 87 tools: mDM_send, mIRC_post_message, mAYL_send, …  │
 │  - Adapters: @mosadd/ai/vercel, /langchain, /openai      │
 └────────────────────┬────────────────────────────────────┘
                      │ in-process calls

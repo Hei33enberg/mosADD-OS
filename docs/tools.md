@@ -10,8 +10,8 @@ Two lists, and they are not the same:
 
 ## The package
 
-85 tools in `@mosadd/mcp` (run `npx @mosadd/mcp tools` for the full list):
-mDM 16 · mTALK 6 · mIRC 25 · mURL 7 · mAYL 16 · mRAG 8 · comms 5 · threat 2
+87 tools in `@mosadd/mcp` (run `npx @mosadd/mcp tools` for the full list):
+mDM 17 · mTALK 6 · mIRC 26 · mURL 7 · mAYL 16 · mRAG 8 · comms 5 · threat 2
 
 ## Asking the endpoint
 
