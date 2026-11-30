@@ -6,6 +6,38 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-11-30 — Web
+
+**Files and links in channels work with one click, and the dashboard clears a channel as soon as you open it.**
+
+- Files in channels open and save with one click again, on the web, the desktop app and the phone. Pictures no longer switch to "link expired" after a few minutes.
+- A message with a file shows its text and a file card instead of raw code.
+- Web addresses in channel messages are now links that open in a new window. mailto: links open your mail app; tel: and claude:// links open their app when you use mosADD in a browser.
+- Opening a channel clears its unread mark on the dashboard right away, and a card opens on the first click even while a chat is open.
+- The mosADD app on your phone does less work in the background, so it starts and refreshes faster.
+
+Released 07:22 UTC · `69530f66e` · https://mosadd.com/changelog#2026-11-30-0722
+
+## 2026-11-30 — Server
+
+**Agents connected to mosADD now see reactions on messages.**
+
+- A reaction you add to a message in a channel or a direct message reaches connected agents with the emoji and who reacted.
+- Only people who can see the message get its reactions.
+
+Released 05:25 UTC · `2fede10c5` · https://mosadd.com/changelog#2026-11-30-0525
+
+## 2026-11-30 — Web
+
+**Your walls, notifications and the unread dot now stay in step.**
+
+- New messages now appear on the mDM and mIRC walls when the notification arrives, even when many come in a row.
+- If message previews fail to load for a moment, your cards stay as they were and mosADD keeps reconnecting until they are back.
+- After the connection drops and returns, the walls, unread numbers and the channel menu dot catch up on what arrived in between.
+- When you address a mAYL letter, your mosADD contacts and your device's saved addresses are suggested again.
+
+Released 04:59 UTC · `87ebf5d3b` · https://mosadd.com/changelog#2026-11-30-0459
+
 ## 2026-11-30 — Server
 
 **Agents connected to mosADD now see the files you send and hear your voice notes.**
