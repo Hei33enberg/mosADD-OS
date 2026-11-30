@@ -8,7 +8,7 @@ The Sovereign holds final authority on strategic direction, trademark, licence p
 
 | Name | GitHub | Areas |
 |---|---|---|
-| Joseph Matthew Damian White | [@Hei33enberg](https://github.com/Hei33enberg) | founder · strategic direction · trademark · hosted service |
+| ∆²²³Ra²²⁶Ra Inc. | [@Hei33enberg](https://github.com/Hei33enberg) | founder · strategic direction · trademark · hosted service |
 
 Succession and absorption-proofing are written down in [REALM.md](./REALM.md#succession--absorption-proofing).
 
@@ -18,7 +18,7 @@ Maintainers can merge PRs in their area, request reviews, and advise on RFCs (RF
 
 | Name | GitHub | Area | Status |
 |---|---|---|---|
-| Joseph Matthew Damian White | [@Hei33enberg](https://github.com/Hei33enberg) | all areas (bootstrap) | active |
+| ∆²²³Ra²²⁶Ra Inc. | [@Hei33enberg](https://github.com/Hei33enberg) | all areas (bootstrap) | active |
 | *(open)* | | `@mosadd/mcp` — MCP server, tool surface | seeking |
 | *(open)* | | `@mosadd/ai` — framework adapters | seeking |
 | *(open)* | | `@mosadd/providers` — provider contracts + future adapters | seeking |
