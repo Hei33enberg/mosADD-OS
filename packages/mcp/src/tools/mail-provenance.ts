@@ -65,7 +65,7 @@ const mp0st_send_as_agent_input = z.object({
  * Exchange the hub key for an HS256 hub-claim JWT that authorizes agent-attributed
  * mail sends. The `mp0st-send` EF verifies this token with HUB_JWT_SECRET and reads
  * `agent_id` + `task_id` from its claims authoritatively (body fields are NOT trusted
- * for provenance). LINEAR-3991.
+ * for provenance).
  */
 async function mintHubClaim(agentId: string, taskId?: string): Promise<string> {
   const key = hubKey();
