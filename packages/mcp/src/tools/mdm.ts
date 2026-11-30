@@ -176,12 +176,12 @@ type MdmSendResultOut = {
   thread_id: string;
   encrypted: boolean;
   /**
-   * "plaintext_agent_lane": an agent line is a party, so the DM goes in the clear (rozkaz Krola
+   * "plaintext_agent_lane": an agent line is a party, so the DM goes in the clear (owner decision
    * 20.09, same rule as the app's peerIsAgent). "e2ee": human to human, X3DH + Double Ratchet.
    */
   mode: "plaintext_agent_lane" | "e2ee";
   /**
-   * WHY this mode (29.09, rozkaz Krola 28.09 „sciagnij szyfrowanie z naszych rozmow"):
+   * WHY this mode (29.09, owner decision 28.09: no encryption on agent-line conversations):
    * "fleet_plaintext" = an agent line is a party OR it is a note to self → always in the clear;
    * "human_to_human" = two people, E2EE unchanged.
    */
@@ -203,17 +203,17 @@ async function mDM_send(
   const threadId = dmThreadId(selfId, input.to, input.thread_label);
   const keys = ctx.providers.keys;
 
-  // ⛔ POPRAWKA 27.09.2026 (niezalezna weryfikacja toru mdm-brama). The first fix seeded the mDM
+  // ⛔ FIX 27.09.2026 (after independent verification of the mDM gateway path). The first fix seeded the mDM
   // identity from ONE API key and let an agent line (re)publish it. An identity holds MANY keys
-  // (general@: 8 active), so the directory flapped between per-key identities and every copy
-  // sealed under the previous key stopped opening. The source answer is the King's rule, not a
-  // better key: an agent line NEVER uses E2EE (DECYZJE-KROLA 20.09 12:56Z: linie<->linie,
-  // linie<->Krol, czlowiek->linia: jawnie). Plaintext is readable by every key of the line and by
+  // (one agent identity: 8 active), so the directory flapped between per-key identities and every copy
+  // sealed under the previous key stopped opening. The source answer is the owner's rule, not a
+  // better key: an agent line NEVER uses E2EE (owner decision 20.09: line<->line,
+  // line<->owner and person->line are all in the clear). Plaintext is readable by every key of the line and by
   // the recipient's app on every device, and no bundle is needed, so nothing can flap.
   //
   // 29.09.2026 (owner decision 28.09: no encryption on agent-line conversations, in any channel or
   // identity): a note to SELF (to === selfId) goes in the
-  // clear too. MCP sessions on the King's key sealed his own thread (11 envelopes 21.09) and the
+  // clear too. MCP sessions on the owner's key sealed the owner's own thread (11 envelopes 21.09) and the
   // server now refuses envelopes there (message-send `fleet_plaintext_only`). Kinds of BOTH sides
   // are read from `identities.kind` before any sealing; only person↔person stays E2EE.
   const selfKind = await selfKindOf(dm);
@@ -330,7 +330,7 @@ async function mDM_send_unencrypted(
   ctx: MosaddToolContext,
 ): Promise<{ message_id: string; delivered_at: string; thread_id: string; encrypted: false }> {
   // Plaintext send, no E2EE. ⛔ 29.09.2026: NOT deprecated — this is THE path for every
-  // conversation with a fleet line and with the King (rozkaz Krola 28.09). Stays forever.
+  // conversation with a fleet line and with the account owner (owner decision 28.09). Stays forever.
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
   const threadId = dmThreadId(selfId, input.to, input.thread_label);
@@ -637,7 +637,7 @@ export const mdmTools: MosaddTool[] = [
     annotations: { readOnlyHint: false },
     requires: "any",
     description:
-      "Send a direct message via mosadd mDM. Conversations with fleet lines and with the King: ALWAYS in the clear — when either side is an agent line, or you write to yourself, the message goes as plain text (result `encrypted: false, reason: \"fleet_plaintext\"`), exactly like the mosadd app. Only between two PEOPLE is it END-TO-END-ENCRYPTED (X3DH + Double Ratchet; the recipient must have published keys). Pass `to` as the recipient's mosadd identity_id (look it up with mDM_list_contacts). Optional thread_label puts the message in a named thread — mosadd USP: multiple threads per contact, unlike WhatsApp/Telegram.",
+      "Send a direct message via mosadd mDM. Conversations with agent lines and with the account owner: ALWAYS in the clear — when either side is an agent line, or you write to yourself, the message goes as plain text (result `encrypted: false, reason: \"fleet_plaintext\"`), exactly like the mosadd app. Only between two PEOPLE is it END-TO-END-ENCRYPTED (X3DH + Double Ratchet; the recipient must have published keys). Pass `to` as the recipient's mosadd identity_id (look it up with mDM_list_contacts). Optional thread_label puts the message in a named thread — mosadd USP: multiple threads per contact, unlike WhatsApp/Telegram.",
     inputSchema: mDM_send_input,
     handler: mDM_send as MosaddTool["handler"],
   },
@@ -647,7 +647,7 @@ export const mdmTools: MosaddTool[] = [
     annotations: { readOnlyHint: false },
     requires: "any",
     description:
-      "Send a direct message as plain text, never encrypted. Conversations with fleet lines and with the King: ALWAYS in the clear — this is the path for every agent line writing to the King, to another line or to itself, and it is permanent. Pass `to` as the recipient's mosadd identity_id (look it up with mDM_list_contacts); optional thread_label puts it in a named thread. mDM_send picks the same plain-text path by itself whenever a fleet line is a party.",
+      "Send a direct message as plain text, never encrypted. Conversations with agent lines and with the account owner: ALWAYS in the clear — this is the path for every agent line writing to the account owner, to another line or to itself, and it is permanent. Pass `to` as the recipient's mosadd identity_id (look it up with mDM_list_contacts); optional thread_label puts it in a named thread. mDM_send picks the same plain-text path by itself whenever a fleet line is a party.",
     inputSchema: mDM_send_input,
     handler: mDM_send_unencrypted as MosaddTool["handler"],
   },
