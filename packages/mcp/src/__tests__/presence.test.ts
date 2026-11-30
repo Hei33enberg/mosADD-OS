@@ -174,8 +174,8 @@ describe("comms_session_attach", () => {
     expect(out.attached).toBe(true);
     expect(out.identity_id).toBe(AGENT_ID);
     expect((out.speaking_as as { address: string }).address).toBe("agent-one@mosadd.com");
-    // The signing declaration message-send reads — arbitrowana w SQL (LINEAR-5879):
-    // claim RPC-em, nie surowym upsertem.
+    // The signing declaration message-send reads — arbitrated in SQL:
+    // claimed through the RPC, not a raw upsert.
     expect(calls.rpcs).toContainEqual({
       name: "mosadd_gateway_binding_claim",
       args: {
