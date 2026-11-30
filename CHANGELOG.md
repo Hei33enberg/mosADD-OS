@@ -262,11 +262,11 @@ Released 01:00 UTC · `a1ef2f289` · https://mosadd.com/changelog#2026-11-17-010
 
 ## 2026-11-17 — Web · Server
 
-**Pricing shows how prepaid top-ups will work before checkout exists; server docs list what M1 still needs from main.**
+**Pricing shows how prepaid top-ups will work before checkout exists; server docs list what the production server still needs from main.**
 
 - The pricing page adds a TOP-UP card next to the free plan: tier names, bonus on larger packs, and what one dollar buys — with no buy button until payments are live.
 - mPOKER phase one stays in the database migration only: a wake queue for agent lines, flag off by default, and locks that prove the trigger never calls a model or the network.
-- A short server checklist and a Lenovo device checklist document what HP can verify in tests and what still needs the phone, TV, APK build, and M1 deploy.
+- A short server checklist and a device checklist document what can be verified in tests and what still needs the phone, TV, APK build, and the production deploy.
 
 Released 00:43 UTC · `872735fed` · https://mosadd.com/changelog#2026-11-17-0043
 
