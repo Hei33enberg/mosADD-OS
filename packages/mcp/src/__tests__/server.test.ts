@@ -15,7 +15,7 @@ describe("@mosadd/mcp", () => {
       // mIRC (5 tools)
       expect(names).toContain("mIRC_create");
       expect(names).toContain("mIRC_delete");
-      // mURL (revived module) + mAYL (email 3.0, was mp0st) — threat_* re-registered (LINEAR-3498)
+      // mURL (revived module) + mAYL (email 3.0, was mp0st) — threat_* re-registered
       // (surveillance-era direction killed 2026-06-27; on-device security pillar, not an MCP tool)
       expect(names).toContain("mURL_post");
       expect(names).toContain("mAYL_send");
@@ -25,9 +25,9 @@ describe("@mosadd/mcp", () => {
 
     it("follows RFC 0001 naming — channel tools m<MODULE>_<operation>, meta tools comms_<op>", () => {
       const channelName = /^m[A-Z][A-Z0-9_]*_[a-z][a-z0-9_]*$/;
-      const mailName = /^mp0st_[a-z][a-z0-9_]*$/; // mail module codename (LINEAR-3464)
+      const mailName = /^mp0st_[a-z][a-z0-9_]*$/; // mail module codename
       const metaName = /^comms_[a-z][a-z0-9_]*$/; // discovery/meta namespace
-      const threatName = /^threat_[a-z][a-z0-9_]*$/; // defensive threat engine (LINEAR-3498)
+      const threatName = /^threat_[a-z][a-z0-9_]*$/; // defensive threat engine
       for (const tool of allTools) {
         expect(tool.name).toMatch(
           new RegExp(`${channelName.source}|${mailName.source}|${metaName.source}|${threatName.source}`),
