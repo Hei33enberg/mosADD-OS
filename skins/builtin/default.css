@@ -281,7 +281,7 @@
    Collapsed = small pill button anchored to one of 4 corners.
    Expanded  = floating chat card anchored to the same corner.
    When expanded the launcher pill hides; when collapsed the card hides.
-   See widget.ts → expand()/collapse(). LINEAR-2735/2682-A.
+   See widget.ts → expand()/collapse().
    ──────────────────────────────────────────────────────────────────────── */
 .m-root.m-pos-launcher {
   position: fixed;
@@ -371,7 +371,7 @@
 .m-close:hover { color: var(--m-fg); border-color: var(--m-fg); }
 
 /* Settings (⚙) button + dropdown — holds the GDPR "Delete my data" action
-   (LINEAR-2742). Mirrors the .m-close affordance; the menu is absolutely
+   Mirrors the .m-close affordance; the menu is absolutely
    positioned under the gear within the relative .m-head. */
 .m-gear {
   background: transparent;
@@ -428,7 +428,7 @@
   }
 }
 
-/* ── queue overlay (LINEAR-2744) ─────────────────────────────────────────── */
+/* ── queue overlay ──────────────────────────────────────────────────────── */
 .m-queue {
   display: flex;
   flex-direction: column;
