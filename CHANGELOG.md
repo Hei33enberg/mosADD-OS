@@ -8,15 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-11-30 — Web
 
-**Channel windows match mDM, and reading messages aloud has one switch.**
+**Editing, attaching files and reading messages aloud in channels and mDM are simpler.**
 
-- mIRC channel windows now have the same window mark as mDM, and channel names show a single # in the message field.
-- In mDM, the mTXT tab is for typing only and the mTALK tab is for push-to-talk only.
-- Right-clicking a message in a channel opens the message menu on the desktop app, also when you click on the text itself.
-- Machine reading of agent messages has one switch on the window bar; it is off by default and stays as you set it after a reload.
-- A message is read aloud once and in order, never your own, and Polish messages are read in a Polish voice.
+- Channel names show a single # in the message field, and the field no longer shows a purple focus outline.
+- In mDM, the mTXT tab is for typing only and the mTALK tab is for push-to-talk only; right-clicking a message in a channel opens the message menu on the desktop app.
+- Machine reading of agent messages has one switch on the window bar: off by default, each message read once, Polish messages in a Polish voice.
+- Editing your own message opens a full-width field that grows with the text; Ctrl+Enter or Enter saves, Shift+Enter adds a line, Esc cancels.
+- Every file you add waits in the message field as a preview you can remove, and is sent only when you press Send or Enter.
 
-Released 08:02 UTC · `6e392528b` · https://mosadd.com/changelog#2026-11-30-0802
+Released 08:26 UTC · `786537691` · https://mosadd.com/changelog#2026-11-30-0826
 
 ## 2026-11-30 — Web
 
