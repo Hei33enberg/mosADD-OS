@@ -1,42 +1,41 @@
 /**
- * local-tools — NARZĘDZIA KOMPUTERA. To, dla czego Elektron w ogóle istnieje.
+ * local-tools — COMPUTER TOOLS. The reason the Electron app exists at all.
  *
- * ⛔ ROZKAZ WŁAŚCICIELA, powtarzany od początku projektu i wprost 2026-09-01:
- *   „elektron miał być taki sam w działaniu jak każdy agent typu kodeks cloud czy hermes, ale
- *    wpakowany w elektron, a nie osobny proces, bo klient ma nic nie ogarniać, tylko odpalić
- *    elektrona i móc zarządzać komputerem z telefonu — rozmawialiśmy o tym milion razy,
- *    to była podstawa tego projektu".
+ * ⛔ THE OWNER'S REQUIREMENT, repeated since the start of the project and stated outright on 2026-09-01:
+ *   the Electron app was meant to work exactly like any Codex/cloud or Hermes-style agent, but packed
+ *   into Electron rather than a separate process, because the customer should not have to set anything
+ *   up — just launch the app and manage the computer from the phone. That was the basis of the project.
  *
- * ⛔ STAN PRZED TYM PLIKIEM, ZMIERZONY: agent w Elektronie miał ZERO narzędzi do komputera.
- * Cały katalog `@mosadd/mcp` to narzędzia platformy — mDM, mIRC, mAYL, mRAG, mTALK. Ani jednego
- * polecenia, pliku, procesu czy zrzutu ekranu. Agent umiał rozmawiać jako właściciel i nie umiał
- * dotknąć maszyny, na której stoi. Podstawa projektu nie istniała — nie „częściowo", tylko wcale.
+ * ⛔ STATE BEFORE THIS FILE, MEASURED: the agent in Electron had ZERO computer tools.
+ * The whole `@mosadd/mcp` catalog is platform tools — mDM, mIRC, mAYL, mRAG, mTALK. Not a single
+ * command, file, process or screenshot. The agent could talk as the owner and could not
+ * touch the machine it runs on. The basis of the project did not exist — not "partly", not at all.
  *
- * ⛔ DLACZEGO TU, A NIE W `@mosadd/mcp`. Tamten katalog jest wspólny dla agenta LOKALNEGO
- * i CHMUROWEGO. Gdyby te narzędzia tam trafiły, agent w chmurze ogłaszałby modelowi, że potrafi
- * czytać pliki i uruchamiać polecenia — a nie potrafi, bo nie ma żadnej maszyny. Model zacząłby
- * obiecywać użytkownikowi rzeczy niewykonalne. Narzędzie ma istnieć TAM, GDZIE JEST RĘKA.
+ * ⛔ WHY HERE AND NOT IN `@mosadd/mcp`. That catalog is shared by the LOCAL agent
+ * and the CLOUD agent. If these tools went there, the cloud agent would tell the model it can
+ * read files and run commands — and it cannot, because it has no machine. The model would start
+ * promising the user impossible things. A tool must exist WHERE THE HAND IS.
  *
- * ═══ GRANICE. Czytaj to, zanim cokolwiek tu dołożysz ═══
- * To jest wykonywanie kodu na cudzej maszynie, wyzwalane wiadomością z telefonu. Każda z poniższych
- * zasad broni przed konkretnym, wyobrażalnym wypadkiem, nie przed abstrakcją:
+ * ═══ BOUNDARIES. Read this before you add anything here ═══
+ * This is code execution on someone else's machine, triggered by a message from a phone. Each of the
+ * rules below defends against a specific, imaginable accident, not an abstraction:
  *
- * 1. KORZEŃ. Wszystko dzieje się pod katalogiem domowym właściciela (albo pod `MOSADD_AGENT_ROOT`).
- *    Ścieżka wychodząca poza korzeń jest odrzucana PO rozwinięciu (`..`, dowiązania, ścieżki UNC).
- * 2. SEKRETY SĄ NIEWIDOCZNE. Pliki wyglądające na klucze (`.env*`, `id_rsa`, `*.pem`, `*.key`,
- *    `*.pfx`, `credentials`, `.npmrc`) nie dają się odczytać ani wylistować z treścią. Agent
- *    czytający `.env` i odpisujący w mDM wysłałby klucze na serwer — jednym zdaniem, bez złej woli.
- * 3. URUCHAMIANIE POLECEŃ JEST WYŁĄCZONE DOMYŚLNIE. Wymaga `MOSADD_AGENT_KOMPUTER=1`, czyli
- *    świadomego włączenia przez właściciela. Bez tego agent widzi TYLKO narzędzia do odczytu.
- * 4. NIE MA CICHYCH ZNISZCZEŃ. Polecenie pasujące do wzorca niszczącego (kasowanie, formatowanie,
- *    rozbrajanie zabezpieczeń, potok do powłoki z sieci) jest odrzucane ZAWSZE, także przy
- *    włączonym uruchamianiu. Od nieodwracalnego jest człowiek przy klawiaturze.
- * 5. SUFITY. Wynik ucięty, czas ograniczony, katalog ograniczony — żeby jedno wywołanie nie
- *    zwróciło pół dysku do rozmowy, która idzie przez cudzy serwer.
+ * 1. ROOT. Everything happens under the owner's home directory (or under `MOSADD_AGENT_ROOT`).
+ *    A path that leaves the root is rejected AFTER expansion (`..`, links, UNC paths).
+ * 2. SECRETS ARE INVISIBLE. Files that look like keys (`.env*`, `id_rsa`, `*.pem`, `*.key`,
+ *    `*.pfx`, `credentials`, `.npmrc`) cannot be read or listed with their content. An agent
+ *    reading `.env` and replying in mDM would send the keys to the server — in one sentence, without ill will.
+ * 3. RUNNING COMMANDS IS OFF BY DEFAULT. It needs `MOSADD_AGENT_KOMPUTER=1`, i.e. a
+ *    deliberate opt-in by the owner. Without it the agent sees ONLY the read tools.
+ * 4. NO SILENT DESTRUCTION. A command matching a destructive pattern (deleting, formatting,
+ *    disarming protections, piping from the network into a shell) is ALWAYS rejected, even with
+ *    command execution on. The irreversible is for the human at the keyboard.
+ * 5. CEILINGS. Output truncated, time limited, directory limited — so that one call does not
+ *    return half the disk into a conversation that goes through someone else's server.
  *
- * ⛔ CZEGO TU CELOWO NIE MA: zapisu do plików, kasowania, instalowania, zmiany ustawień systemu.
- * Pierwsza wersja CZYTA i POKAZUJE. Ręka, która pisze, przychodzi dopiero po tym, jak właściciel
- * zobaczy na własne oczy, że ta, która czyta, robi to, co trzeba.
+ * ⛔ WHAT IS DELIBERATELY NOT HERE: writing files, deleting, installing, changing system settings.
+ * The first version READS and SHOWS. The hand that writes comes only after the owner
+ * has seen with their own eyes that the one that reads does what it should.
  */
 import { homedir, hostname, platform, release, totalmem, freemem, uptime, userInfo } from "node:os";
 import { resolve, join, relative, isAbsolute, basename } from "node:path";
