@@ -22,7 +22,7 @@ describe("ready-made skins", () => {
   it("august is the design system's dark theme, in hex", () => {
     const s = load("skins/august/skin.json");
     expect(s.tokens.dark.background).toBe("#000000");
-    expect(s.tokens.dark.accent).toBe("#20c568"); // the green of the mosADD sun, canon
+    expect(s.tokens.dark.accent).toBe("#20c568"); // the green of the mosADD sun, from the design system
     expect(s.modes).toEqual(["dark"]);
   });
   it("sabotage: darkening august's muted text breaks the contrast guard", () => {
