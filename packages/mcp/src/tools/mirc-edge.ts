@@ -1,5 +1,5 @@
 /**
- * mIRC edge — Cloudflare Worker + Durable Object backend (LINEAR-2675/2680).
+ * mIRC edge — Cloudflare Worker + Durable Object backend.
  *
  * Parallel to mirc-messages.ts (Supabase path). These tools talk directly to
  * the mosadd-edge Worker → ChannelDO via REST. Use them when you want:
@@ -19,7 +19,7 @@
  *
  *  - DEPRECATED, server-side only: `wss://${EDGE}/c/${channelId}/ws?k=<hub_key>`.
  *    Don't use from a browser — `?k=` lands in CF access logs.
- *  - RECOMMENDED (LINEAR-2675/E6): server calls `mIRC_mint_channel_token` to
+ *  - RECOMMENDED: server calls `mIRC_mint_channel_token` to
  *    exchange the hub key for a 5-min channel-scoped JWT, then the browser
  *    opens the WS with `Sec-WebSocket-Protocol: mosadd.v1, bearer.<jwt>`.
  *    The hub key never leaves the server. (The edge Worker is part of the hosted service since 2026-09-29.)
@@ -116,7 +116,7 @@ async function mIRC_history_edge(
   };
 }
 
-// ── mint_channel_token (LINEAR-2675/E6) ─────────────────────────────────────
+// ── mint_channel_token ─────────────────────────────────────────────────────
 //
 // Server-side helper: exchange the long-lived hub key for a short-lived,
 // channel-scoped JWT that's safe to ship to a browser. The Worker validates
