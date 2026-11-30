@@ -1,5 +1,5 @@
 /**
- * mDM E2EE golden path (LINEAR-2357) — the "done" bar.
+ * mDM E2EE golden path — the "done" bar.
  *
  * Two parties (alice, bob) sharing ONE backend that acts as both the message
  * store AND the key directory (decision "1a": prekey bundles ride the same
@@ -105,7 +105,7 @@ describe("mDM E2EE golden path — X3DH handshake + ratchet, both directions", (
     const wire = backend.messages[0]!.payload;
     const wireStr = Buffer.from(wire).toString("utf8");
     expect(wireStr).not.toContain("first contact");
-    expect(wireStr).toContain("mosadd.e2ee.v2"); // DH-ratchet sealed envelope (PCS — LINEAR-3409)
+    expect(wireStr).toContain("mosadd.e2ee.v2"); // DH-ratchet sealed envelope (PCS)
 
     // 4. Bob lists the thread and decrypts Alice's message.
     const bobView = (await tool("mDM_list")({ contact_id: "alice" }, bob)) as {
@@ -178,7 +178,7 @@ describe("mDM E2EE golden path — X3DH handshake + ratchet, both directions", (
   });
 });
 
-describe("auto-publish prekeys on startup (LINEAR-3104 cold-start fix)", () => {
+describe("auto-publish prekeys on startup (cold-start fix)", () => {
   it("publishes the local prekey bundle when autoPublishKeys is set", async () => {
     const backend = new SharedBackend();
     createMosaddServer({
