@@ -23,7 +23,7 @@ default `~/.m0s`).
 Signed address list (0.3.1): the hub's operator signs WHICH addresses exist with an offline root key pinned in
 `m0s.mjs` (`ENDPOINTS_KEYS`, keyid `7324bf836b133f80`); the hub's nodes sign only the list's freshness, with an online key
 that the root names. A taken-over node cannot add an address. The shim asks every known place and keeps the newest valid
-list. Backup addresses on a name that encodes an IP (`64-177-66-61.sslip.io`) are dialled at that IP, so a hijacked
+list. Backup addresses on a name that encodes an IP (`1-2-3-4.sslip.io`) are dialled at that IP, so a hijacked
 third-party DNS cannot collect your key; for the same reason `m0s install` never writes such an address into a host that
 stores only a URL. A host that stores only a URL (Claude Code, Cursor, Codex, Windsurf, VS Code, Hermes, OpenClaw,
 Lovable, Manus) does not read the list: if that domain is seized or blocked, run the installer again or use the shim.
