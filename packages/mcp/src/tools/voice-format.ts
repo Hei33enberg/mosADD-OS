@@ -1,12 +1,12 @@
 /**
- * voice-format — W4 (rozkaz Króla 16.09): głos do agenta ma czytać się jak notka,
- * nie jak 500 KB base64 w polu text.
+ * voice-format — W4 (owner decision 16.09): a voice message to an agent should read like a note,
+ * not like 500 KB of base64 in the text field.
  *
- * Wiadomości voice/ptt (message_type "voice"/"ptt") niosą payload w kształcie
- * { audio, mime, dur } (base64 webm/mp4). Do tej pory mDM_list/mIRC_list_messages
- * zwracały ten surowy JSON jako text — agent widział śmieć zamiast nagrania.
- * Teraz dostaje zwięzły marker z czasem trwania. Audio zostaje w payloadzie;
- * kto chce odsłuchać, sięga po narzędzie głosowe (mDM_voice_note / transkrypcję).
+ * Voice/PTT messages (message_type "voice"/"ptt") carry a payload shaped
+ * { audio, mime, dur } (base64 webm/mp4). Until then mDM_list/mIRC_list_messages
+ * returned that raw JSON as text — the agent saw garbage instead of a recording.
+ * Now it gets a short marker with the duration. The audio stays in the payload;
+ * whoever wants to listen uses a voice tool (mDM_voice_note / transcription).
  */
 export function formatVoiceIfAny(text: string): string {
   try {
