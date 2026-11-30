@@ -86,7 +86,7 @@ export class SupabaseDmProvider implements DmProvider {
    * `identities.kind` of a PEER, or null when it cannot be read (RLS can_see_identity scopes rows
    * to contacts / thread co-members; a miss is not an error). mDM_send uses it exactly like the
    * app's ChatPanel `peerIsAgent` (theirIdent.kind === 'agent' || iAmAgent): a DM to an agent
-   * line is sent in the clear, because the line must read it (rozkaz Króla 20.09).
+   * line is sent in the clear, because the line must read it (owner decision 20.09).
    */
   async peerKind(peerId: string): Promise<string | null> {
     try {
