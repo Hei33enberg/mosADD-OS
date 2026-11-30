@@ -114,18 +114,18 @@ export function getSupabase(env: SupabaseEnv = readSupabaseEnv()): SupabaseClien
       autoRefreshToken: false,
       detectSessionInUrl: false,
     },
-    // ⛔ x-mosadd-origin: KAŻDE wywołanie z toolkitu/bramy MCP niesie ten znacznik (2026-08-25,
-    // rozkaz Króla „kradną tożsamości"). Sesje agentów wpinały klucz WŁAŚCICIELA i postowały na
-    // kanałach z jego dymka (SOVEREIGN) — serwer nie miał JAK odróżnić bramy od aplikacji, bo
-    // hub-key-exchange zwraca zwykły JWT usera. Ten nagłówek to rozróżnia: message-send odrzuca
-    // post na kanał z tożsamości CZŁOWIEKA, gdy przyszedł przez bramę — z komunikatem każącym
-    // wpiąć klucz SWOJEJ linii. Aplikacja mosadd.com nigdy nie wysyła tego nagłówka.
+    // ⛔ x-mosadd-origin: EVERY call from the toolkit / MCP gateway carries this marker (2026-08-25,
+    // after agent sessions were found speaking as their owner). Agent sessions plugged in the OWNER's
+    // key and posted on channels from the owner's own bubble — the server had NO WAY to tell the gateway
+    // from the app, because hub-key-exchange returns an ordinary user JWT. This header tells them apart:
+    // message-send refuses a channel post from a PERSON's identity when it came through the gateway, with
+    // a message telling the caller to plug in its OWN line's key. The mosadd.com app never sends this header.
     global: {
       headers: {
         ...(env.userJwt ? { Authorization: `Bearer ${env.userJwt}` } : {}),
         "x-mosadd-origin": "hub-gateway",
-        // Nagłówek tylko, gdy sesja MA tożsamość — puste "" (brama bez sessionKey) nie wysyła nic,
-        // więc serwerowy strażnik 409 nie widzi fałszywych roszczeń.
+        // The header only when the session HAS an identity — an empty "" (gateway without sessionKey) sends
+        // nothing, so the server-side 409 guard sees no false claims.
         ...(sessionId() ? { "x-mosadd-session": sessionId() } : {}),
         // ⛔ KTÓRA TO SESJA (2026-08-27, „każdy generał co chwilę gubi mózg"). Wszyscy generałowie
         // wpinają się kluczem hub TEGO SAMEGO właściciela, więc dla serwera ich wywołania były
