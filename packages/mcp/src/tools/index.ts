@@ -1,14 +1,14 @@
 /**
  * Tool registry. Each m* module contributes a set of tools.
  *
- * User-facing modules (4): mDM, mIRC, mURL, mAYL — the re-arch (LINEAR-3938)
+ * User-facing modules (4): mDM, mIRC, mURL, mAYL — the re-arch
  * mAYL replaces the old mp0st name (mp0st_* still registered as back-compat
  * aliases via mail-aliases.ts; will be removed in a later alpha).
  *
  * Capabilities (not modules — cross-cutting agent tooling): mRAG, comms_.
  * mTALK = voice tier inside mIRC, still its own tools for now; folding into
  * mIRC_voice_* in a follow-up release. threat_* (threat_catalog + threat_classify)
- * are REGISTERED (2026-07-15, founder directive + LINEAR-3498): pure/offline
+ * are REGISTERED (2026-07-15, founder directive): pure/offline
  * defensive classification over the threat taxonomy — the surveillance-era
  * *marketing* was killed, the classification engine is real and wanted.
  *
@@ -18,7 +18,7 @@
  * when the alpha carrying mIRC_invite is published and the gateway redeployed):
  * modules mDM 16 · mIRC 25 · mURL 7 · mAYL 16 = 64; capabilities mTALK 6 · mRAG 8 ·
  * comms 5 (action_create/action_frame_get/embed_create/capabilities/session_attach) · Irondome/threat 2
- * = 21. 64 + 21 = 85. (mIRC 25 = 24 + mIRC_invite added 2026-09-03 (LINEAR-5870): mIRC_join adds the KEY's
+ * = 21. 64 + 21 = 85. (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
  * identity while channel posts are signed by the AGENT, so every channel created from the toolkit was mute
  * until its agent was added from the app — mIRC_invite wraps channel-members-manage `invite`: own agent →
  * auto_joined, anyone else → invite code. mDM 16 = 14 + mDM_send_as_agent/mDM_list_my_agents added 2026-08-17: an MCP key
@@ -38,7 +38,7 @@
  * mAYL_send_as_agent + mTALK_ingest_ptt were RE-REGISTERED 2026-07-29: both had been disabled
  * on 07-14 notes that had since become false, and both were re-verified on authenticated calls.
  * comms_embed_create RE-REGISTERED 2026-07-17 (embed.mosadd.com/v1.js live — P3 of mURL→mIRC).
- * mROOM was KILLED (LINEAR-3414, channel re-cut → ephemeral private mIRC): its tools
+ * mROOM was KILLED (channel re-cut → ephemeral private mIRC): its tools
  * live in tools/mroom.ts + mroom-messages.ts but are NOT registered here.
  * Plus action links: comms_action_create (agent → user one-link browser action,
  * incl. screen_share) + comms_action_frame_get (see the recipient's shared screen).
@@ -54,18 +54,18 @@
 
 import type { MosaddTool } from "../types.js";
 import { mdmTools } from "./mdm.js";
-import { mdmAsAgentTools } from "./mdm-as-agent.js"; // mDM_send_as_agent + mDM_list_my_agents — 2026-08-17 (LINEAR-5620): a key is bound to a USER, so an agent runtime connected with its owner's key spoke AS THE OWNER and had no thread with him. These let that session speak as an agent it OWNS (verified server-side in mdm-send-as-agent).
+import { mdmAsAgentTools } from "./mdm-as-agent.js"; // mDM_send_as_agent + mDM_list_my_agents — 2026-08-17: a key is bound to a USER, so an agent runtime connected with its owner's key spoke AS THE OWNER and had no thread with him. These let that session speak as an agent it OWNS (verified server-side in mdm-send-as-agent).
 import { mdmVoiceTools } from "./mdm-voice.js";
 import { mircTools } from "./mirc.js";
 import { mircMembersTools } from "./mirc-members.js";
 import { mircMessagesTools } from "./mirc-messages.js";
 import { mircEdgeTools } from "./mirc-edge.js";
-// import { mroomTools } from "./mroom.js"; // mROOM: killed (LINEAR-3414) — not registered
-// import { mroomMessagesTools } from "./mroom-messages.js"; // mROOM: killed (LINEAR-3414) — not registered
+// import { mroomTools } from "./mroom.js"; // mROOM: killed — not registered
+// import { mroomMessagesTools } from "./mroom-messages.js"; // mROOM: killed — not registered
 import { mailTools } from "./mail.js";
 // import { mailAliasTools } from "./mail-aliases.js"; // mp0st_* aliases RETIRED 2026-07-15 (founder: unify on mAYL, drop the mp0st codename from every user-visible surface). Source kept for reference.
 import { mailProvenanceTools } from "./mail-provenance.js"; // mAYL_send_as_agent — RE-REGISTERED 2026-07-29, see the note at the registry below
-import { mailAgentboxTools } from "./mail-agentbox.js"; // mAYL_agentbox_*: agent mints/lists/releases its OWN two-way disposable inbox (backs mayl-agentbox EF). Added 2026-08-06 (LINEAR-5201 Part B)
+import { mailAgentboxTools } from "./mail-agentbox.js"; // mAYL_agentbox_*: agent mints/lists/releases its OWN two-way disposable inbox (backs mayl-agentbox EF). Added 2026-08-06 (Part B)
 import { mtalkTools } from "./mtalk.js";
 import { attachmentTools } from "./attachments.js";
 import { pttIngestTools } from "./ptt-ingest.js"; // mTALK_ingest_ptt — RE-REGISTERED 2026-07-29, see the note at the registry below
@@ -75,7 +75,7 @@ import { knowledgeGraphTools } from "./knowledge-graph.js"; // mRAG_graph_* — 
 import { actionTools } from "./actions.js";
 import { presenceTools } from "./presence.js"; // comms_session_attach — 2026-08-14: a live agent session claims the account's reply lane (agent_bridge_heartbeat), so the cloud stand-in defers to it. Replaces the PC-only bridge script as the ONLY writer of that signal.
 import { embedTools } from "./embed.js"; // comms_embed_create RE-REGISTERED 2026-07-17: embed.mosadd.com/v1.js is LIVE (served by the mosadd Vercel project) — the widget + embed-keys/mirc-embed-token backend were already complete.
-import { threatTools } from "./threat.js"; // threat_*: RE-REGISTERED 2026-07-15 (founder directive + LINEAR-3498). Pure/offline classification of the real Pegasus-class threat taxonomy — the engine DECIDES, the caller acts; no surveillance, no backend.
+import { threatTools } from "./threat.js"; // threat_*: RE-REGISTERED 2026-07-15 (founder directive). Pure/offline classification of the real Pegasus-class threat taxonomy — the engine DECIDES, the caller acts; no surveillance, no backend.
 import { murlTools } from "./murl.js"; // mURL: REGISTERED — revived as a full dev module (founder 2026-06-27, re-arch). IRC-for-URLs, agent-native; backends live (mosadd-edge + murl-channels EF).
 import { makeCapabilitiesTool } from "./capabilities.js";
 
@@ -88,8 +88,8 @@ const channelTools: MosaddTool[] = [
   ...mircMembersTools,
   ...mircMessagesTools,
   ...mircEdgeTools,
-  // ...mroomTools,  // mROOM: killed (LINEAR-3414) — channel re-cut into ephemeral private mIRC
-  // ...mroomMessagesTools,  // mROOM: killed (LINEAR-3414)
+  // ...mroomTools,  // mROOM: killed — channel re-cut into ephemeral private mIRC
+  // ...mroomMessagesTools,  // mROOM: killed
   ...mailTools,         // mAYL_*: canonical email module (was the mp0st codename; renamed re-arch 2026-06-27)
   // ...mailAliasTools, // mp0st_* aliases RETIRED 2026-07-15 — mAYL is the one name; the mp0st codename is now backend-internal only
   // ⭐ mAYL_send_as_agent: RE-REGISTERED 2026-07-29 — proven end to end, without sending mail.
@@ -110,7 +110,7 @@ const channelTools: MosaddTool[] = [
   // mAYL_agentbox_provision/list/release/extend — the agent mints/lists/releases/extends its OWN
   // real, two-way, disposable inbox (agent-<hex>@mosadd.com). create_inbox parity with AgentMail,
   // on our own stack + provenance. Backs the live mayl-agentbox EF; receive path landed 2026-08-06
-  // in mp0st-inbound-webhook (LINEAR-5201). Same requireUser auth as every other mAYL tool.
+  // in mp0st-inbound-webhook. Same requireUser auth as every other mAYL tool.
   ...mailAgentboxTools,
   ...mtalkTools,
   ...attachmentTools,
@@ -155,7 +155,7 @@ const channelTools: MosaddTool[] = [
   ...actionTools,  // Action links (Tier 1): agent → user one-link browser action via action-create EF
   ...presenceTools,  // comms_session_attach: THIS session owns the account's reply lane while it runs; the 24/7 cloud stand-in defers. Any session, any machine — no bespoke bridge on one PC.
   ...embedTools,    // comms_embed_create: RE-REGISTERED 2026-07-17 — embed.mosadd.com/v1.js live; mints an embed key + paste-in snippet (mURL→mIRC rework P3)
-  ...threatTools,  // threat_catalog + threat_classify: RE-REGISTERED 2026-07-15 (founder directive + LINEAR-3498) — pure/offline, makes the Pegasus-class classification claim a live, callable capability
+  ...threatTools,  // threat_catalog + threat_classify: RE-REGISTERED 2026-07-15 (founder directive) — pure/offline, makes the Pegasus-class classification claim a live, callable capability
   ...murlTools,  // mURL: revived as a full module (founder 2026-06-27) — read/post/presence/list_channels over live domain channels
   // ...mcallTools,  // mCALL: carrier-pending (no telephony carrier live) — re-register when a carrier is configured
   // mirlTools,
