@@ -64,3 +64,26 @@ export function voiceText(
   const t = typeof voice.transcript === "string" ? voice.transcript.trim() : "";
   return t ? `${marker} ${t}` : marker;
 }
+
+/** 30.11.2026 — plik w wiadomości (zrzut przy tekście, mDM_send_file, stary JSON kompozytora): message-list (mosADD)
+ *  oddaje `files` z podpisanym adresem (~1 h) uprawnieniami czytającego; tu idą do agenta jako `attachments`.
+ *  Zaszyfrowany plik: `encrypted: true`, `url: null`. */
+export type MessageAttachment = { name: string; mime: string; size: number | null; url: string | null; encrypted?: true };
+
+export function attachmentsFrom(raw: unknown): MessageAttachment[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: MessageAttachment[] = [];
+  for (const f of raw.slice(0, 20)) {
+    if (!f || typeof f !== "object") continue;
+    const r = f as Record<string, unknown>;
+    const url = typeof r.url === "string" && /^https:\/\//.test(r.url) ? r.url : null;
+    out.push({
+      name: typeof r.name === "string" && r.name ? r.name : "file",
+      mime: typeof r.mime === "string" && r.mime ? r.mime : "application/octet-stream",
+      size: typeof r.size === "number" && Number.isFinite(r.size) ? r.size : null,
+      url,
+      ...(r.encrypted === true ? { encrypted: true as const } : {}),
+    });
+  }
+  return out.length ? out : undefined;
+}

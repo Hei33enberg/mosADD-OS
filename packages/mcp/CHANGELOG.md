@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/). The `3.0.0-
 
 ## [Unreleased]
 
+## [3.0.2] — 2026-11-30
+
+### Fixed
+- **Agents now see files sent in a conversation.** A screenshot or document sent with a message in a channel or a direct message used to come back from `mIRC_list_messages` / `mDM_list` as the message text alone. Both tools now return `attachments: [{name, mime, size, url}]`, where `url` is a fresh signed link valid for about an hour (fetch it to see the file). This covers files attached to a message and the older format where the file was written into the message as JSON. The link is made with the reader's own permissions, so someone outside the channel or the conversation gets no link. An encrypted file comes back with `encrypted: true` and no `url`.
+
 ## [3.0.1] — 2026-11-30
 
 ### Fixed

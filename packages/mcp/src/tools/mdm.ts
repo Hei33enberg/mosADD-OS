@@ -16,7 +16,7 @@
 
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
-import { formatVoiceIfAny, voiceFields, voiceText } from "./voice-format.js";
+import { formatVoiceIfAny, voiceFields, voiceText, type MessageAttachment } from "./voice-format.js";
 import { invokeFunction, getSupabase, readSupabaseEnv } from "../providers/supabase.js";
 import {
   encryptForPeer,
@@ -403,6 +403,7 @@ async function mDM_list(
     thread_id: string;
     encrypted: boolean;
     voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
+    attachments?: MessageAttachment[];
   }>;
   next_cursor: string | null;
   threads: string[];
@@ -436,6 +437,8 @@ async function mDM_list(
         timestamp: m.timestamp,
         thread_id: m.threadId,
         ...voiceFields(m),
+        // 30.11: pliki (zrzut, dokument) z podpisanym adresem ~1 h — prawa czytającego (strona rozmowy)
+        ...(m.files?.length ? { attachments: m.files } : {}),
       };
       // Legacy plaintext envelope (deprecated path) — unpack directly.
       if (!isE2eeEnvelope(m.payload)) {
@@ -659,7 +662,7 @@ export const mdmTools: MosaddTool[] = [
     annotations: { readOnlyHint: true },
     requires: "any",
     description:
-      "List recent direct messages with a specific contact. Pass contact_id as the identity_id from mDM_list_contacts. Decrypts end-to-end-encrypted messages from the contact automatically; legacy plaintext messages are shown as-is. Optionally filter to a single thread_label.",
+      "List recent direct messages with a specific contact. Pass contact_id as the identity_id from mDM_list_contacts. Decrypts end-to-end-encrypted messages from the contact automatically; legacy plaintext messages are shown as-is. Optionally filter to a single thread_label. FILES: a screenshot or document in the conversation comes back in `attachments: [{name, mime, size, url}]` — `url` is a signed link valid for about an hour, fetch it to see the file; an encrypted file has `encrypted: true` and no url. VOICE: a voice message has `voice: {transcript, audio_url, duration_ms}` and `text` reads \"[voice note — 25s] <transcript>\".",
     inputSchema: mDM_list_input,
     handler: mDM_list as MosaddTool["handler"],
   },

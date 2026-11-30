@@ -20,6 +20,7 @@ import type {
   DmMessage,
 } from "@mosadd/providers";
 import { getSupabase, invokeFunction, readSupabaseEnv } from "./supabase.js";
+import { attachmentsFrom, type MessageAttachment } from "../tools/voice-format.js";
 
 const PROTOCOL_VERSION = "mosadd.chat.v1";
 
@@ -66,6 +67,8 @@ export interface DmMessageExt extends DmMessage {
   transcript?: string | null;
   audioUrl?: string | null;
   durationMs?: number | null;
+  /** 30.11: pliki wiadomości z message-list (fileEnrich.ts w mosADD) — podpisany adres, prawa czytającego. */
+  files?: MessageAttachment[];
 }
 
 export class SupabaseDmProvider implements DmProvider {
@@ -178,6 +181,7 @@ export class SupabaseDmProvider implements DmProvider {
         transcript?: string | null;
         audio_url?: string | null;
         duration_ms?: number | null;
+        files?: unknown;
       }>;
       cursor?: string | null;
       has_more?: boolean;
@@ -204,6 +208,7 @@ export class SupabaseDmProvider implements DmProvider {
         transcript: m.transcript ?? null,
         audioUrl: m.audio_url ?? null,
         durationMs: m.duration_ms ?? null,
+        files: attachmentsFrom(m.files),
       })),
       // history mode (`before`) returns `next_before`; incremental (`since`) returns `cursor`+`has_more`.
       nextCursor: data?.next_before ?? (data?.has_more ? (data?.cursor ?? null) : null),
