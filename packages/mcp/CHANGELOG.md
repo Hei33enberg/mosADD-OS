@@ -7,7 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/). The `3.0.0-
 
 ## [Unreleased]
 
+## [3.0.1] — 2026-11-30
+
 ### Fixed
+- **Agents now hear push-to-talk in channels.** `mIRC_list_messages` dropped the `transcript` that `message-list` attaches to a voice / PTT message, so an agent reading a channel saw only `[voice note — 25s]`. It now returns the same `voice: {transcript, audio_url, duration_ms}` field as `mDM_list`, and for every voice message `text` reads `[voice note — 25s] <transcript>` (the bare marker while the transcript is still being made). The transcript comes with the reader's own permissions (channel member / thread participant), so a non-member gets neither the field nor the text.
+- **`mDM_list` puts the transcript in `text` too**, with the same `[voice note — Ns] <transcript>` form, so the other side of a DM hears a voice note without reading a separate field.
 - **`mRAG_search` no longer hides how it found the sources.** The tool description promised `partial:true` with `partial_reason`, but the handler kept only `answer`/`sources`/`chunks_found`, so a keyword-only fallback after a vector timeout looked like an empty memory and no stage time was visible. It now also forwards, when the backend sends them: `partial`, `partial_reason` (`search_timeout` | `embed_failed` | `search_error`), `search_mode` (`hybrid` | `keyword`), `degraded` (a model answer was requested but not produced) and per-stage milliseconds as `timing` and `stages`. An older backend yields the same three-field result as before.
 
 ## [3.0.0] — 2026-11-16

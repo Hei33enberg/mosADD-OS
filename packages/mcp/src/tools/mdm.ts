@@ -16,7 +16,7 @@
 
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
-import { formatVoiceIfAny, voiceFields } from "./voice-format.js";
+import { formatVoiceIfAny, voiceFields, voiceText } from "./voice-format.js";
 import { invokeFunction, getSupabase, readSupabaseEnv } from "../providers/supabase.js";
 import {
   encryptForPeer,
@@ -427,7 +427,7 @@ async function mDM_list(
     return p;
   };
 
-  const messages = await Promise.all(
+  const surowe = await Promise.all(
     result.messages.map(async (raw) => {
       const m = raw as DmMessageExt;
       const base = {
@@ -477,6 +477,8 @@ async function mDM_list(
       }
     }),
   );
+  // 30.11.2026: druga strona mDM ma USŁYSZEĆ głosówkę — `text` = „[voice note — Ns] <transkrypcja>” (voice-format.ts).
+  const messages = surowe.map((m) => (m.voice ? { ...m, text: voiceText(m.text, m.voice) } : m));
 
   return {
     messages,

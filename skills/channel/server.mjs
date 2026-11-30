@@ -19,10 +19,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const KEY = (process.env.MOSADD_API_KEY || process.env.MOSADD_KEY || "").trim();
 const HUB = (process.env.MOSADD_MCP_URL || "https://mcp.mosadd.com/mcp").trim();
 const POLL_MS = Math.max(5, Number(process.env.MOSADD_POLL_SECONDS || 15)) * 1000;
+const VOICE_HOLD_MS = 45_000;
 const WANT_CHANNELS = (process.env.MOSADD_CHANNELS || "").split(",").map((s) => s.trim().replace(/^#/, "")).filter(Boolean);
 const DM_MODE = (process.env.MOSADD_DM || "all").trim();
 const STATE_DIR = process.env.CLAUDE_PLUGIN_DATA || join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"), "channels", "mosadd");
@@ -256,6 +257,9 @@ async function pollOnce() {
     if (r.status !== "fulfilled") { lastError = String(r.reason?.message || r.reason).slice(0, 200); return; }
     for (const m of r.value) {
       if (!m.id || seen.has(m.id)) continue;
+      // 30.11.2026: PTT dochodzi transkryptem ~24 s po wysłaniu. Głosówka bez transkryptu czeka do VOICE_HOLD_MS od nadania
+      // (nie jest jeszcze „widziana”), żeby sesja USŁYSZAŁA, co powiedziano — potem idzie choćby sam znacznik.
+      if (m.voice && !m.voice.transcript && Date.now() - Date.parse(m.timestamp || "") < VOICE_HOLD_MS) continue;
       seen.add(m.id); changed = true;
       if (self && m.sender_identity_id === self) continue;
       if (m.encrypted && /^<encrypted/.test(m.text || "")) continue;

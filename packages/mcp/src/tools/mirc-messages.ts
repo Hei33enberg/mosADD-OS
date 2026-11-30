@@ -11,7 +11,7 @@
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
-import { formatVoiceIfAny } from "./voice-format.js";
+import { formatVoiceIfAny, voiceFields, voiceText } from "./voice-format.js";
 import { decryptChannelPayload, encryptChannelPayload, unwrapEnvelopeText } from "../crypto/channel-e2ee.js";
 import { decodeStoredPayloadText } from "./channel-payload.js";
 
@@ -135,20 +135,37 @@ async function mIRC_post_message(
   };
 }
 
+type MircListedMessage = {
+  id: string;
+  sender_identity_id: string;
+  text: string;
+  timestamp: string;
+  voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
+};
+
 async function mIRC_list_messages(
   input: z.infer<typeof mIRC_list_messages_input>,
   ctx: MosaddToolContext,
-): Promise<{
-  messages: Array<{ id: string; sender_identity_id: string; text: string; timestamp: string }>;
-  next_cursor: string | null;
-}> {
+): Promise<{ messages: MircListedMessage[]; next_cursor: string | null }> {
   readSupabaseEnv();
   const space_id = input.space_id ?? (await resolveLinkedSpaceId(input.channel_id));
   const thread_id = `chat:${input.channel_id}`;
   ctx.log("debug", "mIRC_list_messages", { thread_id, space_id });
 
+  // 30.11.2026: message-list (mosADD) dokłada do voice/ptt transcript / audio_url / duration_ms uprawnieniami czytającego
+  // (RLS: członek kanału). Do dziś ten kanał je wyrzucał — agent w kanale widział „[voice note — 25s]” i nie słyszał
+  // PTT, choć mDM_list ma te pola od 15.11.
   type MessageListResponse = {
-    messages?: Array<{ id: string; sender_identity_id: string; encrypted_payload: string; created_at: string }>;
+    messages?: Array<{
+      id: string;
+      sender_identity_id: string;
+      encrypted_payload: string;
+      created_at: string;
+      message_type?: string | null;
+      transcript?: string | null;
+      audio_url?: string | null;
+      duration_ms?: number | null;
+    }>;
     next_before?: string | null;
     cursor?: string | null;
   };
@@ -161,13 +178,20 @@ async function mIRC_list_messages(
     before: input.cursor,
   });
 
-  const messages: Array<{ id: string; sender_identity_id: string; text: string; timestamp: string }> = [];
+  const messages: MircListedMessage[] = [];
   for (const m of data?.messages ?? []) {
+    const glos = voiceFields({
+      messageType: m.message_type ?? undefined,
+      transcript: m.transcript ?? null,
+      audioUrl: m.audio_url ?? null,
+      durationMs: m.duration_ms ?? null,
+    });
     messages.push({
       id: m.id,
       sender_identity_id: m.sender_identity_id,
-      text: formatVoiceIfAny(await payloadToText(input.channel_id, m.encrypted_payload)),
+      text: voiceText(formatVoiceIfAny(await payloadToText(input.channel_id, m.encrypted_payload)), glos.voice),
       timestamp: m.created_at,
+      ...glos,
     });
   }
 

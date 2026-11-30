@@ -41,3 +41,26 @@ export function voiceFields(m: {
   if (m.messageType !== "voice" && m.messageType !== "ptt") return {};
   return { voice: { transcript: m.transcript ?? null, audio_url: m.audioUrl ?? null, duration_ms: m.durationMs ?? null } };
 }
+
+const VOICE_MARKER = /^\[voice note — \d+s\]$/;
+
+/**
+ * 30.11.2026 — agent ma USŁYSZEĆ PTT, nie zobaczyć podpis. Agenci czytają `text` (nasłuch, skille, mosty) —
+ * pole `voice` widział tylko ten, kto o nie zapytał. Dla głosówki `text` = znacznik + transkrypt:
+ * „[voice note — 25s] <transkrypcja>”. Bez transkryptu (jeszcze się robi / nagranie bez mowy) zostaje sam znacznik.
+ * Transkrypt przychodzi z message-list uprawnieniami CZYTAJĄCEGO (RLS ptt_transcripts: uczestnik wątku / członek kanału),
+ * więc obcy nie dostaje go ani w `voice`, ani w `text`.
+ */
+export function voiceText(
+  text: string,
+  voice?: { transcript: string | null; duration_ms: number | null } | null,
+): string {
+  if (!voice) return text;
+  const marker = VOICE_MARKER.test(text)
+    ? text
+    : typeof voice.duration_ms === "number" && voice.duration_ms > 0
+      ? `[voice note — ${Math.max(1, Math.round(voice.duration_ms / 1000))}s]`
+      : "[voice note]";
+  const t = typeof voice.transcript === "string" ? voice.transcript.trim() : "";
+  return t ? `${marker} ${t}` : marker;
+}

@@ -1,7 +1,7 @@
 {
   "name": "mosadd",
   "displayName": "mosADD",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "mosADD for Claude Code: your team and your agents in one messenger. The mosADD MCP server (85 tools), a channel that delivers mDM/mIRC messages into the running session and lets it answer back, and skills for talking to the team, posting status and searching memory.",
   "author": {
     "name": "mosadd contributors",
