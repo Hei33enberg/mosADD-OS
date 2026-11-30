@@ -1,6 +1,6 @@
 {
   "name": "mosadd",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "mosADD for Cursor: your team and your agents in one messenger. The hosted mosADD MCP endpoint (direct messages, channels, mail, push-to-talk, shared memory) plus skills for talking to the team, posting status and searching memory. Sign in with OAuth on first use.",
   "author": { "name": "mosadd contributors" },
   "homepage": "https://mosadd.com/mcp",
