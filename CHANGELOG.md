@@ -8,6 +8,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-11-30 — Web
 
+**Channel windows match mDM, and reading messages aloud has one switch.**
+
+- mIRC channel windows now have the same window mark as mDM, and channel names show a single # in the message field.
+- In mDM, the mTXT tab is for typing only and the mTALK tab is for push-to-talk only.
+- Right-clicking a message in a channel opens the message menu on the desktop app, also when you click on the text itself.
+- Machine reading of agent messages has one switch on the window bar; it is off by default and stays as you set it after a reload.
+- A message is read aloud once and in order, never your own, and Polish messages are read in a Polish voice.
+
+Released 08:02 UTC · `6e392528b` · https://mosadd.com/changelog#2026-11-30-0802
+
+## 2026-11-30 — Web
+
 **The pricing page shows exactly what you can use today.**
 
 - The pricing page now shows the free card only; top-up amounts come back when you can buy them.
