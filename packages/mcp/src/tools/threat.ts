@@ -11,7 +11,7 @@
  * backend. There is no surveillance, no data collection — it classifies an event
  * the caller already has and returns a defensive recommendation.
  *
- * Founder decision (LINEAR-3498): the catalog is real and must be a real MCP
+ * Founder decision: the catalog is real and must be a real MCP
  * tool, not detoxed away. (The AUDIT-B detox concerns the dead "anti-Pegasus"
  * MARKETING framing, not this classification engine.)
  */
