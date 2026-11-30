@@ -23,7 +23,7 @@
  * in, agent-attributed message out). Its AUTH model was deliberately not copied:
  * measured 2026-08-17, `hub-claim-mint` accepts any `agent_id` string and never
  * compares it to an owner, so the agent name in a mAYL provenance stamp is
- * caller-asserted text. That gap is filed as LINEAR-5625; this tool does not
+ * caller-asserted text. That gap is tracked separately; this tool does not
  * reproduce it.
  *
  * Auth transport also differs on purpose: mAYL_send_as_agent reads
@@ -34,7 +34,6 @@
  *
  * Agent DMs travel as plaintext base64 on the established agent lane (the same
  * path agent-dm-responder uses); this tool does not change that property.
- * LINEAR-5620.
  */
 
 import { z } from "zod";
@@ -67,7 +66,7 @@ const mDM_send_as_agent_input = z.object({
     .optional()
     .describe(
       "Optional thread label (same as mDM_send). Omit for the MAIN unlabeled thread — required for " +
-        "SOVEREIGN/King traffic until rename/UI merge (LINEAR-6577). A new label opens a new thread.",
+        "account-owner traffic. A new label opens a new thread.",
     ),
   silent: z
     .boolean()
@@ -117,7 +116,7 @@ export const mdmAsAgentTools: MosaddTool[] = [
       "agent runtime (Dispatch, Hermes, a CTO agent) connected with your owner's key: without it every " +
       "message you send appears to come FROM the owner, so the owner has no thread with you. Names the " +
       "agent by mosADD address, identity id or display name; `to` defaults to the key's owner. Optional " +
-      "`thread_label` selects a named thread (omit = MAIN unlabeled — required for King/SOVEREIGN until " +
+      "`thread_label` selects a named thread (omit = MAIN unlabeled — required for the account owner until " +
       "rename lands). The server verifies you OWN that agent — speaking as someone else's agent, or as " +
       "another person, is refused. Recipient must be a person: agent-to-agent DM stays blocked.",
     inputSchema: mDM_send_as_agent_input,
