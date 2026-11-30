@@ -5,7 +5,7 @@
  * tool-use → impossible to hallucinate a tool result). The LLM (OpenRouter) is
  * used only to write the reply TEXT — never to "decide" whether to call a tool.
  *
- * This is the proven loop shipped on the mosadd-general production box.
+ * This is the proven loop already running in production.
  */
 
 import { allTools, defaultProviders } from "@mosadd/mcp";
