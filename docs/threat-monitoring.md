@@ -215,7 +215,7 @@ Of the domain indicators, **4,166 are mercenary-spyware C2s** (1,438 Pegasus + 2
 | C2 beacon by peer IP | 5 IPs | ✅ **Fires** — 9,548 IPs |
 | Domain via reverse-DNS of live peers | never | ✅ **Fires, all OSes** (partial coverage — the fallback where no unprivileged resolver-cache dump exists) |
 | `SPYWARE_PROCESS_MATCH` | never | ❌ **Still never** — 0 indicators; no free feed of desktop process names exists |
-| `SPYWARE_PACKAGE_MATCH` | never | ❌ **Still never** — 644 indicators ready, needs Android package enumeration (LINEAR-4833) |
+| `SPYWARE_PACKAGE_MATCH` | never | ❌ **Still never** — 644 indicators ready, needs Android package enumeration |
 
 **Verification status, stated precisely:** the desktop domain-matching path is verified by unit tests, a verbatim probe, and matching against real indicator data. It has **not yet been run inside a running Electron build with a logged-in session** (version bumped 0.2.17 → 0.2.18; needs a build and one live run). It is not field-proven yet, and should not be described as such.
 
@@ -230,7 +230,7 @@ The roadmap, stated as intent rather than capability. None of this is shipped; w
 | | Goal | Why it matters |
 |---|---|---|
 | **Now** | Behavioural correlation — composite detection from posture + network signals already collected | The only path to live mercenary-spyware detection that doesn't wait on someone else publishing IOCs. This is the moat |
-| **Next** | Android package enumeration so the 644 stalkerware/NoviSpy indicators reach `SPYWARE_PACKAGE_MATCH` ([LINEAR-4833](https://linear.app/ip-ra/issue/LINEAR-4833)) | The data is already in the store; cheapest real capability gain available |
+| **Next** | Android package enumeration so the 644 stalkerware/NoviSpy indicators reach `SPYWARE_PACKAGE_MATCH` | The data is already in the store; cheapest real capability gain available |
 | **Next** | One live Electron run to field-prove the desktop domain path | Verified by tests and probes today; not yet proven in a running build |
 | **Then** | Native iOS collector | iOS is where mercenary spyware concentrates and where we are shallowest. Gated on an Apple Developer account |
 | **Then** | Artifact-path scanning (`SPYWARE_ARTIFACT_PATH`), rogue MDM/configuration-profile detection (`ROGUE_CONFIG_PROFILE`) | Closes the two SPYWARE slots that need no external feed |
