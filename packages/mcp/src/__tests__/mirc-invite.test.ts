@@ -4,7 +4,7 @@
  * mIRC_join adds the KEY's identity (the account, usually a human) to a channel, while
  * message-send signs channel posts with the AGENT — so until the agent itself is a member
  * every post 403s `agent_not_in_channel`. channel-members-manage `invite` has done the right
- * thing since LINEAR-5596 (own agent → auto_joined, no code); the toolkit just never exposed it.
+ * thing for a while (own agent → auto_joined, no code); the toolkit just never exposed it.
  *
  * Pinned here, because each would silently regress:
  *   1. the tool exists, is a network tool, and its description names BOTH outcomes;
