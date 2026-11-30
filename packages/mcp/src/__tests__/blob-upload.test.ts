@@ -7,7 +7,7 @@
  * Buckety `file-blobs` i `voice-blobs` NIE ISTNIEJĄ w projekcie — lista bucketów
  * (16.09) to: secure_vault, brand_assets, chat-files, gemstone-models, voice-messages,
  * chat-attachments, odyssey-media, raydio-media, voice-samples, mayl-attachments,
- * rag-uploads, ptt-recordings, avatars, downloads, orb-media, founder-archive, krol-wrzutki.
+ * rag-uploads, ptt-recordings, avatars, downloads, orb-media, founder-archive and one private bucket.
  *
  * Dwa zamki, każdy pilnuje jednej połowy kontraktu z polityką RLS:
  *   1. bucket, który istnieje I przyjmie ten JWT (chat-files / voice-messages);
