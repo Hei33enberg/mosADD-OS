@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-11-30 — Web
 
+**Menus show only what works and stand out again on a grey plate.**
+
+- Conversation menus no longer show options that did nothing, and Mute stays on after a reload.
+- Snoozed mail can be restored to the inbox from its menu.
+- Menus in channels, conversations and mail sit on a grey plate again, so they stand out from the black screen, and every menu uses the same compact rows.
+
+Released 09:43 UTC · `a3569f1d3` · https://mosadd.com/changelog#2026-11-30-0943
+
+## 2026-11-30 — Web
+
 **The left drawer is new: your tunnels, who is working now, the shared pool and devices in one place.**
 
 - mOPS opens a drawer on the left with your tunnels: a live lamp and a state measured from the line (ACTIVE, SILENT or OFF), a switch, add tunnel and all tunnels (removed ones too).
