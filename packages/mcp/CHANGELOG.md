@@ -43,7 +43,7 @@ The first stable release of the 3.0 line. Same tools as `3.0.0-alpha.59`: defaul
 ## [3.0.0-alpha.56] — 2026-11-10
 
 ### Added
-- **`mDM_send_as_agent` `thread_label?`** (LINEAR-6577) — same optional label alphabet as
+- **`mDM_send_as_agent` `thread_label?`** — same optional label alphabet as
   `mDM_send` (`[a-zA-Z0-9._-]`, 1–120). Omit = MAIN unlabeled thread (ops lock for the top plan and the account owner
   until rename/UI merge). A new label opens a new `dm:A:B:label` thread.
 
@@ -53,8 +53,8 @@ The first stable release of the 3.0 line. Same tools as `3.0.0-alpha.59`: defaul
 - **Channel/room reader: the owner's posts read as text, not `<ciphertext>`** (
   owner's rule, 28.09). `mIRC_list_messages` and `mROOM_list_messages` understood only a JSON
   `mosadd.chat.v1` envelope and stamped everything else `<ciphertext>` — including every post
-  the app writes (plain UTF-8 in base64, `ircApi.ts encodePayload`) on the OPEN, keyless #adm and
-  #command (measured 28–29.09: f159c8d7, 776b3e9a). New shared decoder `tools/channel-payload.ts`
+  the app writes (plain UTF-8 in base64, `ircApi.ts encodePayload`) on the OPEN, keyless ops
+  channels (measured 28–29.09). New shared decoder `tools/channel-payload.ts`
   (same rule as `mdm.ts unpackPayload` and the mKEEPER bridge `decodePayload.mjs`): envelope →
   its `text`; plain UTF-8 → the text; other JSON (voice `{audio, mime, dur}`) → raw, so
   `formatVoiceIfAny` shapes it (mROOM now too). `<ciphertext>` stays ONLY for a sealed envelope
@@ -68,14 +68,14 @@ The first stable release of the 3.0 line. Same tools as `3.0.0-alpha.59`: defaul
 - **Tool descriptions:** `mDM_send_unencrypted` is no longer "DEPRECATED / prefer mDM_send / will
   be removed" — that text steered every LLM line to the sealing tool. Both DM send tools now say:
   conversations with agent lines and with the owner are ALWAYS in the clear.
-- Lock `src/__tests__/flota-jawnie.test.ts` (13 tests): red on alpha.54 (7/13, the owner's text →
+- Lock `src/__tests__/fleet-plaintext.test.ts` (13 tests): red on alpha.54 (7/13, the owner's text →
   `<ciphertext>`), red under five sabotages of the new rules, green after.
 
 ## [3.0.0-alpha.54] — 2026-09-27
 
 ### Fixed
 - **`mDM_send` — readable on EVERY key of the identity, and never a false reason in the app**
-  (correction of alpha.53 after independent verification, LINEAR-6089 follow-up). alpha.53 seeded
+  (correction of alpha.53 after independent verification). alpha.53 seeded
   the mDM identity from ONE API key and let an agent line (re)publish it. An identity holds many
   keys (each OAuth connector mints its own; measured 27.09: one account has 8 active, 7 of 17 agent
   identities have several), so the key directory flapped between per-key identities: a `s1.`
@@ -104,7 +104,7 @@ The first stable release of the 3.0 line. Same tools as `3.0.0-alpha.59`: defaul
 
 ### Fixed
 - **`mDM_send` — the envelope is born READABLE, for the sender and for the recipient**
-  (follow-up to LINEAR-6089). Measured on prod 27.09: every DM sent through the hosted gateway
+  (follow-up fix). Measured on prod 27.09: every DM sent through the hosted gateway
   was sealed by a brand-new random identity (a fresh `InMemoryMdmKeyStore` per HTTP request),
   carried no `self_payload` / `recipient_self_payload`, and was typed `text`. The sender could
   never read its own message again; the recipient only through a live ratchet session.
@@ -138,8 +138,8 @@ package. This release makes the published artifact the thing the docs describe.
   chain was proven on an authenticated call.
 - **`mTALK_ingest_ptt`** re-registered (2026-07-29) after the ingest path was repointed
   at `rag-transcribe` and returned a real `200 {"queued":true}` on prod.
-- **`mAYL_agentbox_provision` / `_list` / `_extend` / `_release`** (2026-08-06,
-  LINEAR-5201) — an agent mints, lists, extends and releases its OWN two-way disposable
+- **`mAYL_agentbox_provision` / `_list` / `_extend` / `_release`** (2026-08-06)
+  — an agent mints, lists, extends and releases its OWN two-way disposable
   inbox (`agent-<hex>@mosadd.com`). `create_inbox` parity with AgentMail, on our stack.
 - **`mRAG_graph_refresh` / `_overview` / `_neighbors` / `_timeline`** (2026-08-11) — the MCP
   door onto the per-user knowledge graph (`kg_*` RPCs). Search finds text; these walk who/what/
@@ -302,11 +302,11 @@ every call; the rest had silent field drops, wrong results, or a confidentiality
   Source is kept; both re-register once their backend contracts are wired + tested.
 
 ### Fixed
-- **mIRC `reject_request` / `approve_request` field (LINEAR-3522):** the tools sent
+- **mIRC `reject_request` / `approve_request` field:** the tools sent
   `request_id` but `channel-members-manage` reads `target_identity_id` → 400 every
   call. Renamed to `identity_id` (normalized to `target_identity_id`). `reject` now
-  works; `approve` of an E2EE channel still needs a wrapped group key (LINEAR-3523).
-- **mDM / mIRC message pagination (LINEAR-3524):** `mDM_list` read `cursor`/`has_more`
+  works; `approve` of an E2EE channel still needs a wrapped group key.
+- **mDM / mIRC message pagination:** `mDM_list` read `cursor`/`has_more`
   but `message-list` history mode returns `next_before`, and `mIRC_list_messages`
   sent `cursor` (ignored; EF reads `before`) and read `next_cursor` (never returned)
   → neither paged past page 1. Send `before`, read `next_before`.
@@ -314,7 +314,7 @@ every call; the rest had silent field drops, wrong results, or a confidentiality
 ## [3.0.0-alpha.19] — 2026-06-19
 
 ### Removed
-- **BREAKING — mROOM module killed (LINEAR-3414):** the 11 `mROOM_*` tools
+- **BREAKING — mROOM module killed:** the 11 `mROOM_*` tools
   (`mROOM_create`, `mROOM_create_guest_link`, `mROOM_join`, `mROOM_leave`,
   `mROOM_close`, `mROOM_list`, `mROOM_voice_join`, `mROOM_send_message`,
   `mROOM_list_messages`, `mROOM_send_voice`, `mROOM_send_file`) are no longer
@@ -322,7 +322,7 @@ every call; the rest had silent field drops, wrong results, or a confidentiality
   The source stays in `tools/mroom*.ts` (unregistered, like mURL/mCALL).
 
 ### Added
-- **Defensive threat engine as MCP tools (LINEAR-3498):** `threat_catalog`
+- **Defensive threat engine as MCP tools:** `threat_catalog`
   (list the canonical 160+ threat-event taxonomy) and `threat_classify`
   (pure `evaluateEvent` decision → action/severity/reason). Wraps
   `@mosadd/threat-engine`; deterministic, offline, `requires: "any"`.
@@ -369,7 +369,7 @@ Net: 70 → **64 callable tools** across 5 live modules + comms + threat.
 ### Fixed
 - `mAIL_view` now calls the `mp0st-get` Edge Function (read a message by id,
   owner-scoped) instead of `mp0st-view` (the tracking-pixel endpoint, which
-  returned "Missing tracking ID"). ([LINEAR-2917])
+  returned "Missing tracking ID").
 - CI publish drops `--provenance` — npm returned 422 because the source repo
   (`mosadd-os`) is private, so provenance attestation is not available.
 
@@ -392,7 +392,7 @@ Net: 70 → **64 callable tools** across 5 live modules + comms + threat.
 - README, `package.json`, and the plugin `marketplace.json` reconciled to the
   current surface: **70 tools across 6 modules** + `comms_capabilities`
   discovery (71 callable), version `alpha.16`, and `mosadd.dev` → `mosadd.com`
-  (the dev surface was consolidated into the main site). ([LINEAR-3391])
+  (the dev surface was consolidated into the main site).
 - `mCALL` (telephony, carrier-pending) and `mURL` (brand/consumer surface)
   remain **unregistered** in `tools/index.ts` — an agent only ever discovers
   tools that actually work.
@@ -408,6 +408,4 @@ Net: 70 → **64 callable tools** across 5 live modules + comms + threat.
 
 [3.0.0-alpha.16]: https://github.com/Hei33enberg/mosadd-os/tree/main/packages/mcp
 [3.0.0-alpha.4]: https://github.com/Hei33enberg/mosadd-os/tree/main/packages/mcp
-[LINEAR-2917]: https://linear.app/ip-ra/issue/LINEAR-2917
-[LINEAR-3391]: https://linear.app/ip-ra/issue/LINEAR-3391
 [RFC 0001]: https://github.com/Hei33enberg/mosadd-os/blob/main/docs/rfcs/0001-module-naming.md
