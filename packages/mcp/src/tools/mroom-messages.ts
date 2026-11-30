@@ -7,7 +7,7 @@
  * RLS policies apply room-membership checks rather than DM contact checks.
  *
  * Voice in rooms (PTT, audio) lands separately via mTALK_start_session
- * over the WebRTC daemon — see LINEAR-2145.
+ * over the WebRTC daemon.
  */
 
 import { z } from "zod";
