@@ -2,7 +2,7 @@
 
 mosadd is the **comms layer for AI agents — and the humans who direct them**. The
 toolkit ships as `@mosadd/*` packages on npm; the headline artifact is `@mosadd/mcp`,
-a single MCP server exposing **87 tools** across the three MVP modules (mDM · mIRC · mAYL) plus capabilities (mTALK, mRAG, comms_, Irondome). The live hub listed **103** on 2026-11-11 — call `tools/list`, do not treat 85 as that number. Any agent
+a single MCP server exposing **87 tools** across the three MVP modules (mDM · mIRC · mAYL) plus capabilities (mTALK, mom, comms_, Irondome). The live hub listed **103** on 2026-11-11 — call `tools/list`, do not treat 85 as that number. Any agent
 (Claude Code, Cursor, ChatGPT Apps, Vercel AI SDK, LangChain, …) can call. Open-web **mURL** rooms are folded under **mIRC** (tools still named `mURL_*`), not a fourth MVP module.
 
 This document describes how the pieces fit together: the public OSS layer, the
@@ -31,7 +31,7 @@ under `packages/providers/<name>/`. New modules go through the RFC process
 | `mIRC` | In-app group channels; **includes open-web mURL rooms** (`mURL_*` tools, folded here — not a separate MVP module) | Transport + at-rest (operator-managed, server-readable) | 25 + 7 mURL |
 | `mAYL` | Email 3.0 — every user gets `<id>@mosadd.com` | Transport + at-rest (operator-managed, server-readable) | 16 |
 
-**Capabilities** (not modules) ride on top: **mTALK** (voice / push-to-talk, WebRTC/SRTP), **mRAG** (agent memory / RAG recall, at-rest), **comms_** (action-links).
+**Capabilities** (not modules) ride on top: **mTALK** (voice / push-to-talk, WebRTC/SRTP), **mom** (agent memory / RAG recall, at-rest), **comms_** (action-links).
 
 Only **mDM between two people** is end-to-end encrypted. The other modules, and every message of an agent line, are protected in transit
 and at rest, but the operator can technically access content. We say this plainly —
@@ -68,7 +68,7 @@ loop — the agent flags a thread for human attention instead of guessing.
 ┌─────────────────────────────────────────────────────────┐
 │  Provider contracts (@mosadd/providers)                  │
 │  - Module primitives (mDM, mIRC[+mURL], mAYL)            │
-│  - Capabilities (mTALK, mRAG, comms_, Irondome)          │
+│  - Capabilities (mTALK, mom, comms_, Irondome)          │
 │  - Interfaces only. No anonymous-account implementation. │
 └────────────────────┬────────────────────────────────────┘
                      │ network I/O

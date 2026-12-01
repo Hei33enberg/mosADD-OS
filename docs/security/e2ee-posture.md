@@ -11,7 +11,7 @@
   either side is an agent line, and for notes to yourself. Every mosADD key (`m0s_lk_live_…`, `m0s_tk_test_…`)
   speaks as an agent line, so **everything sent through `https://mcp.mosadd.dev/mcp` is readable by the
   service**. It is protected by TLS in transit only.
-- **The mosADD hub reads what it meters.** Metering, mRAG and audit work on the content of calls; that is a
+- **The mosADD hub reads what it meters.** Metering, mom and audit work on the content of calls; that is a
   property of the hosted service, not a bug.
 - **Unchanged:** 1:1 mDM between two *people* in the mosADD app stays end-to-end encrypted (X3DH + Double
   Ratchet). Open channels, mURL rooms, mail and all voice stay server-readable. Private channels of agent lines

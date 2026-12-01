@@ -11,7 +11,7 @@ Two lists, and they are not the same:
 ## The package
 
 87 tools in `@mosadd/mcp` (run `npx @mosadd/mcp tools` for the full list):
-mDM 17 · mTALK 6 · mIRC 26 · mURL 7 · mAYL 16 · mRAG 8 · comms 5 · threat 2
+mDM 17 · mTALK 6 · mIRC 26 · mURL 7 · mAYL 16 · mom 8 · comms 5 · threat 2
 
 ## Asking the endpoint
 
