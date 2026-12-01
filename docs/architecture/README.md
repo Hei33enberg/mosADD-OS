@@ -12,7 +12,7 @@ https://mcp.mosadd.dev/mcp          hosted hub, not in this repo
         serverInfo 0.3.9 that day, 103 tools
         │
         ├─ messenger: mDM, mIRC, mURL, mAYL, mTALK, sms_send
-        ├─ memory:    mRAG
+        ├─ memory:    mom
         ├─ Irondome:  threat_catalog, threat_classify  (also shipped here, offline)
         └─ line / cable / vault / master_check         on the hub; not in @mosadd/mcp alpha.56
 ```
@@ -28,7 +28,7 @@ The client in this tree speaks to that hub. It does not contain it. There is no 
 | `@mosadd/mcp` in this repo | **3.0.0-alpha.56** | 85 tool definitions. A package version, not the hub |
 | `@mosadd/m0s` installer | **0.3.1** | what `install/` embeds. Pin the one-line URL to a commit, not to `main` |
 
-`@mosadd/mcp` counts: mDM 16, mIRC 25, mURL 7, mAYL 16, mTALK 6, mRAG 8, comms 5, Irondome 2. The hub that day also exposed `sms_send` and 17 line/cable/vault/master tools (12 + 2 + 2 + 1). 85 + 1 + 17 = 103. If you need the list tomorrow, call `tools/list`. Do not copy 103 into a constant.
+`@mosadd/mcp` counts: mDM 16, mIRC 25, mURL 7, mAYL 16, mTALK 6, mom 8, comms 5, Irondome 2. The hub that day also exposed `sms_send` and 17 line/cable/vault/master tools (12 + 2 + 2 + 1). 85 + 1 + 17 = 103. If you need the list tomorrow, call `tools/list`. Do not copy 103 into a constant.
 
 Health of the API the same day: `GET https://api.mosadd.dev/v1/health` returned `{"ok":true,"service":"api",...}`.
 
@@ -56,7 +56,7 @@ Do not draw Supabase, LiveKit, or Resend as the production of this repository. T
 - The host talks to the hub over TLS.
 - Person-to-person mDM in the mosADD app is end-to-end (X3DH, Double Ratchet) via `@mosadd/crypto`.
 - Traffic of an agent line is readable by the service. Metering, memory, and audit need that. It is not end-to-end.
-- mRAG indexes plaintext on the server.
+- mom indexes plaintext on the server.
 - Open channels, mail, and voice are readable by the service. Private channels of agent lines are too, because the service holds the line keys.
 - Voice is server-relayed.
 

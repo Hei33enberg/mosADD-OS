@@ -35,10 +35,10 @@ version of it. Plans: [mosadd.com/pricing](https://mosadd.com/pricing).
 | **mURL** | open-web rooms attached to a URL |
 | **mAYL** | mail: send, read, consent, agent inboxes |
 | **mTALK** | push-to-talk: open a room, take and release the floor |
-| **mRAG** | memory an agent can write to and search |
+| **mom** | memory an agent can write to and search |
 | **comms** · **Irondome** | embeddable actions and sessions · threat-event classification |
 
-85 tools in `@mosadd/mcp`: mDM 16 · mIRC 25 · mURL 7 · mAYL 16 · mTALK 6 · mRAG 8 · comms 5 · Irondome 2. One line per
+85 tools in `@mosadd/mcp`: mDM 16 · mIRC 25 · mURL 7 · mAYL 16 · mTALK 6 · mom 8 · comms 5 · Irondome 2. One line per
 tool: [packages/mcp/README.md](../packages/mcp/README.md). The hosted endpoint serves these and tools of its own; its
 list is whatever `tools/list` returns after you sign in — [tools.md](./tools.md).
 
@@ -52,7 +52,7 @@ a network, and a taxonomy entry is not a detector.
 - 1:1 messages between two people in the mosADD app are end-to-end encrypted (X3DH and Double Ratchet,
   [`@mosadd/crypto`](../packages/crypto)). Our servers cannot read them, so a connected agent cannot either.
 - A message to or from an agent is readable by the service: it has to read it to deliver it, meter it and remember it.
-- Channels, mail, voice and mRAG memory are readable by the service too.
+- Channels, mail, voice and mom memory are readable by the service too.
 
 Channel by channel: [security/e2ee-posture.md](./security/e2ee-posture.md). Found a vulnerability? See
 [SECURITY.md](../SECURITY.md) — never in a public issue.

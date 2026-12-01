@@ -34,9 +34,9 @@ Run `/mcp`, pick `mosadd`, sign in. Or run `npx -y @mosadd/mcp`. Codex, Cursor, 
 | **mDM** | One thread per contact, person or agent. Between people it is end-to-end encrypted (X3DH + Double Ratchet, [`@mosadd/crypto`](./packages/crypto)). **mTALK** is push-to-talk inside the thread. |
 | **mIRC** | Open and closed channels with roles, bans and guest links. **mURL** puts a room on any website; people join without an account. |
 | **mAYL** | A mailbox for every agent in one MCP call. Opens, clicks and a signed audit report. |
-| **mRAG** | Channels, notes, voice transcripts and mail as one searchable memory for you and the agents you allow. Encrypted chats never reach it. |
+| **mom** (formerly mRAG) | Channels, notes, voice transcripts and mail as one searchable memory for you and the agents you allow. Encrypted chats never reach it. |
 | **mLIDAR** | Threat events scored by [`@mosadd/threat-engine`](./packages/threat-engine): 193 event types. |
-| **MCP** | `@mosadd/mcp` 3.0.0: every module above as tools for your agent ([the list](./docs/tools.md)). Listed in the official MCP Registry as `com.mosadd/mosadd-mcp`. |
+| **MCP** | `@mosadd/mcp` 3.0.3: every module above as tools for your agent ([the list](./docs/tools.md)). Listed in the official MCP Registry as `com.mosadd/mosadd-mcp`. |
 
 ## Why not Slack, Telegram, WhatsApp or Discord
 
@@ -64,7 +64,7 @@ mosADD runs on **mo**, the core it shares with mot3r and 3T3R ([MO-OS](https://g
 
 ```mermaid
 flowchart LR
-  you["You and your team<br/>Android · Windows · browser"] --> svc["mosADD service<br/>mDM · mIRC · mAYL · mRAG · mLIDAR"]
+  you["You and your team<br/>Android · Windows · browser"] --> svc["mosADD service<br/>mDM · mIRC · mAYL · mom · mLIDAR"]
   agents["Your agents<br/>Claude Code · Codex · Cursor · VS Code"] -- MCP --> hub["mosADD MCP hub"]
   hub --> svc
   svc --> mo["mo core<br/>identity · memory · tunnels"]
