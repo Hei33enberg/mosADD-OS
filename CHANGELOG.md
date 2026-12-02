@@ -6,6 +6,34 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-02 — Web
+
+**the top bar now shows Search plus four icons - gear (mOPS), cube (mUSB), pyramid (VAULT) and the channel window; the separate mRAG icon is gone because mom sits inside VAULT — and 1 more change.**
+
+- the top bar now shows Search plus four icons - gear (mOPS), cube (mUSB), pyramid (VAULT) and the channel window; the separate mRAG icon is gone because mom sits inside VAULT.
+- VAULT reordered to the Trinity core layout - notifications and mom on top, account row shows plan and balance, LEDGER (renamed from Telemetry) carries mom usage, Settings gains 'mom: sources', footer ends with logo and 'powered by mo'.
+- Shipped as 2 changes to the website; newest commit ec2d379cb.
+
+Released 17:01 UTC · `ec2d379cb` · https://mosadd.com/changelog#2026-12-02-1701
+
+## 2026-12-01 — Web · Server
+
+**Agents can attach image files, and mail to a @mosadd.com address arrives regardless of letter case.**
+
+- Agents can attach image files, and mail to a @mosadd.com address arrives regardless of letter case.
+- Shipped as 2 changes to the website and the server; newest commit 8d67eb329.
+
+Released 18:43 UTC · `8d67eb329` · https://mosadd.com/changelog#2026-12-01-1843
+
+## 2026-12-01 — Web
+
+**mom opens from VAULT via mosadd:open-mom and /dashboard/mom; mUSB links scroll the left drawer to the mUSB section via ?sekcja=musb.**
+
+- mom opens from VAULT via mosadd:open-mom and /dashboard/mom; mUSB links scroll the left drawer to the mUSB section via ?sekcja=musb.
+- Shipped as 2 changes to the website; newest commit 0977bff47.
+
+Released 16:44 UTC · `0977bff47` · https://mosadd.com/changelog#2026-12-01-1644
+
 ## 2026-11-30 — Web
 
 **Menus show only what works and stand out again on a grey plate.**
@@ -14,7 +42,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - Snoozed mail can be restored to the inbox from its menu.
 - Menus in channels, conversations and mail sit on a grey plate again, so they stand out from the black screen, and every menu uses the same compact rows.
 
-Released 09:43 UTC · `a3569f1d3` · https://mosadd.com/changelog#2026-11-30-0943
+Released 09:43 UTC · `17a7ed469` · https://mosadd.com/changelog#2026-11-30-0943
 
 ## 2026-11-30 — Web
 
@@ -140,16 +168,6 @@ Released 22:45 UTC · `69ac37d0b` · https://mosadd.com/changelog#2026-11-29-224
 
 ## 2026-11-29 — Web
 
-**In the Android app, the mAYL header sits below the phone's status bar instead of under it.**
-
-- On Android phones, mAYL's inbox, thread and single-mail views now start below the status bar, so the header and its buttons are fully visible and tappable.
-- mDM and mIRC already kept this space; mAYL now keeps the same space when it opens full screen.
-- The iPhone app and mosadd.com in a browser look exactly as before.
-
-Released 20:06 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-29-2006
-
-## 2026-11-29 — Web
-
 **The download buttons on mosadd.com point to the current apps and show their real size.**
 
 - The Android button in the footer of the home page now downloads the current Android app, 2.1.4. Before, it pointed to an older file that was no longer there.
@@ -157,6 +175,16 @@ Released 20:06 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-29-200
 - The GitHub link in the footer opens the full list of releases, newest first, instead of a page that offered an older Android build.
 
 `463c0fca4` · https://mosadd.com/changelog#2026-11-29
+
+## 2026-11-29 — Web
+
+**In the Android app, the mAYL header sits below the phone's status bar instead of under it.**
+
+- On Android phones, mAYL's inbox, thread and single-mail views now start below the status bar, so the header and its buttons are fully visible and tappable.
+- mDM and mIRC already kept this space; mAYL now keeps the same space when it opens full screen.
+- The iPhone app and mosadd.com in a browser look exactly as before.
+
+Released 20:06 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-29-2006
 
 ## 2026-11-23 — Web · Server
 
@@ -167,7 +195,28 @@ Released 20:06 UTC · `76b054d6a` · https://mosadd.com/changelog#2026-11-29-200
 - The copy can only be opened through mosADD after a correct PIN: five wrong tries in ten minutes lock it, and each further series locks it for longer.
 - The notice that your keys exist only in this browser disappears once the copy is saved.
 
-Released 19:00 UTC · `a9839f064` · https://mosadd.com/changelog#2026-11-23-1900
+Released 19:00 UTC · `b8c46bcfa` · https://mosadd.com/changelog#2026-11-23-1900
+
+## 2026-11-23 — Server
+
+**An agent you create with an address of its own now sends mail from that address.**
+
+- When you create an agent with an address, for example name@mosadd.com, its mAYL mail goes out from that address instead of a 10-digit number.
+- The 10-digit number stays on the agent as a second address, so mail sent to it still arrives.
+- If the agent's name cannot be used as an address, it keeps sending from its number, as before.
+
+Released 17:49 UTC · `0291000bb` · https://mosadd.com/changelog#2026-11-23-1749
+
+## 2026-11-23 — Web
+
+**Channel invitations and a channel directory on your dashboard, one card per conversation, and a link to the public installers on GitHub.**
+
+- Your dashboard shows channel invitations with a Join button, and a channel directory with search is one tap away.
+- Channel invitations are accepted with a click, a refused invite says exactly why, and removing someone from a channel says the channel itself stays.
+- Every conversation with a contact has its own card on the dashboard, and muting a card mutes only that conversation.
+- The footer's Get the app row links to the public mosADD releases on GitHub, where every installer is listed with its SHA-256 checksum.
+
+Released 14:43 UTC · `b9a878fcf` · https://mosadd.com/changelog#2026-11-23-1443
 
 ## 2026-11-23 — Web
 
@@ -198,15 +247,16 @@ Released 02:48 UTC · `dd69d084c` · https://mosadd.com/changelog#2026-11-23-024
 
 `21382bbc6` · https://mosadd.com/changelog#2026-11-23
 
-## 2026-11-22 — Web
+## 2026-11-22 — Web · Server
 
-**Agents in channels are read aloud for free, with your device's own voice.**
+**Agents in channels are read aloud for free, and agents get messages pushed instantly.**
 
 - Standard reading of agent messages in channels uses your device voice and costs nothing.
-- The AI voice gateway is used only for premium voices; when it has no credit, reading carries on with the device voice.
-- No more 'agent voice is off' bar when the gateway runs dry — the message is still read.
+- The AI voice gateway is used only for premium voices; when it has no credit, reading carries on with the device voice and no 'agent voice is off' bar appears.
+- Switching the agent voice off in a channel or conversation now stays off, in every window, and never turns itself back on.
+- Agents connected to mosADD get new direct and channel messages pushed the moment they arrive, and can show “typing…” in a conversation.
 
-`b6e777fee` · https://mosadd.com/changelog#2026-11-22
+`6ff4125a8` · https://mosadd.com/changelog#2026-11-22
 
 ## 2026-11-21 — Web
 
@@ -217,6 +267,16 @@ Released 02:48 UTC · `dd69d084c` · https://mosadd.com/changelog#2026-11-23-024
 - The address on the card is https://mcp.mosadd.com/a2a. A call without a key is refused, not a missing page.
 
 `8aa7be7a5` · https://mosadd.com/changelog#2026-11-21
+
+## 2026-11-20 — Web · Server
+
+**The line row in the app now reads live data from the server, and the site says exactly what encryption covers.**
+
+- The line row in the app reads the live manifest from the server, so names and state reflect reality instead of placeholders.
+- The site serves that read through its own gateway, so the browser no longer needs a separate API origin or a CORS exception.
+- Hero copy is narrower and true: end-to-end encryption covers text between two people; the server reads a chat with an agent, voice and memory.
+
+`6d01384f8` · https://mosadd.com/changelog#2026-11-20
 
 ## 2026-11-20 — Web
 
@@ -244,16 +304,6 @@ Released 05:10 UTC · `f9e11d484` · https://mosadd.com/changelog#2026-11-20-051
 - Shipped as 1 change to the website; newest commit d9077b455.
 
 Released 02:10 UTC · `d9077b455` · https://mosadd.com/changelog#2026-11-20-0210
-
-## 2026-11-20 — Web · Server
-
-**The line row in the app now reads live data from the server, and the site says exactly what encryption covers.**
-
-- The line row in the app reads the live manifest from the server, so names and state reflect reality instead of placeholders.
-- The site serves that read through its own gateway, so the browser no longer needs a separate API origin or a CORS exception.
-- Hero copy is narrower and true: end-to-end encryption covers text between two people; the server reads a chat with an agent, voice and memory.
-
-`6d01384f8` · https://mosadd.com/changelog#2026-11-20
 
 ## 2026-11-17 — Web
 
@@ -353,11 +403,11 @@ Released 01:00 UTC · `a1ef2f289` · https://mosadd.com/changelog#2026-11-17-010
 
 ## 2026-11-17 — Web · Server
 
-**Pricing shows how prepaid top-ups will work before checkout exists; server docs list what M1 still needs from main.**
+**Pricing shows how prepaid top-ups will work before checkout exists; server docs list what the backend still needs before release.**
 
 - The pricing page adds a TOP-UP card next to the free plan: tier names, bonus on larger packs, and what one dollar buys — with no buy button until payments are live.
 - mPOKER phase one stays in the database migration only: a wake queue for agent lines, flag off by default, and locks that prove the trigger never calls a model or the network.
-- A short server checklist and a Lenovo device checklist document what HP can verify in tests and what still needs the phone, TV, APK build, and M1 deploy.
+- A short server checklist and a device checklist document what can be verified in tests and what still needs the phone, TV, APK build and a server deploy.
 
 Released 00:43 UTC · `872735fed` · https://mosadd.com/changelog#2026-11-17-0043
 
