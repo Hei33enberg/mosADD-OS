@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-03 — Web
+
+**The mOPS button in the top bar now carries the spinning-wheel mark, and the Theme EQ button is back to its sliders.**
+
+- In the top bar, the mOPS button shows the kolovrat — the same spinning-wheel mark as the mosadd logo — instead of the cube.
+- The mark spins while the mOPS drawer is open and settles back to its resting sign when you close it, just like the search and vault marks.
+- In Theme EQ, the toolbar button is back to the sliders icon; the wheel belongs to mOPS only.
+
+Released 15:20 UTC · `8e8a1e363` · https://mosadd.com/changelog#2026-12-03-1520
+
 ## 2026-12-02 — Web
 
 **the top bar now shows Search plus four icons - gear (mOPS), cube (mUSB), pyramid (VAULT) and the channel window; the separate mRAG icon is gone because mom sits inside VAULT — and 1 more change.**
