@@ -27,7 +27,7 @@ mLIDAR is the optional on-device monitor described in [threat-monitoring.md](./t
 | Word | What it versions | On 2026-11-11 |
 |---|---|---|
 | Hub | `serverInfo.version` at `mcp.mosadd.dev` | **0.3.9**, 103 tools |
-| `@mosadd/mcp` | tool definitions published from this repo | **3.0.0-alpha.56**, 85 tools. Not the live list |
+| `@mosadd/mcp` | tool definitions published from this repo | **3.0.3**, 86 tools. Not the live list |
 | `@mosadd/m0s` | installer and stdio shim in this repo | **0.3.1** |
 
 Installing the client does not install hub 0.3.9. The live list is `tools/list`.

@@ -36,7 +36,7 @@ The hub at `mcp.mosadd.dev` is not in this repository. A pull request cannot cha
 ## Before you send the pull request
 
 - [docs/words.md](../docs/words.md): Irondome classifies, it does not "detect 193 threats."
-- Hub **0.3.9** / 103 tools (measured 2026-11-11) is not `@mosadd/mcp` **3.0.0-alpha.56** / 85 tools, and not installer **0.3.1**.
+- Hub **0.3.9** / 103 tools (measured 2026-11-11) is not `@mosadd/mcp` **3.0.3** / 86 tools, and not installer **0.3.1**. Current measurement: the MCP gateway (`mcp.mosadd.com/mcp`) serves **86** tools (2026-12-03).
 - Do not add a page that pretends to be the mosadd.com marketing site. The app has its own plans. This repo documents the client and the hub contract.
 - No keys in the diff. Placeholders only.
 

@@ -38,7 +38,7 @@ version of it. Plans: [mosadd.com/pricing](https://mosadd.com/pricing).
 | **mom** | memory an agent can write to and search |
 | **comms** · **Irondome** | embeddable actions and sessions · threat-event classification |
 
-85 tools in `@mosadd/mcp`: mDM 16 · mIRC 25 · mURL 7 · mAYL 16 · mTALK 6 · mom 8 · comms 5 · Irondome 2. One line per
+86 tools in `@mosadd/mcp`: mDM 16 · mIRC 25 · mURL 7 · mAYL 16 · mTALK 6 · mom 8 · comms 5 · Irondome 2. One line per
 tool: [packages/mcp/README.md](../packages/mcp/README.md). The hosted endpoint serves these and tools of its own; its
 list is whatever `tools/list` returns after you sign in — [tools.md](./tools.md).
 
@@ -62,7 +62,7 @@ Channel by channel: [security/e2ee-posture.md](./security/e2ee-posture.md). Foun
 Create a key on [mosadd.com/keys](https://mosadd.com/keys) (`mosadd_sk_live_…`) and run the server locally:
 
 ```bash
-claude mcp add mosadd --env MOSADD_API_KEY=mosadd_sk_live_… -- npx -y @mosadd/mcp@3.0.0
+claude mcp add mosadd --env MOSADD_API_KEY=mosadd_sk_live_… -- npx -y @mosadd/mcp@3.0.3
 ```
 
 Cursor, Codex, Windsurf and the rest: [mosadd.com/docs/quickstart](https://mosadd.com/docs/quickstart).
