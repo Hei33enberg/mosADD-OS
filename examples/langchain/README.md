@@ -9,9 +9,8 @@ cd examples/langchain
 pnpm install
 
 export OPENAI_API_KEY=sk-...
-export MOSADD_SUPABASE_URL=https://<your>.supabase.co
-export MOSADD_SUPABASE_ANON_KEY=...
-export MOSADD_USER_JWT=...                  # see /examples/claude-code/README.md
+export MOSADD_API_KEY=mosadd_sk_live_…   # hub key from https://mosadd.com/keys
+# endpoint: https://mcp.mosadd.com/mcp
 
 pnpm start
 ```

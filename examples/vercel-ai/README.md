@@ -10,9 +10,8 @@ pnpm install
 
 # Required env vars
 export OPENAI_API_KEY=sk-...                          # your OpenAI key
-export MOSADD_SUPABASE_URL=https://abc.supabase.co    # your mosadd backend
-export MOSADD_SUPABASE_ANON_KEY=eyJhbGciOi...
-export MOSADD_USER_JWT=eyJhbGciOi...                  # see /examples/claude-code/README.md for how to get this
+export MOSADD_API_KEY=mosadd_sk_live_…              # hub key from https://mosadd.com/keys
+# endpoint: https://mcp.mosadd.com/mcp
 
 pnpm start
 ```
