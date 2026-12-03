@@ -8,10 +8,19 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-03 — Web
 
+**The website: 1 fix.**
+
+- Web app: 1 fixed.
+- Shipped as 1 change to the website; newest commit 0cbfaf065.
+
+Released 15:12 UTC · `0cbfaf065` · https://mosadd.com/changelog#2026-12-03-1512
+
+## 2026-12-03 — Web
+
 **The top bar gets its final sign set: a magnifier in search, the spinning wheel on mOPS, sliders back on Theme EQ.**
 
 - In the top bar, the mOPS button shows the kolovrat — the same spinning-wheel mark as the mosadd logo — instead of the cube.
-- The search field shows a plain magnifier now; the mRAG brain mark moved out of the top bar, and tapping the field still opens mRAG.
+- The search field shows the cube mark again — its original home; the magnifier and the mRAG brain mark both moved out of the top bar, and tapping the field still opens mRAG.
 - The mark spins while the mOPS drawer is open and settles back to its resting sign when you close it, just like the vault mark.
 - In Theme EQ, the toolbar button is back to the sliders icon; the wheel belongs to mOPS only.
 
