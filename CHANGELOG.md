@@ -11,9 +11,9 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 **The website: 1 fix.**
 
 - Web app: 1 fixed.
-- Shipped as 1 change to the website; newest commit 0cbfaf065.
+- Shipped as 1 change to the website; newest commit 9bbd10620.
 
-Released 15:12 UTC · `0cbfaf065` · https://mosadd.com/changelog#2026-12-03-1512
+Released 15:29 UTC · `9bbd10620` · https://mosadd.com/changelog#2026-12-03-1529
 
 ## 2026-12-03 — Web
 
