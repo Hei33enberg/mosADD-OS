@@ -110,6 +110,27 @@ const mp0st_notify_input = z.object({
   limit: z.number().int().min(1).max(200).optional().describe("Max events. Default 50."),
 });
 
+// mAYL_manage (MCP step 6, audit 06.12 item 9): what a person does to their mail in the app —
+// read / unread, star, spam (received mail), snooze, and fetching attachments. Owner-scoped on the
+// server (mp0st-manage). No delete here: that is mAYL_delete.
+const mp0st_manage_input = z.object({
+  message_id: MessageId,
+  action: z
+    .enum(["mark_read", "mark_unread", "star", "unstar", "spam", "not_spam", "snooze", "unsnooze", "attachment_get"])
+    .describe(
+      "mark_read/mark_unread; star/unstar; spam/not_spam (received mail only); snooze (needs `until`) / unsnooze; attachment_get (signed download links, valid 10 min).",
+    ),
+  until: z
+    .string()
+    .optional()
+    .describe("For snooze: ISO-8601 time when the email comes back (in the future, at most one year ahead)."),
+  attachment_id: z
+    .string()
+    .uuid()
+    .optional()
+    .describe("For attachment_get: one attachment (from a previous attachment_get). Omit to get all attachments of the email."),
+});
+
 interface MailListItem {
   message_id: string;
   direction: "inbound" | "outbound";
@@ -288,6 +309,25 @@ async function mp0st_notify(
   return await invokeFunction("mp0st-notify", { action: "feed", since: input.since ?? null, limit: input.limit ?? 50 });
 }
 
+async function mp0st_manage(
+  input: z.infer<typeof mp0st_manage_input>,
+  ctx: MosaddToolContext,
+): Promise<Record<string, unknown>> {
+  readSupabaseEnv();
+  if (input.action === "snooze" && !input.until) {
+    throw new Error("mAYL_manage snooze requires `until` (ISO-8601 time in the future).");
+  }
+  ctx.log("debug", "mAYL_manage invoking mp0st-manage", { message_id: input.message_id, action: input.action });
+  const res = await invokeFunction<Record<string, unknown> & { error?: string }>("mp0st-manage", {
+    message_id: input.message_id,
+    action: input.action,
+    until: input.until ?? null,
+    attachment_id: input.attachment_id ?? null,
+  });
+  if (res && typeof res.error === "string") throw new Error(res.error);
+  return res;
+}
+
 // ---- Registration ----
 
 export const mailTools: MosaddTool[] = [
@@ -399,5 +439,15 @@ export const mailTools: MosaddTool[] = [
       "Recent engagement feed across ALL your sent mail — the 'who just opened/clicked my mail' notifications stream (opens, clicks, forwards, reader print/copy signals), newest first, each with the email subject + recipient. Poll: pass the returned `cursor` back as `since` to get only new activity. Owner-scoped.",
     inputSchema: mp0st_notify_input,
     handler: mp0st_notify as MosaddTool["handler"],
+  },
+  {
+    name: "mAYL_manage",
+    title: "Manage an email",
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+    requires: "network",
+    description:
+      "Do to one of your emails what you can do in the app: mark_read / mark_unread, star / unstar, spam / not_spam (received mail), snooze until a time / unsnooze, or attachment_get (signed download links for its attachments, valid 10 min). Owner-scoped: only your own mail. Deleting is mAYL_delete.",
+    inputSchema: mp0st_manage_input,
+    handler: mp0st_manage as MosaddTool["handler"],
   },
 ];

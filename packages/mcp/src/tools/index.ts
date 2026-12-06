@@ -16,9 +16,9 @@
  * (= allTools.length) below; ALWAYS reference that, never re-hard-code a number that drifts.
  * Breakdown (2026-09-03, from allTools in this tree; the live tools/list on mcp.mosadd.com catches up
  * when the alpha carrying mIRC_invite is published and the gateway redeployed):
- * modules mDM 18 · mIRC 27 · mURL 7 · mAYL 16 = 68; capabilities mTALK 6 · mRAG 8 ·
+ * modules mDM 18 · mIRC 27 · mURL 7 · mAYL 17 = 69; capabilities mTALK 6 · mRAG 8 ·
  * comms 5 (action_create/action_frame_get/embed_create/capabilities/session_attach) · Irondome/threat 2
- * = 21. 68 + 21 = 89 (30.11: + mIRC_read_file, mDM_read_file; 06.12: + mDM_send_ptt, mIRC_send_ptt — PTT with the floor, D43.422). (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
+ * = 21. 69 + 21 = 90 (07.12: + mAYL_manage — read/star/spam/snooze/attachments, MCP step 6; 30.11: + mIRC_read_file, mDM_read_file; 06.12: + mDM_send_ptt, mIRC_send_ptt — PTT with the floor, D43.422). (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
  * identity while channel posts are signed by the AGENT, so every channel created from the toolkit was mute
  * until its agent was added from the app — mIRC_invite wraps channel-members-manage `invite`: own agent →
  * auto_joined, anyone else → invite code. mDM 16 = 14 + mDM_send_as_agent/mDM_list_my_agents added 2026-08-17: an MCP key

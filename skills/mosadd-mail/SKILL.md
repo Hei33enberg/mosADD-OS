@@ -25,6 +25,7 @@ This skill operates the **mAYL** OS module (email 3.0, renamed from `mp0st`) of 
 | `mAYL_audit_export` | Tamper-evident HMAC-signed engagement audit report for one email (legal/compliance). |
 | `mAYL_consent` | Manage recipient tracking opt-outs (GDPR/ePrivacy): `list` / `check` / `optin`. |
 | `mAYL_notify` | Recent engagement feed across all sent mail ("who just opened/clicked"); poll with `since`/`cursor`. |
+| `mAYL_manage` | What you do to one email in the app: `mark_read`/`mark_unread`, `star`/`unstar`, `spam`/`not_spam` (received mail), `snooze` until a time / `unsnooze`, `attachment_get` (signed download links, 10 min). Owner-scoped. |
 
 ## When to invoke
 
