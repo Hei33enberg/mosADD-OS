@@ -6,14 +6,26 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-03 — Web
+## 2026-12-06 — Web
 
-**The website: 1 fix.**
+**Audio files in channels now play with real controls, and menus and the channel header line up on one even grid.**
 
-- Web app: 1 fixed.
-- Shipped as 1 change to the website; newest commit 9bbd10620.
+- An audio file posted in a channel gets its own player: play and pause, jump 10 seconds back or forward, previous and next, and playback speed — the same on phone, desktop and web.
+- Channel audio joins the same listening queue as voice notes, so one tap moves you through everything in the thread.
+- Rows in the message, card and mail menus and the channel header now sit on the same spacing as the rest of the app; on touch screens every row stays a full finger high.
+- Section names in the left drawer and the offline bar now follow your language setting.
+- Status dots in the left drawer show again, and removing an attachment in a channel uses the app's own remove mark.
 
-Released 15:29 UTC · `9bbd10620` · https://mosadd.com/changelog#2026-12-03-1529
+Released 14:30 UTC · `1f5742dc8` · https://mosadd.com/changelog#2026-12-06-1430
+
+## 2026-12-03 — Desktop 0.2.58 — Apps
+
+**Desktop 0.2.58: screen protection stays on in every window, and mDM keeps working over your local network even without internet.**
+
+- Screen protection is now always on for every window with no switch to turn it off, so other apps cannot watch what you type or read.
+- mDM now runs over your local network even when there is no internet, so messages keep flowing between your own devices.
+
+`f30b39f03` · https://mosadd.com/changelog#v0.2.58
 
 ## 2026-12-03 — Web
 
