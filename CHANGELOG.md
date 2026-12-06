@@ -8,6 +8,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-06 — Web · Server
 
+**Notifications open the right conversation without restarting the app, sent messages no longer vanish, and contact cards work again.**
+
+- Tapping a notification opens the conversation inside the running app instead of restarting it; a voice message or push-to-talk opens on mTALK.
+- A message you have just sent no longer disappears from your own screen.
+- Sharing a contact card in a direct message works again.
+- A code block or a long paste can go out as a file, mail attachments work in mAYL, and the [+] sheet uses one file size limit everywhere.
+
+Released 22:59 UTC · `03ffbe0b6` · https://mosadd.com/changelog#2026-12-06-2259
+
+## 2026-12-06 — Web · Server
+
 **Opening a conversation from a notification keeps new messages marked as new until you have actually seen them — and 1 more change.**
 
 - Opening a conversation from a notification keeps new messages marked as new until you have actually seen them.
