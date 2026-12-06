@@ -6,6 +6,28 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-06 — Server · Web
+
+**Private by default: strangers can no longer message you directly, blocks hold on our servers, and name search finds only people who allow it.**
+
+- A direct message from someone you have not accepted now arrives as a contact request; you read it once you accept, and declining deletes it.
+- Blocking someone now stops their direct messages on our servers, whichever app or device they use.
+- Searching for a name no longer returns strangers from the whole network: only people in your app, your contacts, or people who turned on Others can find me, which is off by default.
+- New accounts get a longer address derived from their own key, so two sign-ups can never get the same one; existing addresses keep working as before.
+- Family and crew apps built on mosADD leave out the public parts: no searching strangers by age or city, no public wall, no public room directory and no guest access without an account.
+
+Released 15:30 UTC · `b4543f6d4` · https://mosadd.com/changelog#2026-12-06-1530
+
+## 2026-12-06 — Server · Web
+
+**Automatic security rules can now only warn, lock or clear keys — wiping, panic and transfers need your own hand.**
+
+- A rule fired by a detector — an unknown USB device, a threat class, a severity level — can warn you, lock the app or clear keys from memory, and nothing more.
+- Wiping the device, panic, export to a link and transfers to another account stay available only for your own panic button and your own session gestures.
+- The server refuses such an action even for an older rule, and the rules list in Security shows only the actions a trigger is allowed to run.
+
+Released 15:10 UTC · `d09f57dfa` · https://mosadd.com/changelog#2026-12-06-1510
+
 ## 2026-12-06 — Web
 
 **Audio files in channels now play with real controls, and menus and the channel header line up on one even grid.**
