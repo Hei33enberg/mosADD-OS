@@ -81,6 +81,11 @@ export interface ApprovalRequest {
   summary: string;
   /** On a second call: check this request instead of opening a new one. The gate must check action + subject match. */
   approvalId?: string;
+  /**
+   * sha256 (hex) of the tool's arguments without approvalId/approval_id. When set, the gate also checks it on the
+   * repeat call, so an approval for "delete X" cannot be spent on different parameters. Optional: block/report leave it unset.
+   */
+  argsHash?: string;
 }
 
 export type ApprovalResult =
