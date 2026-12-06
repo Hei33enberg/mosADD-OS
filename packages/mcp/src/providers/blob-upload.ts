@@ -114,14 +114,15 @@ export async function uploadBlob(args: UploadBlobArgs): Promise<AttachmentDescri
   const env = readSupabaseEnv();
   const sb = getSupabase();
   const bucket = args.bucket ?? defaultBucket(args.kind);
-  const ext = args.filename?.split(".").pop() ?? mimeExt(args.mime);
+  const mime = normalizeMime(args.mime, args.filename);
+  const ext = args.filename?.split(".").pop() ?? mimeExt(mime);
   // ⛔ KOLEJNOŚĆ SEGMENTÓW JEST CZĘŚCIĄ KONTRAKTU Z POLITYKĄ: <auth.uid()>/<wątek>/<uuid>.<ext>.
   const folder = args.prefix ? args.prefix.replace(/[^a-zA-Z0-9._/-]/g, "-").replace(/^\/+|\/+$/g, "") : "";
   const path = [ownerFolder(env.userJwt), folder, `${randomId()}${ext ? "." + ext : ""}`]
     .filter(Boolean).join("/");
 
   const { error } = await sb.storage.from(bucket).upload(path, args.bytes, {
-    contentType: args.mime,
+    contentType: mime,
     upsert: false,
   });
   if (error) {
@@ -132,12 +133,44 @@ export async function uploadBlob(args: UploadBlobArgs): Promise<AttachmentDescri
     kind: args.kind,
     bucket,
     path,
-    mime: args.mime,
+    mime,
     duration_ms: args.duration_ms ?? null,
     key_ref: args.key_ref ?? null,
     filename: args.filename ?? null,
     size_bytes: args.bytes.byteLength,
   };
+}
+
+// 2026-12-06: an agent put the FILENAME into `mime` ("AUDYT.md", "AUDYT-MOSADDDEV-06-12.zip"); it went out as the
+// Content-Type header and storage refused every file (415 FST_ERR_CTP_INVALID_MEDIA_TYPE, surfaced as "Invalid
+// Content-Type header"). Measured on M1, 72 h: 6/6 MCP file uploads refused, app (multipart) 6/6 and gateway voice 50/50 fine.
+// A value that is not type/subtype never reaches storage as a type: it is inferred from the extension of the filename
+// (or of the value itself), else application/octet-stream.
+const MEDIA_TYPE_RE = /^[a-z0-9][a-z0-9!#$&^_.+-]*\/[a-z0-9][a-z0-9!#$&^_.+-]*$/;
+const EXT_MIME: Record<string, string> = {
+  zip: "application/zip", gz: "application/gzip", tar: "application/x-tar", "7z": "application/x-7z-compressed",
+  pdf: "application/pdf", json: "application/json", xml: "application/xml", csv: "text/csv", tsv: "text/tab-separated-values",
+  md: "text/markdown", markdown: "text/markdown", txt: "text/plain", log: "text/plain", html: "text/html", htm: "text/html",
+  css: "text/css", js: "text/javascript", mjs: "text/javascript", ts: "text/plain", yaml: "application/yaml", yml: "application/yaml",
+  png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", heic: "image/heic",
+  mp3: "audio/mpeg", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", m4a: "audio/mp4", wav: "audio/wav", webm: "audio/webm",
+  mp4: "video/mp4", mov: "video/quicktime",
+  doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+};
+
+/** A media type storage accepts: the given one when it is type/subtype (lower-cased, parameters kept), else inferred. */
+export function normalizeMime(mime: string, filename?: string | null): string {
+  const raw = String(mime ?? "").trim();
+  const [base, ...params] = raw.split(";");
+  const type = (base ?? "").trim().toLowerCase();
+  if (MEDIA_TYPE_RE.test(type)) return [type, ...params.map((p) => p.trim()).filter(Boolean)].join("; ");
+  for (const name of [filename, raw]) {
+    const ext = name && name.includes(".") ? name.split(".").pop()!.trim().toLowerCase() : "";
+    if (ext && EXT_MIME[ext]) return EXT_MIME[ext];
+  }
+  return "application/octet-stream";
 }
 
 function mimeExt(mime: string): string {

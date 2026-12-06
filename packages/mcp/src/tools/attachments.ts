@@ -32,7 +32,7 @@ const Base64Body = z
   .max(20_000_000)
   .describe("Attachment bytes as base64 (or a data: URL). MCP is JSON-only, so binary is base64-encoded. Max ~15 MB decoded.");
 
-const Mime = z.string().min(1).max(120).describe("MIME type, e.g. audio/ogg, application/pdf, image/png.");
+const Mime = z.string().min(1).max(120).describe("MIME type (type/subtype), e.g. audio/ogg, application/pdf, image/png, application/zip, text/markdown — not the filename. A value that is not a MIME type is replaced by the type of the filename's extension (else application/octet-stream).");
 const DurationMs = z.number().int().positive().optional().describe("Audio clip length in ms (voice only), if known.");
 const Filename = z.string().min(1).max(255).optional().describe("Original filename (file only).");
 const ReplyTo = z.string().optional().describe("Optional id of the message being replied to.");
