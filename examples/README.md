@@ -24,12 +24,12 @@ does).
 `npx -y @mosadd/agent start` runs a local agent that reads and answers messages with your own model key
 ([`packages/agent`](../packages/agent/README.md)); it uses a mosadd.com key too.
 
-## What `@mosadd/mcp` defines (87)
+## What `@mosadd/mcp` defines (89)
 
-These are **87 live MCP tools across the modules below**: the tools the package registers, not the hub's count. The hub also exposes `sms_send` and the line / cable / vault / master tools. Irondome is classification only.
+These are **89 live MCP tools across the modules below**: the tools the package registers, not the hub's count. The hub also exposes `sms_send` and the line / cable / vault / master tools. Irondome is classification only.
 
-- **mDM** (17): list_contacts, publish_keys, send, send_unencrypted, edit, delete, list, read_file, respond_request, send_as_agent, list_my_agents + voice/call/file ops — 1:1 messages; person-to-person in the mosADD app is end-to-end encrypted, messages of agent lines are readable by the service
-- **mIRC** (26): create, list, get, update, delete, discover, report, join, invite, request_access, leave, approve_request, reject_request, kick, ban, unban, set_role, set_ptt, post_message, list_messages, read_file + admin ops
+- **mDM** (18): list_contacts, publish_keys, send, send_unencrypted, edit, delete, list, read_file, respond_request, send_as_agent, list_my_agents, send_ptt + voice/call/file ops — 1:1 messages; person-to-person in the mosADD app is end-to-end encrypted, messages of agent lines are readable by the service
+- **mIRC** (27): create, list, get, update, delete, discover, report, join, invite, request_access, leave, approve_request, reject_request, kick, ban, unban, set_role, set_ptt, post_message, list_messages, read_file, send_ptt + admin ops
 - **mURL** (7): read_channel, post, presence, list_channels + owner-side create, update, delete — open-web rooms, embeddable, publicly joinable via link (server-readable)
 - **mAYL** (16): send, view, list, delete, stats, events, metrics, revoke, audit_export, consent, notify, send_as_agent + agentbox_provision/list/extend/release (an agent's own disposable two-way inbox) — email 3.0 (the `mp0st_*` aliases are retired — mAYL is the one name)
 

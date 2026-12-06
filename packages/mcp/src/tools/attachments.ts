@@ -50,7 +50,7 @@ const ThreadLabel = z
 // ---- Helpers ----
 
 /** Deterministic DM thread id (sorted pair) — must match mdm.ts dmThreadId. */
-function dmThreadId(selfId: string, otherId: string, label?: string): string {
+export function dmThreadId(selfId: string, otherId: string, label?: string): string {
   const [a, b] = [selfId, otherId].sort();
   return label ? `dm:${a}:${b}:${label}` : `dm:${a}:${b}`;
 }
@@ -67,12 +67,12 @@ function dmThreadId(selfId: string, otherId: string, label?: string): string {
  *   - does voice/file still require a (possibly empty) encrypted_payload caption?
  *   - mDM: who seals the blob + mints key_ref — this tool, or the EF?
  */
-async function sendAttachmentMessage(
+export async function sendAttachmentMessage(
   ctx: MosaddToolContext,
   args: {
     space_id: string;
     thread_id: string;
-    message_type: "voice" | "file";
+    message_type: "voice" | "file" | "ptt";
     attachment: AttachmentDescriptor;
     caption?: string;
     reply_to_id?: string;
@@ -114,7 +114,7 @@ async function sendAttachmentMessage(
 }
 
 /** Resolve a channel's backing space id — mirrors mirc-messages.ts. */
-async function resolveLinkedSpaceId(channelId: string): Promise<string> {
+export async function resolveLinkedSpaceId(channelId: string): Promise<string> {
   type GetResponse = { channel?: { metadata?: { linked_space_id?: string } | null }; linked_space_id?: string };
   const data = await invokeFunction<GetResponse>("channel-manage", { action: "get", channel_id: channelId });
   const spaceId = data?.linked_space_id ?? data?.channel?.metadata?.linked_space_id;
