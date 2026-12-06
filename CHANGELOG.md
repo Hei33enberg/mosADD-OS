@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-06 — Web
+
+**The top bar keeps just two drawers on the right: your people and agents, and your VAULT.**
+
+- On the right of the top bar there are now exactly two marks: the drawer with your people, agents and tunnels, and the VAULT pyramid.
+- The cube left the search field; tapping search still opens your search, and everything on the left of the bar stays as it was.
+
+Released 16:40 UTC · `a8f4883a8` · https://mosadd.com/changelog#2026-12-06-1640
+
 ## 2026-12-06 — Server · Web
 
 **Private by default: strangers can no longer message you directly, blocks hold on our servers, and name search finds only people who allow it.**
