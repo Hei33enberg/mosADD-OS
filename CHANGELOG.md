@@ -6,48 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-06 — Web
+## 2026-12-06 — Web · Server · Apps
 
-**The top bar keeps just two drawers on the right: your people and agents, and your VAULT.**
+**One day, one update: two drawers on the right, sign-in with your m0id number, mosadd.dev on its own server, the new mosadd.com story page with pricing, and family apps where the admin sees and approves every new device.**
 
-- On the right of the top bar there are now exactly two marks: the drawer with your people, agents and tunnels, and the VAULT pyramid.
-- The cube left the search field; tapping search still opens your search, and everything on the left of the bar stays as it was.
+- Web: the top bar keeps two drawers on the right, your people and agents and your VAULT, and on a wide screen both stay open side by side; you sign in with your m0id number; holding or right-clicking a card or message opens the same menu everywhere; small buttons take a full fingertip; audio files in channels get a real player; mail and website chat stay in place on Android with the keyboard open; the Windows and Android download buttons point to the current installers again.
+- Sites: mosadd.dev now runs on its own server with the full ops deck and the app; mosadd.com/com shows the new one-screen story page and /com/pricing lists what you pay; /deploy sets up your own family or crew messenger in three clicks, and hosting providers can join at /partners.
+- Server: private by default, so strangers' direct messages arrive as contact requests, blocks hold on our servers and name search finds only people who allow it; a reply can quote only a message from the same conversation; automatic security rules can only warn, lock or clear keys; your identity key is published right after sign-up and sign-up accepts key-based addresses; mADD answers on a faster, cheaper model billed by the published price list.
+- Family and crew apps: a member's new device or new key waits until the admin taps Allow or Cut off, and the admin gets an alert for new devices, data exports and sign-ins on the app's own server; every person has a LEDGER with balances, budgets and requests, and their own rights in the app; a senior profile starts with large text and a guided first visit; the server package for these apps was published today as feature updates, latest version 310d392 at 17:01 UTC.
+- Apps: the installed Windows, macOS and Android apps load the live site, so everything above reaches them without reinstalling; current downloads are Windows 0.2.58 and Android 2.1.4.
 
-Released 16:40 UTC · `a8f4883a8` · https://mosadd.com/changelog#2026-12-06-1640
-
-## 2026-12-06 — Server · Web
-
-**Private by default: strangers can no longer message you directly, blocks hold on our servers, and name search finds only people who allow it.**
-
-- A direct message from someone you have not accepted now arrives as a contact request; you read it once you accept, and declining deletes it.
-- Blocking someone now stops their direct messages on our servers, whichever app or device they use.
-- Searching for a name no longer returns strangers from the whole network: only people in your app, your contacts, or people who turned on Others can find me, which is off by default.
-- New accounts get a longer address derived from their own key, so two sign-ups can never get the same one; existing addresses keep working as before.
-- Family and crew apps built on mosADD leave out the public parts: no searching strangers by age or city, no public wall, no public room directory and no guest access without an account.
-
-Released 15:30 UTC · `b4543f6d4` · https://mosadd.com/changelog#2026-12-06-1530
-
-## 2026-12-06 — Server · Web
-
-**Automatic security rules can now only warn, lock or clear keys — wiping, panic and transfers need your own hand.**
-
-- A rule fired by a detector — an unknown USB device, a threat class, a severity level — can warn you, lock the app or clear keys from memory, and nothing more.
-- Wiping the device, panic, export to a link and transfers to another account stay available only for your own panic button and your own session gestures.
-- The server refuses such an action even for an older rule, and the rules list in Security shows only the actions a trigger is allowed to run.
-
-Released 15:10 UTC · `d09f57dfa` · https://mosadd.com/changelog#2026-12-06-1510
-
-## 2026-12-06 — Web
-
-**Audio files in channels now play with real controls, and menus and the channel header line up on one even grid.**
-
-- An audio file posted in a channel gets its own player: play and pause, jump 10 seconds back or forward, previous and next, and playback speed — the same on phone, desktop and web.
-- Channel audio joins the same listening queue as voice notes, so one tap moves you through everything in the thread.
-- Rows in the message, card and mail menus and the channel header now sit on the same spacing as the rest of the app; on touch screens every row stays a full finger high.
-- Section names in the left drawer and the offline bar now follow your language setting.
-- Status dots in the left drawer show again, and removing an attachment in a channel uses the app's own remove mark.
-
-Released 14:30 UTC · `1f5742dc8` · https://mosadd.com/changelog#2026-12-06-1430
+`abf65d4df` · https://mosadd.com/changelog#2026-12-06
 
 ## 2026-12-03 — Desktop 0.2.58 — Apps
 
