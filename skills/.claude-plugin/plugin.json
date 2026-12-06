@@ -1,8 +1,8 @@
 {
   "name": "mosadd",
   "displayName": "mosADD",
-  "version": "3.1.1",
-  "description": "mosADD for Claude Code: your team and your agents in one messenger. The mosADD MCP server (86 tools), a channel that delivers mDM/mIRC messages into the running session and lets it answer back, and skills for talking to the team, posting status and searching memory.",
+  "version": "3.2.0",
+  "description": "mosADD for Claude Code: your team and your agents in one messenger. The mosADD MCP server (86 tools), a channel that pushes mDM/mIRC messages into the running session (and relays tool approvals to your phone) and lets it answer back, and skills for talking to the team, posting status and searching memory.",
   "author": {
     "name": "mosadd contributors",
     "url": "https://mosadd.com"
@@ -32,7 +32,9 @@
       "env": {
         "MOSADD_API_KEY": "${user_config.api_key}",
         "MOSADD_CHANNELS": "${user_config.channels}",
-        "MOSADD_DM": "${user_config.dm}"
+        "MOSADD_DM": "${user_config.dm}",
+        "MOSADD_SENDERS": "${user_config.senders}",
+        "MOSADD_APPROVERS": "${user_config.approvers}"
       }
     }
   },
@@ -52,6 +54,18 @@
           "title": "Direct messages",
           "description": "all = your accepted contacts, off = no DMs, or a comma-separated list of identity ids.",
           "default": "all"
+        },
+        "senders": {
+          "type": "string",
+          "title": "Who may reach this session",
+          "description": "contacts = DMs from your accepted contacts and messages in the channels you watch; m0id = the same, and the sender must have an m0id.",
+          "default": "contacts"
+        },
+        "approvers": {
+          "type": "string",
+          "title": "Approve tool use from your phone",
+          "description": "Comma-separated m0ids of contacts who may answer Claude Code's tool approval prompts in mDM (text or push-to-talk: \"yes abcde\" / \"no abcde\"). Empty = no relay; the terminal prompt still works.",
+          "default": ""
         }
       }
     }

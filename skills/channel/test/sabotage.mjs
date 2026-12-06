@@ -1,0 +1,48 @@
+// Sabotage run: break one guard of server.mjs in a temporary copy and require the matching test to go RED.
+// A guard whose test stays green under sabotage is not guarded. Exit 0 = every sabotage was caught.
+//   node skills/channel/test/sabotage.mjs
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SRC = readFileSync(join(HERE, "..", "server.mjs"), "utf8").split("\r\n").join("\n");
+const TEST = join(HERE, "channel.test.mjs");
+
+const CASES = [
+  { id: "S1", what: "reconnect without Last-Event-ID, from now", test: "sleeping agent",
+    from: 'if (cursor) headers["last-event-id"] = cursor;', to: "/* sabotage */",
+    and: ['url.searchParams.set("ack", "read");', 'url.searchParams.set("ack", "read"); url.searchParams.set("from", "now");'] },
+  { id: "S2", what: "no state file → ignore the hub cursor", test: "lost state file",
+    from: 'url.searchParams.set("ack", "read");', to: 'url.searchParams.set("ack", "read"); if (!cursor) url.searchParams.set("from", "now");' },
+  { id: "S3", what: "sender gate off", test: "gate:", from: "const why = gate(m);", to: "const why = null;" },
+  { id: "S4", what: "m0id not required in m0id mode", test: "m0id mode", from: 'if (!m0) return "no_m0id";', to: "" },
+  { id: "S5", what: "verdict from anyone", test: "permission relay", from: "if (!m0 || !APPROVERS.has(m0)) return false;", to: "" },
+  { id: "S6", what: "used request id accepted again", test: "permission relay",
+    from: "if (!pending || usedIds.has(id) || Date.now() - pending.at > RELAY_TTL_MS) return false;\n  relay.delete(id);",
+    to: "if (!pending) return false;" },
+  { id: "S7", what: "relay capability declared without approvers", test: "no approvers",
+    from: 'if (APPROVERS.size) experimental["claude/channel/permission"] = {};', to: 'experimental["claude/channel/permission"] = {};' },
+];
+
+const dir = mkdtempSync(join(tmpdir(), "mosadd-sab-"));
+let failed = 0;
+for (const c of CASES) {
+  let code = SRC;
+  for (const [a, b] of [[c.from, c.to], ...(c.and ? [c.and] : [])]) {
+    if (!code.includes(a)) { console.log(`${c.id} ✗ pattern not found (guard moved?): ${a.slice(0, 60)}`); failed++; code = null; break; }
+    code = code.replace(a, b);
+  }
+  if (!code) continue;
+  const copy = join(dir, `server-${c.id}.mjs`);
+  writeFileSync(copy, code);
+  const r = spawnSync(process.execPath, ["--test", "--test-name-pattern", c.test, TEST], { env: { ...process.env, CHANNEL_SERVER: copy }, encoding: "utf8", timeout: 120_000 });
+  const red = r.status !== 0;
+  console.log(`${c.id} ${red ? "✓ RED" : "✗ still green"} — ${c.what} (test: ${c.test})`);
+  if (!red) failed++;
+}
+rmSync(dir, { recursive: true, force: true });
+console.log(failed ? `${failed} sabotage(s) NOT caught` : `all ${CASES.length} sabotages caught`);
+process.exit(failed ? 1 : 0);
