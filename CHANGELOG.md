@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-06 — Web · Server
 
+**Opening a conversation from a notification keeps new messages marked as new until you have actually seen them — and 1 more change.**
+
+- Opening a conversation from a notification keeps new messages marked as new until you have actually seen them.
+- The VAULT drawer now reads like one clean list with your name, balance and memory, and SH3LLs show who is holding each line.
+- Shipped as 7 changes to the website and the server; newest commit e4ee7b526.
+
+Released 21:42 UTC · `e4ee7b526` · https://mosadd.com/changelog#2026-12-06-2142
+
+## 2026-12-06 — Web · Server
+
 **The sign-in page opens faster on slow mobile connections — and 1 more change.**
 
 - The sign-in page opens faster on slow mobile connections.
