@@ -60,7 +60,33 @@ export interface MosaddToolContext {
   providers: ProviderRegistry;
   /** Per-request logger. */
   log: (level: "debug" | "info" | "warn" | "error", msg: string, extra?: unknown) => void;
+  /**
+   * The ONE approval gate for dangerous agent actions (MCP audit 06.12, step 2). The host (the mcp.mosadd.com
+   * gateway) injects it; the person approves on their phone. A tool that needs approval acts ONLY on
+   * `status: "approved"`. FAIL-CLOSED: when the host injects nothing (stdio today, or before the gateway ships
+   * its gate) or the gate throws, the tool refuses and changes nothing — see `askApproval` in tools/approval.ts.
+   */
+  requestApproval?: (req: ApprovalRequest) => Promise<ApprovalResult>;
 }
+
+/** What an agent asks a person to approve. `label` and `summary` are what the person sees on the phone. */
+export interface ApprovalRequest {
+  /** Stable action id, e.g. "contact.block", "contact.unblock", "contact.report". */
+  action: string;
+  /** Whose account it is and which agent is asking. */
+  actor: { identityId: string; agent?: string };
+  /** What the action touches. */
+  subject: { kind: string; id: string; label: string };
+  /** One English sentence: what happens after approval. */
+  summary: string;
+  /** On a second call: check this request instead of opening a new one. The gate must check action + subject match. */
+  approvalId?: string;
+}
+
+export type ApprovalResult =
+  | { status: "approved"; approvalId: string }
+  | { status: "pending"; approvalId: string; url?: string; expiresAt: string }
+  | { status: "denied"; reason: string };
 
 /**
  * Transport capability a tool requires to function. This is the ONE contract
