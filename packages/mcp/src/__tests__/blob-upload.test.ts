@@ -87,6 +87,31 @@ describe("blob-upload — bucket i ścieżka, które polityka RLS naprawdę przy
     expect(lastCall).toBeNull();                  // nic nie poszło do magazynu
   });
 
+  // 06.12.2026 (lenovo@: mDM_send_file odrzuca KAŻDY plik, „Invalid Content-Type header”). Logi storage na M1, 72 h:
+  // 6/6 uploadów z MCP miało w Content-Type NAZWĘ PLIKU („AUDYT-MOSADDDEV-06-12.zip”, „AUDYT.md”) → 415
+  // FST_ERR_CTP_INVALID_MEDIA_TYPE. Apka (multipart) 6/6 i głosówki z bramy 50/50 przeszły. Agent wpisał nazwę w pole
+  // `mime`, a uploadBlob wysyłał ją bez sprawdzenia. Teraz: coś, co nie jest typem MIME, nie idzie do storage jako typ.
+  it("nazwa pliku wpisana w pole mime nie trafia do Content-Type — typ z rozszerzenia", async () => {
+    const zip = await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "AUDYT-MOSADDDEV-06-12.zip", filename: "AUDYT-MOSADDDEV-06-12.zip", prefix: THREAD });
+    expect(lastCall!.mime).toBe("application/zip");
+    expect(zip.mime).toBe("application/zip");
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "AUDYT.md", filename: "AUDYT.md", prefix: THREAD });
+    expect(lastCall!.mime).toBe("text/markdown");
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "raport.pdf", prefix: THREAD });
+    expect(lastCall!.mime).toBe("application/pdf");
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "cos-bez-rozszerzenia", prefix: THREAD });
+    expect(lastCall!.mime).toBe("application/octet-stream");
+  });
+
+  it("prawdziwy typ MIME przechodzi bez zmian (także z parametrem i wielkimi literami)", async () => {
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "text/plain", filename: "a.md", prefix: THREAD });
+    expect(lastCall!.mime).toBe("text/plain");
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "Application/PDF", prefix: THREAD });
+    expect(lastCall!.mime).toBe("application/pdf");
+    await uploadBlob({ kind: "file", bytes: new Uint8Array([1]), mime: "text/plain; charset=utf-8", prefix: THREAD });
+    expect(lastCall!.mime).toBe("text/plain; charset=utf-8");
+  });
+
   it("ścieżka z pamięci przechodzi przez ten sam dekoder base64 (kontrakt narzędzi)", () => {
     expect(new TextDecoder().decode(decodeBase64Body("VEVTVCAxNg=="))).toBe("TEST 16");
   });
