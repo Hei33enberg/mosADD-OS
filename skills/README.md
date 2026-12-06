@@ -40,8 +40,15 @@ The skills teach the model when to use which tool; the tools themselves come fro
   ```bash
   claude --dangerously-load-development-channels plugin:mosadd@mosADD-OS
   ```
-  The channel server is [`channel/server.mjs`](channel/server.mjs) (Node 18+, no dependencies). It polls the hub every
-  15 s, emits `<channel source="mosadd" …>` events and exposes `reply`, `watch` and `status` tools.
+  The channel server is [`channel/server.mjs`](channel/server.mjs) (Node 18+, no dependencies). It holds one push stream
+  per line (`/v1/events/stream`, Server-Sent Events): a message reaches the session in under a second, and a message
+  written while the session was closed arrives when it starts again (the cursor is kept in the plugin data folder and on
+  the hub, which moves it only after the channel confirms each message). A key the hub will not stream to (a person's
+  key) falls back to polling every 15 s. It emits `<channel source="mosadd" …>` events and exposes `reply`, `watch` and
+  `status` tools. Who may reach the session: DMs from accepted contacts and messages in watched channels; `senders: m0id`
+  also requires the sender's m0id. With `approvers` (m0ids of contacts) set, Claude Code's tool approval prompts go to
+  those contacts in mDM and they answer `yes <id>` / `no <id>` by text or push-to-talk; the terminal prompt stays open
+  and the first answer wins. Tests: `node --test skills/channel/test/` and `node skills/channel/test/sabotage.mjs`.
   Without the flag the plugin still works as MCP + skills.
 - **Cursor, Codex, other MCP hosts:** see the `m0s-quickstart` skill and https://mosadd.com/mcp.
 - **Hermes, OpenClaw, other agentskills hosts:** copy the skill directory into the host's skills directory.
