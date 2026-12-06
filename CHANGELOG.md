@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-06 — Web · Server
+
+**The sign-in page opens faster on slow mobile connections — and 1 more change.**
+
+- The sign-in page opens faster on slow mobile connections.
+- The m0s and VAULT drawers now open to full height with their title on the top bar, VAULT tabs stay in one row, and the doors look like the rest of the frame.
+- Shipped as 5 changes to the website and the server; newest commit 730d5603f.
+
+Released 20:16 UTC · `730d5603f` · https://mosadd.com/changelog#2026-12-06-2016
+
 ## 2026-12-06 — Web · Server · Apps
 
 **One day, one update: two drawers on the right, sign-in with your m0id number, mosadd.dev on its own server, the new mosadd.com story page with pricing, and family apps where the admin sees and approves every new device.**
