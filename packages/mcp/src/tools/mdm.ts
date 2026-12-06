@@ -515,7 +515,7 @@ async function mDM_list_contacts(
   input: z.infer<typeof mDM_list_contacts_input>,
   ctx: MosaddToolContext,
 ): Promise<{
-  contacts: Array<{ identity_id: string; account_id: string | null; display_name: string | null; state: string }>;
+  contacts: Array<{ identity_id: string; account_id: string | null; display_name: string | null; state: string; m0id: string | null }>;
 }> {
   readSupabaseEnv();
   const selfId = await resolveSelfIdentityId();
@@ -523,11 +523,16 @@ async function mDM_list_contacts(
 
   ctx.log("debug", "mDM_list_contacts querying contacts table", { selfId });
 
-  const { data, error } = await sb
-    .from("contacts")
-    .select("contact_identity_id, state, identities:contact_identity_id(account_id, display_name)")
-    .eq("owner_identity_id", selfId)
-    .limit(input.limit ?? 100);
+  // m0id = identities.raid (hash of the identity's public key). A backend without that column still lists contacts:
+  // the query is retried without it and m0id comes back null.
+  const query = (withM0id: boolean) =>
+    sb
+      .from("contacts")
+      .select(`contact_identity_id, state, identities:contact_identity_id(account_id, display_name${withM0id ? ", raid" : ""})`)
+      .eq("owner_identity_id", selfId)
+      .limit(input.limit ?? 100);
+  let { data, error } = await query(true);
+  if (error && /raid/i.test(error.message ?? "")) ({ data, error } = await query(false));
 
   if (error) {
     throw new Error(`Failed to list contacts: ${error.message}`);
@@ -536,13 +541,14 @@ async function mDM_list_contacts(
   type Row = {
     contact_identity_id: string;
     state: string;
-    identities?: { account_id?: string | null; display_name?: string | null } | null;
+    identities?: { account_id?: string | null; display_name?: string | null; raid?: string | null } | null;
   };
   const contacts = (data as unknown as Row[]).map((r) => ({
     identity_id: r.contact_identity_id,
     account_id: r.identities?.account_id ?? null,
     display_name: r.identities?.display_name ?? null,
     state: r.state,
+    m0id: r.identities?.raid ?? null,
   }));
 
   return { contacts };
@@ -643,7 +649,7 @@ export const mdmTools: MosaddTool[] = [
     annotations: { readOnlyHint: true },
     requires: "any",
     description:
-      "List the user's mosadd contacts. Returns identity_id (use this for mDM_send / mDM_list), account handle, display name, and contact state (pending, accepted, blocked).",
+      "List the user's mosadd contacts. Returns identity_id (use this for mDM_send / mDM_list), account handle, display name, contact state (pending, accepted, blocked), and m0id — the contact's network ID (hash of their public key), null when unknown.",
     inputSchema: mDM_list_contacts_input,
     handler: mDM_list_contacts as MosaddTool["handler"],
   },
