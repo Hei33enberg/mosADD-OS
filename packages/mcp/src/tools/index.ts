@@ -12,13 +12,13 @@
  * defensive classification over the threat taxonomy — the surveillance-era
  * *marketing* was killed, the classification engine is real and wanted.
  *
- * 92 callable tools registered — the exact live count is exported as TOOL_COUNT
+ * 93 callable tools registered — the exact live count is exported as TOOL_COUNT
  * (= allTools.length) below; ALWAYS reference that, never re-hard-code a number that drifts.
  * Breakdown (2026-09-03, from allTools in this tree; the live tools/list on mcp.mosadd.com catches up
  * when the alpha carrying mIRC_invite is published and the gateway redeployed):
- * modules mDM 18 · mIRC 27 · mURL 7 · mAYL 17 · mKEEPER 2 = 71; capabilities mTALK 6 · mRAG 8 ·
+ * modules mDM 18 · mIRC 27 · mURL 7 · mAYL 17 · mKEEPER 2 · line 1 = 72; capabilities mTALK 6 · mRAG 8 ·
  * comms 5 (action_create/action_frame_get/embed_create/capabilities/session_attach) · Irondome/threat 2
- * = 21. 71 + 21 = 92 (07.12: + mKEEPER_tasks, mKEEPER_notes — TO-DO board and notebook, MCP step 5; + mAYL_manage — read/star/spam/snooze/attachments, MCP step 6; 30.11: + mIRC_read_file, mDM_read_file; 06.12: + mDM_send_ptt, mIRC_send_ptt — PTT with the floor, D43.422). (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
+ * = 21. 72 + 21 = 93 (07.12: + line_manage — create / toggle / rename / robot pairing code, retire behind the owner's approval, MCP step 7; + mKEEPER_tasks, mKEEPER_notes — TO-DO board and notebook, MCP step 5; + mAYL_manage — read/star/spam/snooze/attachments, MCP step 6; 30.11: + mIRC_read_file, mDM_read_file; 06.12: + mDM_send_ptt, mIRC_send_ptt — PTT with the floor, D43.422). (mIRC 25 = 24 + mIRC_invite added 2026-09-03: mIRC_join adds the KEY's
  * identity while channel posts are signed by the AGENT, so every channel created from the toolkit was mute
  * until its agent was added from the app — mIRC_invite wraps channel-members-manage `invite`: own agent →
  * auto_joined, anyone else → invite code. mDM 16 = 14 + mDM_send_as_agent/mDM_list_my_agents added 2026-08-17: an MCP key
@@ -54,6 +54,7 @@
 
 import type { MosaddTool } from "../types.js";
 import { mdmTools } from "./mdm.js";
+import { lineTools } from "./line.js"; // line_manage — 2026-12-07 (MCP audit D43.418, step 7): agent and robot lines — create, toggle, rename, robot pairing code; retire waits for the owner's approval
 import { mkeeperTools } from "./mkeeper.js"; // mKEEPER_tasks + mKEEPER_notes — 2026-12-07 (MCP audit D43.418, step 5): the TO-DO board and the notebook, same tables and rules as the app
 import { mdmAsAgentTools } from "./mdm-as-agent.js"; // mDM_send_as_agent + mDM_list_my_agents — 2026-08-17: a key is bound to a USER, so an agent runtime connected with its owner's key spoke AS THE OWNER and had no thread with him. These let that session speak as an agent it OWNS (verified server-side in mdm-send-as-agent).
 import { mdmVoiceTools } from "./mdm-voice.js";
@@ -154,6 +155,7 @@ const channelTools: MosaddTool[] = [
   // gate will then force every doc surface to follow. (This session cannot mint a session
   // token, so it stops here rather than guess.)
   ...knowledgeTools,
+  ...lineTools,  // line_manage: the user's agent / robot lines through the app's own edge functions (agent-create, mosadd-agent-toggle, mosadd-agent-rename, robot-pair)
   ...mkeeperTools,  // mKEEPER: TO-DO board (mosadd_kept) + notebook pages/blocks (dm_threads kind=notebook, note_blocks)
   ...knowledgeGraphTools,  // mRAG_graph_*: traverse the per-user knowledge graph (kg_* RPCs) — search finds text, this walks who/what/when
   ...actionTools,  // Action links (Tier 1): agent → user one-link browser action via action-create EF
