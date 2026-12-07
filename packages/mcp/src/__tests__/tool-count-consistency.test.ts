@@ -199,6 +199,7 @@ const MODULE_LABELS: { label: string; prefix: string }[] = [
   { label: "mTALK", prefix: "mTALK" },
   { label: "mRAG", prefix: "mRAG" },
   { label: "mKEEPER", prefix: "mKEEPER" },
+  { label: "line", prefix: "line" },
 ];
 
 const MODULE_SURFACES: { file: string; what: string; re: (label: string) => RegExp }[] = [
