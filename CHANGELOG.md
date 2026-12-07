@@ -8,6 +8,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-06 — Web · Server
 
+**New mosadd.com pages, files encrypted like text, and smoother side drawers.**
+
+- Pricing, Partners, Help, Contact and Changelog pages now match the new home page; the site header has navigation, and the privacy policy and terms load in full without JavaScript.
+- Files sent in a one-to-one conversation between people are end-to-end encrypted, the same as text; files in private and password channels on mIRC are encrypted with the channel key.
+- Before you open a program (.apk, .exe and similar) that someone else sent, the app warns you first.
+- Side drawers slide smoothly, and on narrow screens a new drawer no longer closes the one already open.
+- VAULT gains LEDGER and BILLING, the ledger counts every usage item, SHELL rights show in m0s, and the COMM lamp lights from tunnel doors.
+
+Released 23:15 UTC · `f0120cdf8` · https://mosadd.com/changelog#2026-12-06-2315
+
+## 2026-12-06 — Web · Server
+
 **Notifications open the right conversation without restarting the app, sent messages no longer vanish, and contact cards work again.**
 
 - Tapping a notification opens the conversation inside the running app instead of restarting it; a voice message or push-to-talk opens on mTALK.
