@@ -6,17 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-07 — Desktop 0.2.61 — Web · Apps
+## 2026-12-07 — Web
 
-**The website and the apps: 2 fixes.**
+**Pressing Esc with a pop-up menu open now closes just the menu — and 6 more changes.**
 
-- Web app: 2 fixed, 1 changed.
-- Website files: 1 fixed, 1 changed.
-- Windows and macOS app: 1 changed.
-- Website pages: 1 changed.
-- Shipped as 4 changes to the website and the apps; newest commit f410a5a77.
+- Pressing Esc with a pop-up menu open now closes just the menu.
+- Every pop-up menu now has one larger, line-free row style, and Search in a channel or chat looks only inside it.
+- Conversations open straight from the dashboard without waiting, and scrolling back through older messages loads them before you reach the top.
+- And 4 more smaller changes.
+- Shipped as 20 changes to the website; newest commit db604142a.
 
-Released 03:04 UTC · `f410a5a77` · https://mosadd.com/changelog#v0.2.61
+Released 04:01 UTC · `db604142a` · https://mosadd.com/changelog#2026-12-07-0401
 
 ## 2026-12-07 — Desktop 0.2.61 — Apps
 
@@ -26,6 +26,15 @@ Released 03:04 UTC · `f410a5a77` · https://mosadd.com/changelog#v0.2.61
 - The desktop shell can now start as a family's own app with its own name, address and data folder, kept apart from mosADD.
 
 Released 03:30 UTC · `2a0cd2ccb` · https://mosadd.com/changelog#v0.2.61
+
+## 2026-12-07 — Web
+
+**Side drawers open faster, and the downloads point to desktop app 0.2.61.**
+
+- The m0s and VAULT drawers start sliding straight away and fill in their content as they move.
+- The download links on mosadd.com and its pages point to desktop app 0.2.61.
+
+Released 03:21 UTC · `80cbc4116` · https://mosadd.com/changelog#2026-12-07-0321
 
 ## 2026-12-07 — Web
 
