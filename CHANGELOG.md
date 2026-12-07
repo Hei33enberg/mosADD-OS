@@ -8,6 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-07 — Web
 
+**Opening the m0s and VAULT drawers does less work on the tap.**
+
+- Opening the m0s and VAULT drawers does less work on the tap.
+- Shipped as 1 change to the website; newest commit fe4e0557d.
+
+Released 19:39 UTC · `fe4e0557d` · https://mosadd.com/changelog#2026-12-07-1939
+
+## 2026-12-07 — Web
+
 **Side drawers open faster and cleaner, mosadd.com gets its own typeface, and mURL and mAYL use less battery.**
 
 - The m0s and VAULT drawers slide out straight away, without recalculating the whole page.
@@ -156,12 +165,12 @@ Released 20:16 UTC · `730d5603f` · https://mosadd.com/changelog#2026-12-06-201
 **One day, one update: two drawers on the right, sign-in with your m0id number, mosadd.dev on its own server, the new mosadd.com story page with pricing, and family apps where the admin sees and approves every new device.**
 
 - Web: the top bar keeps two drawers on the right, your people and agents and your VAULT, and on a wide screen both stay open side by side; you sign in with your m0id number; holding or right-clicking a card or message opens the same menu everywhere; small buttons take a full fingertip; audio files in channels get a real player; mail and website chat stay in place on Android with the keyboard open; the Windows and Android download buttons point to the current installers again.
-- Sites: mosadd.dev now runs on its own server with the full ops deck and the app; mosadd.com/com shows the new one-screen story page and /com/pricing lists what you pay; /deploy sets up your own family or crew messenger in three clicks, and hosting providers can join at /partners.
+- Sites: mosadd.dev now runs on its own server with the full ops deck and the app; mosadd.com/com shows the new one-screen story page and /com/pricing lists what you pay; /deploy sets up your own family or crew messenger in three clicks, right after the name you pick its look (letters and a colour, or your own square picture), the “my own provider account” path lists current free starts at hosting providers with short steps and a link to the provider's page, and hosting providers can join at /partners.
 - Server: private by default, so strangers' direct messages arrive as contact requests, blocks hold on our servers and name search finds only people who allow it; a reply can quote only a message from the same conversation; automatic security rules can only warn, lock or clear keys; your identity key is published right after sign-up and sign-up accepts key-based addresses; mADD answers on a faster, cheaper model billed by the published price list.
-- Family and crew apps: a member's new device or new key waits until the admin taps Allow or Cut off, and the admin gets an alert for new devices, data exports and sign-ins on the app's own server; every person has a LEDGER with balances, budgets and requests, and their own rights in the app; a senior profile starts with large text and a guided first visit; the server package for these apps was published today as feature updates, latest version 310d392 at 17:01 UTC.
+- Family and crew apps: a member's new device or new key waits until the admin taps Allow or Cut off, and the admin gets an alert for new devices, data exports and sign-ins on the app's own server; every person has a LEDGER with balances, budgets and requests, a top-up shows in your balance right away, and each person has their own rights in the app; invite links point to the family app's own address; photos, videos and files up to 100 MB go through in family apps, the same as on mosadd.com; a senior profile starts with large text and a guided first visit; the server package for these apps was published today as feature updates, latest version 310d392 at 17:01 UTC.
 - Apps: the installed Windows, macOS and Android apps load the live site, so everything above reaches them without reinstalling; current downloads are Windows 0.2.58 and Android 2.1.4.
 
-`abf65d4df` · https://mosadd.com/changelog#2026-12-06
+`4fcd11144` · https://mosadd.com/changelog#2026-12-06
 
 ## 2026-12-03 — Desktop 0.2.58 — Apps
 
