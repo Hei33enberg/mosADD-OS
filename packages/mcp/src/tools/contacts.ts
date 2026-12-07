@@ -18,7 +18,8 @@
  */
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
-import { getSupabase, invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
+import { getSupabase, invokeFunction } from "../providers/supabase.js";
+import { selfIdentityId } from "../providers/self-identity.js";
 import { askApproval } from "./approval.js";
 
 const Uuid = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "must be a UUID");
@@ -42,21 +43,6 @@ const input = z.object({
   approval_id: z.string().min(1).max(200).optional().describe("block/unblock/report: the approval_id this tool returned while waiting for approval."),
 });
 type Input = z.infer<typeof input>;
-
-/** The caller's identity: the human identity of the key's user (same order as the app: user_id, then account_id). */
-async function selfIdentityId(): Promise<string> {
-  readSupabaseEnv();
-  const sb = getSupabase();
-  const { data: u, error: ue } = await sb.auth.getUser();
-  if (ue || !u?.user) throw new Error("Unable to resolve the current user. Sign in again (mosadd login) or use a fresh key.");
-  for (const col of ["user_id", "account_id"] as const) {
-    const { data, error } = await sb.from("identities").select("id, kind").eq(col, u.user.id).limit(10);
-    if (error) throw new Error(`identities: ${error.message}`);
-    const rows = (data as { id: string; kind?: string | null }[] | null) ?? [];
-    if (rows.length) return (rows.find((r) => r.kind === "human") ?? rows[0]).id;
-  }
-  throw new Error("This account has no mosADD identity yet. Sign in to mosadd.com first.");
-}
 
 /** What the person sees on the phone: the contact's name from their own list, else the identity id. Never throws. */
 async function contactLabel(self: string, target: string): Promise<string> {
