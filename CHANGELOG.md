@@ -8,15 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-07 — Web
 
-**Pressing Esc with a pop-up menu open now closes just the menu — and 6 more changes.**
+**Side drawers open faster and cleaner, mosadd.com gets its own typeface, and mURL and mAYL use less battery.**
 
-- Pressing Esc with a pop-up menu open now closes just the menu.
-- Every pop-up menu now has one larger, line-free row style, and Search in a channel or chat looks only inside it.
-- Conversations open straight from the dashboard without waiting, and scrolling back through older messages loads them before you reach the top.
-- And 4 more smaller changes.
-- Shipped as 20 changes to the website; newest commit db604142a.
+- The m0s and VAULT drawers slide out straight away, without recalculating the whole page.
+- VAULT shows only what really works, and its menu fades out at the edge instead of cutting off.
+- Headings on mosadd.com use the RA Znak typeface, with matching fallbacks for every script we support.
+- mURL and mAYL check the server only while you are looking at them, not in the background.
+- The last missing texts are translated, so the app reads fully in all 24 languages.
 
-Released 04:01 UTC · `db604142a` · https://mosadd.com/changelog#2026-12-07-0401
+Released 06:22 UTC · `8409421f8` · https://mosadd.com/changelog#2026-12-07-0622
 
 ## 2026-12-07 — Desktop 0.2.61 — Apps
 
