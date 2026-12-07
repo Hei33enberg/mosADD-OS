@@ -6,6 +6,27 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-07 — Desktop 0.2.61 — Web · Apps
+
+**The website and the apps: 2 fixes.**
+
+- Web app: 2 fixed, 1 changed.
+- Website files: 1 fixed, 1 changed.
+- Windows and macOS app: 1 changed.
+- Website pages: 1 changed.
+- Shipped as 4 changes to the website and the apps; newest commit f410a5a77.
+
+Released 03:04 UTC · `f410a5a77` · https://mosadd.com/changelog#v0.2.61
+
+## 2026-12-07 — Desktop 0.2.61 — Apps
+
+**Desktop 0.2.61: the desktop app reads its name and address from one place, so the same app can also run as a family's own messenger.**
+
+- For mosADD nothing changes on screen: same name, same address, same sign-in and updates.
+- The desktop shell can now start as a family's own app with its own name, address and data folder, kept apart from mosADD.
+
+Released 03:30 UTC · `2a0cd2ccb` · https://mosadd.com/changelog#v0.2.61
+
 ## 2026-12-07 — Web
 
 **The website: 1 fix.**
