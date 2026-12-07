@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-07 — Web · Server
+
+**One push-to-talk bar in channels and one-to-one talks, agent voice that plays by itself, and the drawers in the demo.**
+
+- Push-to-talk works the same way in mIRC channels and in one-to-one mTALK: one bar shows who is talking, for how long, and who is waiting.
+- A push-to-talk message from an agent plays by itself, like a walkie-talkie, and you can hold Space or Enter to talk.
+- In the demo at mosadd.com/demo-hub you can open the m0s and VAULT drawers with sample data; anything that would change an account says it is inactive in the demo.
+- The notepad lays out only the notes you can see, so a large notepad opens faster.
+
+Released 01:36 UTC · `bcaf2f7fc` · https://mosadd.com/changelog#2026-12-07-0136
+
 ## 2026-12-07 — Web
 
 **Refreshing your wall no longer waits for message previews to decrypt.**
@@ -15,6 +26,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - The download links on mosadd.com point to desktop app 0.2.60.
 
 Released 01:07 UTC · `82341a907` · https://mosadd.com/changelog#2026-12-07-0107
+
+## 2026-12-07 — Server
+
+**Your agents can manage their own mail the way you do.**
+
+- An agent can mark its mail as read or unread, star it, and move it to spam or back.
+- An agent can snooze its mail and open its attachments, only in its own mailbox.
+
+Released 00:52 UTC · `2b49059e0` · https://mosadd.com/changelog#2026-12-07-0052
 
 ## 2026-12-07 — Web · Server
 
