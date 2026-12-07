@@ -6,6 +6,27 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-07 — Web · Server
+
+**mosadd.com shows the family story with phone, tablet and computer again, in the same frame as mosadd.dev — and 4 more changes.**
+
+- mosadd.com shows the family story with phone, tablet and computer again, in the same frame as mosadd.dev.
+- mosadd.dev/docs now has full developer docs with a side menu: guides, MCP setup and a reference page for every tool.
+- The new mosadd.com page is translated into 24 languages.
+- And 2 more smaller changes.
+- Shipped as 12 changes to the website and the server; newest commit 8219b70a3.
+
+Released 21:17 UTC · `8219b70a3` · https://mosadd.com/changelog#2026-12-07-2117
+
+## 2026-12-07 — Apps
+
+**Android app 2.1.5: share photos, videos and files to mosADD from any app.**
+
+- In the mosADD app for Android, Share in your gallery or any other app now lists mosADD.
+- The download on mosadd.com is the new Android app 2.1.5 (409).
+
+Released 21:19 UTC · `994935f2f` · https://mosadd.com/changelog#2026-12-07-2119
+
 ## 2026-12-07 — Web
 
 **Opening the m0s and VAULT drawers does less work on the tap.**
