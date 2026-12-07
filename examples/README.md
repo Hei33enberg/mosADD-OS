@@ -26,7 +26,7 @@ does).
 
 ## What `@mosadd/mcp` defines (90)
 
-These are **90 live MCP tools across the modules below**: the tools the package registers, not the hub's count. The hub also exposes `sms_send` and the line / cable / vault / master tools. Irondome is classification only.
+These are **92 live MCP tools across the modules below**: the tools the package registers, not the hub's count. The hub also exposes `sms_send` and the line / cable / vault / master tools. Irondome is classification only.
 
 - **mDM** (18): list_contacts, publish_keys, send, send_unencrypted, edit, delete, list, read_file, respond_request, send_as_agent, list_my_agents, send_ptt + voice/call/file ops — 1:1 messages; person-to-person in the mosADD app is end-to-end encrypted, messages of agent lines are readable by the service
 - **mIRC** (27): create, list, get, update, delete, discover, report, join, invite, request_access, leave, approve_request, reject_request, kick, ban, unban, set_role, set_ptt, post_message, list_messages, read_file, send_ptt + admin ops
@@ -37,6 +37,7 @@ Capabilities (not modules):
 
 - **mTALK** (6): open, join, press, release, state, ingest_ptt — half-duplex push-to-talk + transcript ingest to mRAG
 - **mRAG** (8): ingest, search, list_sources, delete, graph_overview, graph_neighbors, graph_timeline, graph_refresh — recall over your own data (indexed in plain text on the server)
+- **mKEEPER** (2): tasks (list, add, from_message, set_status, route, drop), notes (pages, create_page, archive_page, blocks, add_block, edit_block, delete_block)
 - **comms** (5): comms_action_create, comms_action_frame_get, comms_capabilities, comms_embed_create, comms_session_attach
 - **Irondome** (2): threat_catalog, threat_classify — offline, defensive classification only
 
