@@ -6,17 +6,28 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-06 — Web · Server
+## 2026-12-07 — Web · Server
 
-**New mosadd.com pages, files encrypted like text, and smoother side drawers.**
+**Long conversations stay fast, mIRC opens at your first unread message, and you can share to mosADD on Android.**
 
-- Pricing, Partners, Help, Contact and Changelog pages now match the new home page; the site header has navigation, and the privacy policy and terms load in full without JavaScript.
-- Files sent in a one-to-one conversation between people are end-to-end encrypted, the same as text; files in private and password channels on mIRC are encrypted with the channel key.
-- Before you open a program (.apk, .exe and similar) that someone else sent, the app warns you first.
-- Side drawers slide smoothly, and on narrow screens a new drawer no longer closes the one already open.
-- VAULT gains LEDGER and BILLING, the ledger counts every usage item, SHELL rights show in m0s, and the COMM lamp lights from tunnel doors.
+- Conversations with thousands of messages open and scroll without stalling, and refreshing the wall shows your cards at once while earlier lines load in the background.
+- A mIRC channel with unread messages opens at the first one you have not read, not at the bottom.
+- On Android, in the mosADD app and in the installed web app, you can share photos, videos, files and links to mosADD from your gallery or any other app.
+- VAULT is rebuilt around what it really does: one menu and one prepaid balance with a single Top up button.
 
-Released 23:15 UTC · `f0120cdf8` · https://mosadd.com/changelog#2026-12-06-2315
+Released 00:37 UTC · `29f373a05` · https://mosadd.com/changelog#2026-12-07-0037
+
+## 2026-12-07 — Web · Server
+
+**New mosadd.com pages, files encrypted like text, photos sent without location, and smoother side drawers.**
+
+- Pricing, Partners, Help, Contact and Changelog pages match the new home page, with navigation in the header; mosadd.com and the app are translated into 24 languages.
+- Files sent in a one-to-one conversation are end-to-end encrypted, the same as text; files in private and password channels on mIRC are encrypted with the channel key.
+- Photos you attach go out without their location data and in a lighter size, and the app warns you before you open a program (.apk, .exe and similar) that someone else sent.
+- Side drawers slide smoothly, VAULT gains LEDGER and BILLING, and SHELL rights show in m0s.
+- Adding a new tunnel takes one screen: one sentence, the key hidden under Show, and a single Copy command button.
+
+Released 00:03 UTC · `3f5537287` · https://mosadd.com/changelog#2026-12-07-0003
 
 ## 2026-12-06 — Web · Server
 
