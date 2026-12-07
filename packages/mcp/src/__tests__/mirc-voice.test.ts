@@ -54,14 +54,15 @@ describe("PTT w kanale dociera do agenta jako tekst", () => {
   it("1: notatka z transkryptem → „[voice note — 25s] <transkrypcja>” + pole voice", async () => {
     const r = (await lista.handler({ channel_id: CHANNEL_ID }, ctx)) as { messages: Array<Record<string, unknown>> };
     const m = r.messages.find((x) => x.id === "m-ptt")!;
-    expect(m.text).toBe("[voice note — 25s] Szuflady mają się zamykać płynnie.");
-    expect(m.voice).toEqual({ transcript: "Szuflady mają się zamykać płynnie.", audio_url: null, duration_ms: null });
+    // D43.422 (06.12): over PTT czyta się „[PTT — …]”, nie „voice note”; pole voice niesie typ.
+    expect(m.text).toBe("[PTT — 25s] Szuflady mają się zamykać płynnie.");
+    expect(m.voice).toEqual({ type: "ptt", transcript: "Szuflady mają się zamykać płynnie.", audio_url: null, duration_ms: null });
   });
 
   it("2: notatka bez transkryptu → sam znacznik, transcript null", async () => {
     const r = (await lista.handler({ channel_id: CHANNEL_ID }, ctx)) as { messages: Array<Record<string, unknown>> };
     const m = r.messages.find((x) => x.id === "m-ptt-w-drodze")!;
-    expect(m.text).toBe("[voice note — 25s]");
+    expect(m.text).toBe("[PTT — 25s]");
     expect((m.voice as { transcript: unknown }).transcript).toBeNull();
   });
 
@@ -75,6 +76,9 @@ describe("PTT w kanale dociera do agenta jako tekst", () => {
   it("4: voiceText — znacznik z czasu trwania, gdy payload nie niesie znacznika; mDM_list używa tej formuły", () => {
     expect(voiceText("<undecryptable>", { transcript: "raz dwa", duration_ms: 4_400 })).toBe("[voice note — 4s] raz dwa");
     expect(voiceText("", { transcript: "  ", duration_ms: null })).toBe("[voice note]");
+    expect(voiceText("<undecryptable>", { type: "ptt", transcript: "odbiór", duration_ms: 13_000 })).toBe("[PTT — 13s] odbiór");
+    expect(voiceText("[voice note — 13s]", { type: "ptt", transcript: null, duration_ms: null })).toBe("[PTT — 13s]");
+    expect(voiceText("[voice note — 13s]", { type: "voice", transcript: null, duration_ms: null })).toBe("[voice note — 13s]");
     expect(voiceText("tekst", undefined)).toBe("tekst");
     const mdm = readFileSync(new URL("../tools/mdm.ts", import.meta.url), "utf8");
     expect(mdm).toContain("m.voice ? { ...m, text: voiceText(m.text, m.voice) } : m");

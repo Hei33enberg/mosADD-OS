@@ -37,12 +37,13 @@ export function voiceFields(m: {
   transcript?: string | null;
   audioUrl?: string | null;
   durationMs?: number | null;
-}): { voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null } } {
+}): { voice?: { type: "voice" | "ptt"; transcript: string | null; audio_url: string | null; duration_ms: number | null } } {
   if (m.messageType !== "voice" && m.messageType !== "ptt") return {};
-  return { voice: { transcript: m.transcript ?? null, audio_url: m.audioUrl ?? null, duration_ms: m.durationMs ?? null } };
+  // D43.422 (06.12): `type` odróżnia over PTT (walkie-talkie, gra sam) od głosówki (nagranie do kliknięcia).
+  return { voice: { type: m.messageType, transcript: m.transcript ?? null, audio_url: m.audioUrl ?? null, duration_ms: m.durationMs ?? null } };
 }
 
-const VOICE_MARKER = /^\[voice note — \d+s\]$/;
+const VOICE_MARKER = /^\[(?:voice note|PTT) — \d+s\]$/;
 
 /**
  * 30.11.2026 — agent ma USŁYSZEĆ PTT, nie zobaczyć podpis. Agenci czytają `text` (nasłuch, skille, mosty) —
@@ -53,14 +54,16 @@ const VOICE_MARKER = /^\[voice note — \d+s\]$/;
  */
 export function voiceText(
   text: string,
-  voice?: { transcript: string | null; duration_ms: number | null } | null,
+  voice?: { type?: "voice" | "ptt"; transcript: string | null; duration_ms: number | null } | null,
 ): string {
   if (!voice) return text;
+  // D43.422: over PTT czyta się „[PTT — 13s]”, głosówka „[voice note — 13s]” — agent wie, czy to rozmowa na żywo, czy nagranie.
+  const etykieta = voice.type === "ptt" ? "PTT" : "voice note";
   const marker = VOICE_MARKER.test(text)
-    ? text
+    ? text.replace(/^\[(?:voice note|PTT)/, `[${etykieta}`)
     : typeof voice.duration_ms === "number" && voice.duration_ms > 0
-      ? `[voice note — ${Math.max(1, Math.round(voice.duration_ms / 1000))}s]`
-      : "[voice note]";
+      ? `[${etykieta} — ${Math.max(1, Math.round(voice.duration_ms / 1000))}s]`
+      : `[${etykieta}]`;
   const t = typeof voice.transcript === "string" ? voice.transcript.trim() : "";
   return t ? `${marker} ${t}` : marker;
 }
