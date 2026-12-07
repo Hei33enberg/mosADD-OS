@@ -8,6 +8,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-07 — Web · Server
 
+**On mosadd.dev the VAULT appearance section can switch the view to the family layout — and 3 more changes.**
+
+- On mosadd.dev the VAULT appearance section can switch the view to the family layout.
+- Developers can switch the terminal to the family view; family apps never show the terminal.
+- The memory graph, agent ledger and mail branding are now free on every account.
+- Locked features no longer point you to old plan names like MAYOR or ADMIRAL.
+- Shipped as 6 changes to the website and the server; newest commit 15859b60b.
+
+Released 02:14 UTC · `15859b60b` · https://mosadd.com/changelog#2026-12-07-0214
+
+## 2026-12-07 — Web · Server
+
 **One push-to-talk bar in channels and one-to-one talks, agent voice that plays by itself, and the drawers in the demo.**
 
 - Push-to-talk works the same way in mIRC channels and in one-to-one mTALK: one bar shows who is talking, for how long, and who is waiting.
