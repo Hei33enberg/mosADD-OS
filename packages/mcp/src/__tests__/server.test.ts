@@ -28,9 +28,10 @@ describe("@mosadd/mcp", () => {
       const mailName = /^mp0st_[a-z][a-z0-9_]*$/; // mail module codename
       const metaName = /^comms_[a-z][a-z0-9_]*$/; // discovery/meta namespace
       const threatName = /^threat_[a-z][a-z0-9_]*$/; // defensive threat engine
+      const lineName = /^line_[a-z][a-z0-9_]*$/; // the user's agent / robot lines (m0s; MCP audit 06.12 step 7)
       for (const tool of allTools) {
         expect(tool.name).toMatch(
-          new RegExp(`${channelName.source}|${mailName.source}|${metaName.source}|${threatName.source}`),
+          new RegExp(`${channelName.source}|${mailName.source}|${metaName.source}|${threatName.source}|${lineName.source}`),
         );
       }
     });

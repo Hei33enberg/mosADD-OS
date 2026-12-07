@@ -1,8 +1,8 @@
 /**
  * line_manage (MCP step 7, audit 06.12 #10): the agent creates, switches, renames and pairs the user's agent / robot
- * lines through the same edge functions the app calls; retire waits for the owner's approval (fail-closed today).
+ * lines through the same edge functions the app calls; retire goes through the owner's approval on the phone (askApproval).
  *
- * SABOTAGE: let retire call agent-retire, or drop the required-field check for toggle → red.
+ * SABOTAGE: call agent-retire before / without the approval, or drop the required-field check for toggle → red.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MosaddToolContext } from "../types.js";
@@ -14,7 +14,11 @@ vi.mock("../providers/supabase.js", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   readSupabaseEnv: () => ({ url: "https://x.supabase.co", anonKey: "anon", userJwt: "jwt" }),
   invokeFunction: async (fn: string, body: unknown) => { calls.push({ fn, body }); return reply; },
+  getSupabase: () => ({
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { display_name: "Scout" } }) }) }) }),
+  }),
 }));
+vi.mock("../providers/self-identity.js", () => ({ selfIdentityId: async () => "ja-123" }));
 
 const { lineTools, LINE_ACTIONS } = await import("../tools/line.js");
 const tool = lineTools.find((t) => t.name === "line_manage")!;
@@ -52,11 +56,30 @@ describe("line_manage", () => {
     expect(calls).toHaveLength(0);
   });
 
-  it("retire is refused until the owner's approval gate is live — agent-retire is never called", async () => {
+  it("retire without an approval gate in the host is refused — agent-retire is never called", async () => {
     const r = (await run({ action: "retire", identity_id: LINIA })) as Record<string, unknown>;
     expect(r.status).toBe("refused");
     expect(String(r.message)).toMatch(/Nothing was changed/);
     expect(calls).toHaveLength(0);
+  });
+
+  it("retire asks the owner (line.retire, the line's name) and acts only on approved", async () => {
+    const prosby: Array<Record<string, unknown>> = [];
+    let odpowiedz: Record<string, unknown> = { status: "pending", approvalId: "zg-1", expiresAt: "2026-12-07T21:00:00Z" };
+    const zBrama = { log: () => {}, requestApproval: async (req: Record<string, unknown>) => { prosby.push(req); return odpowiedz; } } as unknown as MosaddToolContext;
+    const czekaj = (await tool.handler({ action: "retire", identity_id: LINIA } as never, zBrama)) as Record<string, unknown>;
+    expect(czekaj.status).toBe("pending");
+    expect(czekaj.approval_id).toBe("zg-1");
+    expect(prosby[0]).toMatchObject({ action: "line.retire", actor: { identityId: "ja-123" }, subject: { kind: "line", id: LINIA, label: "Scout" } });
+    expect(calls).toHaveLength(0);
+    odpowiedz = { status: "denied", reason: "no" };
+    const nie = (await tool.handler({ action: "retire", identity_id: LINIA, approval_id: "zg-1" } as never, zBrama)) as Record<string, unknown>;
+    expect(nie.status).toBe("refused");
+    expect(calls).toHaveLength(0);
+    odpowiedz = { status: "approved", approvalId: "zg-1" };
+    await tool.handler({ action: "retire", identity_id: LINIA, approval_id: "zg-1" } as never, zBrama);
+    expect(prosby[2]).toMatchObject({ approvalId: "zg-1" });
+    expect(calls).toEqual([{ fn: "agent-retire", body: { identity_id: LINIA } }]);
   });
 
   it("the server's refusal reaches the agent as an error", async () => {
