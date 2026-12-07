@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-07 — Web
+
+**Refreshing your wall no longer waits for message previews to decrypt.**
+
+- When you refresh, your conversation cards appear straight away and their latest lines fill in a moment later.
+- Messages your device cannot open no longer slow down every refresh.
+- The download links on mosadd.com point to desktop app 0.2.60.
+
+Released 01:07 UTC · `82341a907` · https://mosadd.com/changelog#2026-12-07-0107
+
 ## 2026-12-07 — Web · Server
 
 **Long conversations stay fast, mIRC opens at your first unread message, and you can share to mosADD on Android.**
@@ -49,6 +59,16 @@ Released 22:59 UTC · `03ffbe0b6` · https://mosadd.com/changelog#2026-12-06-225
 - Shipped as 7 changes to the website and the server; newest commit e4ee7b526.
 
 Released 21:42 UTC · `e4ee7b526` · https://mosadd.com/changelog#2026-12-06-2142
+
+## 2026-12-06 — Desktop 0.2.60 — Apps
+
+**Desktop 0.2.60: the new notebook can keep your notes in an encrypted database on your computer, with instant word search.**
+
+- On the desktop app, the new notebook (still in testing) stores notes in an encrypted local database instead of the browser store; the key stays in your system's own vault.
+- Searching your notes uses a full-text index on your computer: the first screen of results shows in a few dozen milliseconds even with 100,000 notes.
+- Notes you already had in the new notebook move over once, automatically, the first time it opens.
+
+Released 23:59 UTC · `838c218de` · https://mosadd.com/changelog#v0.2.60
 
 ## 2026-12-06 — Web · Server
 
