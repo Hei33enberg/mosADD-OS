@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-07 — Web
+
+**The website: 1 fix.**
+
+- Web app: 1 fixed.
+- Shipped as 1 change to the website; newest commit d8c21cbb7.
+
+Released 02:40 UTC · `d8c21cbb7` · https://mosadd.com/changelog#2026-12-07-0240
+
 ## 2026-12-07 — Web · Server
 
 **On mosadd.dev the VAULT appearance section can switch the view to the family layout — and 3 more changes.**
