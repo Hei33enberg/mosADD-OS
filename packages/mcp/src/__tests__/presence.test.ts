@@ -73,6 +73,10 @@ function makeBuilder(table: string) {
 
 vi.mock("../providers/supabase.js", () => ({
   readSupabaseEnv: () => ({ url: "https://example.supabase.co", anonKey: "anon", userJwt: "jwt" }),
+  // Token-renewal hooks (2026-12-08). "jwt" is not a decodable JWT, so the keep-alive never tries to
+  // renew it here — renewal itself is pinned in presence-token.test.ts.
+  hasRequestEnv: () => false,
+  refreshProcessUserJwt: () => Promise.resolve(null),
   // Stała tożsamość sesji — deklaracja linii jest odtąd kluczowana po (konto, sesja), żeby
   // generałowie wpięci tym samym kluczem nie odbierali sobie linii nawzajem.
   sessionId: () => TEST_SESSION,

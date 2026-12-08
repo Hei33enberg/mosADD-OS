@@ -46,6 +46,12 @@ export interface SupabaseEnv {
   userJwt?: string;
   /** Stabilna tożsamość sesji dla bramy hostowanej (per klucz API) — patrz sessionId(). */
   sessionKey?: string;
+  /**
+   * Optional: hands back a FRESH env (new access token) for the same caller. A background job that
+   * outlives the request — the comms_session_attach keep-alive — calls it before the token expires.
+   * The hosted gateway may supply it from its session cache; stdio refreshes via refreshProcessUserJwt().
+   */
+  refresh?: () => Promise<SupabaseEnv>;
 }
 
 /**
@@ -63,6 +69,48 @@ const requestEnv = new AsyncLocalStorage<SupabaseEnv>();
 /** Run `fn` (and every tool call it triggers) with a per-request Supabase session. */
 export function runWithSupabaseEnv<T>(env: SupabaseEnv, fn: () => T): T {
   return requestEnv.run(env, fn);
+}
+
+/**
+ * True while a hosted-gateway request is running (per-request env in the store). A timer that fires
+ * outside a request must then NEVER fall back to process.env — that would be the gateway's own
+ * credentials, not this caller's. stdio has no store, so there process.env IS the caller.
+ */
+export function hasRequestEnv(): boolean {
+  return requestEnv.getStore() !== undefined;
+}
+
+const DEFAULT_KEY_EXCHANGE = "https://api.mosadd.com/functions/v1/hub-key-exchange";
+
+/**
+ * stdio with a hub key (MOSADD_API_KEY): exchange the key for a fresh access token and put it in
+ * process.env, exactly like bin/mcp.ts does at boot. Until 2026-12-08 that boot exchange was the ONLY
+ * one, so an stdio session older than the token (3600 s) kept sending an expired JWT — measured on the
+ * keep-alive: `agent_bridge_heartbeat` answered "JWT expired" every 60 s, forever.
+ * Returns null when there is no key or the exchange fails (revoked key, network) — the caller backs off.
+ */
+export async function refreshProcessUserJwt(): Promise<SupabaseEnv | null> {
+  const apiKey = process.env.MOSADD_API_KEY;
+  if (!apiKey || hasRequestEnv()) return null;
+  const endpoint = process.env.MOSADD_HUB_URL
+    ? `${process.env.MOSADD_HUB_URL.replace(/\/$/, "")}/hub-key-exchange`
+    : DEFAULT_KEY_EXCHANGE;
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: "{}",
+    });
+    if (!res.ok) return null;
+    const d = (await res.json()) as { url?: string; anon_key?: string; access_token?: string };
+    if (!d.access_token) return null;
+    if (d.url) process.env.MOSADD_SUPABASE_URL = d.url;
+    if (d.anon_key) process.env.MOSADD_SUPABASE_ANON_KEY = d.anon_key;
+    process.env.MOSADD_USER_JWT = d.access_token;
+    return readSupabaseEnv();
+  } catch {
+    return null;
+  }
 }
 
 export class MissingSupabaseEnvError extends Error {
