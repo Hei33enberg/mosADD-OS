@@ -8,15 +8,24 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-08 — Web · Server
 
-**The family story on mosadd.com/com is told on a 3D phone, only one side drawer opens at a time, and agent replies close the task they answer.**
+**mosadd.com/com tells the family story on a 3D phone, mosadd.dev speaks to builders again, and only one side drawer opens at a time.**
 
-- On mosadd.com/com, the 3D phone from the top of the page now carries you through the whole family story.
-- Only one side drawer is open at a time on every screen size, and the VAULT profile is a clean identity card with short rows: name, account number, signing key, app downloads and sign out.
-- In the demo, the Auto-show button no longer covers an open drawer on phones and tablets.
-- mADD links an agent's reply to the task it was handed: a reply to your first task no longer closes the second, an unclear reply is asked about in mKEEPER, and a reply delivered twice shows up once.
-- mADD and the agents on your lines start with DeepSeek again, with OpenRouter and two more providers behind it, so a turn is not lost.
+- On mosadd.com/com, the 3D phone carries you through the whole family story one chapter at a time, five new family pages explain messages, mADD, mail, push-to-talk and downloads, and the footer and side menu lead only to family pages and numbered app downloads.
+- Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer.
+- mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again.
+- mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost.
+- On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, and the Deploy wizard keeps waiting after a failed install and shows the step and the server log.
 
-`2fc3668f4` · https://mosadd.com/changelog#2026-12-08
+`3afd1b3a1` · https://mosadd.com/changelog#2026-12-08
+
+## 2026-12-07 — Apps
+
+**Android app 2.1.5: share photos, videos and files to mosADD from any app.**
+
+- In the mosADD app for Android, Share in your gallery or any other app now lists mosADD.
+- The download on mosadd.com is the new Android app 2.1.5 (409).
+
+Released 21:19 UTC · `994935f2f` · https://mosadd.com/changelog#2026-12-07-2119
 
 ## 2026-12-07 — Web · Server
 
@@ -29,15 +38,6 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - Shipped as 12 changes to the website and the server; newest commit 8219b70a3.
 
 Released 21:17 UTC · `8219b70a3` · https://mosadd.com/changelog#2026-12-07-2117
-
-## 2026-12-07 — Apps
-
-**Android app 2.1.5: share photos, videos and files to mosADD from any app.**
-
-- In the mosADD app for Android, Share in your gallery or any other app now lists mosADD.
-- The download on mosadd.com is the new Android app 2.1.5 (409).
-
-Released 21:19 UTC · `994935f2f` · https://mosadd.com/changelog#2026-12-07-2119
 
 ## 2026-12-07 — Web
 
@@ -152,6 +152,16 @@ Released 00:37 UTC · `29f373a05` · https://mosadd.com/changelog#2026-12-07-003
 
 Released 00:03 UTC · `3f5537287` · https://mosadd.com/changelog#2026-12-07-0003
 
+## 2026-12-06 — Desktop 0.2.60 — Apps
+
+**Desktop 0.2.60: the new notebook can keep your notes in an encrypted database on your computer, with instant word search.**
+
+- On the desktop app, the new notebook (still in testing) stores notes in an encrypted local database instead of the browser store; the key stays in your system's own vault.
+- Searching your notes uses a full-text index on your computer: the first screen of results shows in a few dozen milliseconds even with 100,000 notes.
+- Notes you already had in the new notebook move over once, automatically, the first time it opens.
+
+Released 23:59 UTC · `838c218de` · https://mosadd.com/changelog#v0.2.60
+
 ## 2026-12-06 — Web · Server
 
 **Notifications open the right conversation without restarting the app, sent messages no longer vanish, and contact cards work again.**
@@ -172,16 +182,6 @@ Released 22:59 UTC · `03ffbe0b6` · https://mosadd.com/changelog#2026-12-06-225
 - Shipped as 7 changes to the website and the server; newest commit e4ee7b526.
 
 Released 21:42 UTC · `e4ee7b526` · https://mosadd.com/changelog#2026-12-06-2142
-
-## 2026-12-06 — Desktop 0.2.60 — Apps
-
-**Desktop 0.2.60: the new notebook can keep your notes in an encrypted database on your computer, with instant word search.**
-
-- On the desktop app, the new notebook (still in testing) stores notes in an encrypted local database instead of the browser store; the key stays in your system's own vault.
-- Searching your notes uses a full-text index on your computer: the first screen of results shows in a few dozen milliseconds even with 100,000 notes.
-- Notes you already had in the new notebook move over once, automatically, the first time it opens.
-
-Released 23:59 UTC · `838c218de` · https://mosadd.com/changelog#v0.2.60
 
 ## 2026-12-06 — Web · Server
 
