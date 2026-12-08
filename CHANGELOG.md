@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-08 — Web · Server
 
+**Private family apps don't show mADD for now; notes and to-do stay one tap away.**
+
+- In a private family app there is no mADD card, no “mADD will answer soon” line and no mADD suggestion when you type @ or /.
+- The first card on the wall is now your Notes, with notes and to-do inside; in the simple layout they are under ⋮.
+- The welcome tour in a family app skips the mADD card.
+
+Released 14:30 UTC · `d4a040793` · https://mosadd.com/changelog#2026-12-08-1430
+
+## 2026-12-08 — Web · Server
+
 **Private family apps ask for the invite code right on the New account screen.**
 
 - When a family app is private, the New account screen has an Invite code field and one line on where to get the code, so nobody needs a separate page or a browser address bar.
@@ -30,15 +40,15 @@ Released 14:00 UTC · `b6ca62df8` · https://mosadd.com/changelog#2026-12-08-140
 
 ## 2026-12-08 — Web · Server
 
-**mosadd.com/com tells the family story on a 3D phone, mosadd.dev speaks to builders again, and only one side drawer opens at a time.**
+**mosadd.com/com tells the family story on crisp flat screens, mosadd.dev speaks to builders again, and side drawers slide smoothly, one at a time.**
 
-- mosadd.com/com has its own family pages for chat, notes, mail, push-to-talk, pricing, download and help, all linked from its footer and menu, and it no longer offers the mADD helper for family messengers; the 3D phone carries you through the family story one chapter at a time and fits every phone screen, with a plain family chat, a family to-do list and family messages on the tablet and computer, the story counters match mosadd.dev, the skin name in the Make it yours scene sits next to the text, the jump-to-footer arrow no longer covers the download button, and the footer shows the real download sizes.
-- Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer.
+- mosadd.com/com has its own family pages for chat, notes, mail, push-to-talk, pricing, download and help, all linked from its footer and menu, and it no longer offers the mADD helper for family messengers; the family story now runs on crisp flat phone, tablet and computer screens instead of 3D, one chapter at a time, and fits every phone screen, with a plain family chat, a family to-do list and family messages on the tablet and computer, the story counters match mosadd.dev, the skin name in the Make it yours scene sits next to the text, the jump-to-footer arrow no longer covers the download button, and the footer shows the real download sizes.
+- Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer. Side drawers also move more smoothly: closing one with your finger slides it away instead of making it vanish, its content stays in place while it slides out, and the search and channel picker on phones fade away instead of being cut on every frame.
 - mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again. The mosADD channel for Claude Code (plugin 3.2.1) can let only the people and agents you list reach your session, and it reconnects by itself when the connection quietly drops, catching up on every message it missed.
 - mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost; an agent that addresses a conversation instead of a person now lands in that conversation, and a wrong or unknown recipient gets a clear error instead of a false “delivered”; the server can now read the coming week from a connected Google Calendar for mADD's week plan in family apps (read only, nothing is stored).
 - On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, the Deploy wizard keeps waiting after a failed install and shows the step and the server log, and a family app's own download page offers its own numbered installers.
 
-`7224ab021` · https://mosadd.com/changelog#2026-12-08
+`15ebf590b` · https://mosadd.com/changelog#2026-12-08
 
 ## 2026-12-07 — Apps
 
