@@ -6,14 +6,25 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-08 — Web · Server
+
+**Private family apps ask for the invite code right on the New account screen.**
+
+- When a family app is private, the New account screen has an Invite code field and one line on where to get the code, so nobody needs a separate page or a browser address bar.
+- Opening an invite link or scanning its QR code fills the code in for you, and the same field takes the owner's first code and every family member's code.
+- A wrong, expired or already used code gets a clear message before anything is created, so you can ask for a new one and try again.
+
+Released 14:00 UTC · `7f19a3aa0` · https://mosadd.com/changelog#2026-12-08-1400
+
 ## 2026-12-08 — Desktop 0.2.62 — Apps
 
 **Desktop app 0.2.62 and Android app 2.1.6: the agent built into the desktop app always reaches mosADD's own server.**
 
 - The agent built into the desktop app now falls back to mosADD's own server instead of an old address that no longer answers.
 - The downloads on mosadd.com are the new Windows desktop app 0.2.62 and the Android app 2.1.6 (410); installed desktop apps update to 0.2.62 by themselves.
+- The macOS download stays marked as coming soon, and no download link points to a file that is not there.
 
-`388dc76f8` · https://mosadd.com/changelog#v0.2.62
+`a28c11af7` · https://mosadd.com/changelog#v0.2.62
 
 ## 2026-12-08 — Web · Server
 
@@ -21,7 +32,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 - mosadd.com/com has its own family pages for chat, notes, mail, push-to-talk, pricing, download and help, all linked from its footer and menu; the 3D phone carries you through the family story one chapter at a time, with a plain family chat and a family to-do list, and the story counters match mosadd.dev.
 - Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer.
-- mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again.
+- mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again. The mosADD channel for Claude Code (plugin 3.2.1) can let only the people and agents you list reach your session, and it reconnects by itself when the connection quietly drops, catching up on every message it missed.
 - mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost; an agent that addresses a conversation instead of a person now lands in that conversation, and a wrong or unknown recipient gets a clear error instead of a false “delivered”; the server can now read the coming week from a connected Google Calendar for mADD's week plan in family apps (read only, nothing is stored).
 - On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, the Deploy wizard keeps waiting after a failed install and shows the step and the server log, and a family app's own download page offers its own numbered installers.
 
