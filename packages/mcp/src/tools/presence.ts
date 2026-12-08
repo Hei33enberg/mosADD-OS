@@ -45,6 +45,16 @@
  * tenant's env or throw. The env is captured at attach time and passed explicitly to
  * `getSupabase(env)` on every beat, and attachments are tracked per identity, not per process.
  *
+ * ⛔ THE CAPTURED TOKEN EXPIRES (2026-12-08). Until then the timer beat with the attach-time JWT
+ * forever: after 3600 s every beat came back "JWT expired" (measured on M1: a client re-sending a
+ * dead token every minute), the error was swallowed, the line silently fell to the stand-in.
+ * Now, before every beat, the token is checked: if it expires within TOKEN_MARGIN_MS it is renewed —
+ * env.refresh() when the caller supplied one, a hub-key re-exchange in stdio (refreshProcessUserJwt),
+ * or the fresh per-request env of ANY later tool call on the same line (autoBeatFromActivity).
+ * An expired token that could not be renewed is never sent: the beat is skipped (logged once) and
+ * resumes as soon as a fresh token arrives. A failed renewal backs off for RENEW_BACKOFF_MS, so a
+ * revoked key does not turn into a request every minute.
+ *
  * Security: the write is plain RLS, no privileged path. agent_bridge_heartbeat allows a session
  * to claim the account whose key it holds OR a line of an agent that account OWNS (kind='agent',
  * retired IS NULL); mosadd_gateway_agent_binding enforces the same ownership in its CHECK. A key
@@ -54,7 +64,7 @@
 import { hostname } from "node:os";
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
-import { getSupabase, readSupabaseEnv, sessionId, type SupabaseEnv } from "../providers/supabase.js";
+import { getSupabase, hasRequestEnv, readSupabaseEnv, refreshProcessUserJwt, sessionId, type SupabaseEnv } from "../providers/supabase.js";
 
 /**
  * How often we re-stamp the row. The consumer (`agent-dm-responder`, BRIDGE_FRESH_MS) trusts a beat
@@ -73,6 +83,69 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
 interface Attachment {
   timer: ReturnType<typeof setInterval>;
   env: SupabaseEnv;
+  /** Attached inside a hosted-gateway request: never fall back to process.env for this line. */
+  inGateway: boolean;
+  /** Earliest time a failed renewal may be retried. */
+  renewNotBefore: number;
+  /** The "token expired, beat skipped" warning was already logged for this outage. */
+  warnedExpired: boolean;
+}
+
+/** Renew the token this long before it expires. */
+const TOKEN_MARGIN_MS = 5 * 60_000;
+/** After a failed renewal (e.g. revoked hub key) wait this long before trying again. */
+const RENEW_BACKOFF_MS = 15 * 60_000;
+
+/** `exp` of a JWT in ms, or null when there is no (readable) JWT — anon/self-host envs are left alone. */
+function jwtExpMs(jwt?: string): number | null {
+  if (!jwt) return null;
+  try {
+    const part = jwt.split(".")[1];
+    if (!part) return null;
+    const exp = JSON.parse(Buffer.from(part.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"))?.exp;
+    return typeof exp === "number" ? exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Keep the newer of two envs for a line — a later request may carry a fresher token than the one held. */
+function adoptFresherEnv(identityId: string, env: SupabaseEnv): void {
+  const a = attachments.get(identityId);
+  if (!a) return;
+  const held = jwtExpMs(a.env.userJwt) ?? 0;
+  const offered = jwtExpMs(env.userJwt) ?? 0;
+  if (offered > held) {
+    a.env = env;
+    a.warnedExpired = false;
+  }
+}
+
+/**
+ * The env to beat with right now: the held one while its token is good for TOKEN_MARGIN_MS more,
+ * otherwise a renewed one; null when the token is expired and could not be renewed (skip the beat).
+ */
+async function envForBeat(a: Attachment): Promise<SupabaseEnv | null> {
+  const exp = jwtExpMs(a.env.userJwt);
+  const now = Date.now();
+  if (exp === null || exp - now > TOKEN_MARGIN_MS) return a.env;
+  if (now >= a.renewNotBefore) {
+    let fresh: SupabaseEnv | null = null;
+    try {
+      if (a.env.refresh) fresh = await a.env.refresh();
+      else if (!a.inGateway) fresh = await refreshProcessUserJwt();
+    } catch {
+      fresh = null;
+    }
+    const freshExp = jwtExpMs(fresh?.userJwt);
+    if (fresh && (freshExp === null || freshExp > (exp ?? 0))) {
+      a.env = { ...fresh, refresh: fresh.refresh ?? a.env.refresh };
+      a.warnedExpired = false;
+      return a.env;
+    }
+    a.renewNotBefore = now + RENEW_BACKOFF_MS;
+  }
+  return exp > now ? a.env : null;
 }
 
 /** identity_id → its keep-alive. Keyed per identity so one gateway process can hold many. */
@@ -87,12 +160,16 @@ const processBindings = new Map<string, string>();
 
 /** One upsert of the liveness row. Best-effort by design: a missed beat must never throw into a timer. */
 async function beat(env: SupabaseEnv, identityId: string, host: string, mode: string): Promise<void> {
-  await getSupabase(env)
+  // supabase-js does not throw on a refused write — it returns { error }. Until 2026-12-08 that error
+  // was dropped, so "the first beat is awaited so the caller learns if RLS refuses" never happened and
+  // every expired-token beat looked like a success. Surface it.
+  const { error } = await getSupabase(env)
     .from("agent_bridge_heartbeat")
     .upsert(
       { identity_id: identityId, last_seen_at: new Date().toISOString(), host, mode },
       { onConflict: "identity_id" },
     );
+  if (error) throw new Error(error.message);
 }
 
 /**
@@ -165,8 +242,24 @@ function stopAttachment(identityId: string): void {
 }
 
 function startAttachment(env: SupabaseEnv, identityId: string, host: string, mode: string, ctx: MosaddToolContext): void {
+  const inGateway = hasRequestEnv();
   const timer = setInterval(() => {
-    void beat(env, identityId, host, mode).catch((e) => {
+    const a = attachments.get(identityId);
+    if (!a) return;
+    void (async () => {
+      const current = await envForBeat(a);
+      if (!current) {
+        // Never send a token we know is dead. Logged once per outage; the next fresh token resumes the beat.
+        if (!a.warnedExpired) {
+          a.warnedExpired = true;
+          ctx.log("warn", "comms_session_attach: token expired and could not be renewed — beat paused", {
+            identity_id: identityId,
+          });
+        }
+        return;
+      }
+      await beat(current, identityId, host, mode);
+    })().catch((e) => {
       // A single missed beat is survivable (3 min of cover remain) and must not kill the interval:
       // a transient network blip would otherwise silently un-attach the session for good.
       ctx.log("warn", "comms_session_attach: beat failed", { identity_id: identityId, error: String(e) });
@@ -174,7 +267,7 @@ function startAttachment(env: SupabaseEnv, identityId: string, host: string, mod
   }, BEAT_MS);
   // Never hold the process open on account of the beat — when the session ends, it ends.
   timer.unref?.();
-  attachments.set(identityId, { timer, env });
+  attachments.set(identityId, { timer, env, inGateway, renewNotBefore: 0, warnedExpired: false });
 }
 
 const comms_session_attach_input = z.object({
@@ -395,6 +488,11 @@ export async function autoBeatFromActivity(ctx: MosaddToolContext): Promise<void
   try {
     const env = readSupabaseEnv();
     const self = await resolveSelf(env);
+    // Any tool call carries the caller's CURRENT token (the gateway refreshes it per request): hand it
+    // to a keep-alive already held for this account's lines, so an idle-then-busy session never beats
+    // with the attach-time token. Only refreshes an existing attachment — never creates one.
+    adoptFresherEnv(self.id, env);
+    if (processBindings.has(self.user_id)) adoptFresherEnv(processBindings.get(self.user_id)!, env);
     let lineId: string | null = null;
     if (self.kind === "agent") {
       lineId = self.id;
@@ -423,6 +521,7 @@ export async function autoBeatFromActivity(ctx: MosaddToolContext): Promise<void
       }
     }
     if (!lineId) return;
+    adoptFresherEnv(lineId, env);
     const now = Date.now();
     const last = lastAutoBeat.get(lineId) ?? 0;
     if (now - last < BEAT_MS) return;
