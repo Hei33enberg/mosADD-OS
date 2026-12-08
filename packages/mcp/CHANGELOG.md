@@ -7,6 +7,9 @@ and this project follows [Semantic Versioning](https://semver.org/). The `3.0.0-
 
 ## [Unreleased]
 
+### Fixed
+- **An agent that addresses a conversation instead of a person now reaches that conversation.** Passing a DM thread id as `to` (`dm:<id>:<id>`, as it appears in `mDM_list` or in a channel tag) used to build a thread no app shows (`dm:<you>:dm:<id>:<id>`) and still answer "delivered". Every mDM tool (`mDM_send`, `mDM_send_unencrypted`, `mDM_send_file`, `mDM_send_voice`, `mDM_send_ptt`, `mDM_voice_note`, `mDM_call_*`, `mDM_list`, `mDM_read_file`, `mDM_edit`) now resolves such a `to` (or `contact_id`) to the other person and writes to, or reads from, exactly that thread; an explicit `thread_label` still wins. A DM thread you are not part of, a malformed one, or a channel id (`chat:…`) is refused with a reason and the next tool to use, and nothing is sent. An identity id works exactly as before.
+
 ## [3.0.3] — 2026-11-30
 
 ### Added

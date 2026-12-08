@@ -39,6 +39,7 @@ import {
   type DmSendArgsExt,
   type DmMessageExt,
 } from "../providers/supabase-dm.js";
+import { dmTarget } from "./dm-target.js";
 
 // ---- Constants ----
 
@@ -96,17 +97,7 @@ const mDM_respond_request_input = z.object({
 
 // ---- Helpers ----
 
-/**
- * Deterministic DM thread id from a pair of identities. Sorts lexicographically
- * so both peers compute the same id regardless of who sends first.
- *
- *   dmThreadId("alice", "bob")  ===  dmThreadId("bob", "alice")  ===  "dm:alice:bob"
- *   dmThreadId("alice", "bob", "work") === "dm:alice:bob:work"
- */
-function dmThreadId(selfId: string, otherId: string, label?: string): string {
-  const [a, b] = [selfId, otherId].sort();
-  return label ? `dm:${a}:${b}:${label}` : `dm:${a}:${b}`;
-}
+// dmThreadId / dmTarget: ./dm-target.ts (`to` may also be a DM thread id you are part of — 2026-12-08).
 
 /**
  * Resolve the current user's identity row from their JWT-authed Supabase client.
@@ -208,7 +199,8 @@ async function mDM_send(
 ): Promise<MdmSendResultOut> {
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const threadId = dmThreadId(selfId, input.to, input.thread_label);
+  // `to` may be a DM thread id: resolved to its other party and that very thread (dm-target.ts).
+  const { peerId: to, threadId } = dmTarget(selfId, input.to, input.thread_label);
   const keys = ctx.providers.keys;
 
   // ⛔ FIX 27.09.2026 (after independent verification of the mDM gateway path). The first fix seeded the mDM
@@ -225,8 +217,8 @@ async function mDM_send(
   // server now refuses envelopes there (message-send `fleet_plaintext_only`). Kinds of BOTH sides
   // are read from `identities.kind` before any sealing; only person↔person stays E2EE.
   const selfKind = await selfKindOf(dm);
-  const noteToSelf = input.to === selfId;
-  const peerKind = selfKind === "agent" || noteToSelf ? selfKind : await peerKindOf(dm, input.to);
+  const noteToSelf = to === selfId;
+  const peerKind = selfKind === "agent" || noteToSelf ? selfKind : await peerKindOf(dm, to);
   if (selfKind === "agent" || peerKind === "agent" || noteToSelf) {
     const payload = packPlaintextPayload(input.text);
     ctx.log("debug", "mDM_send agent-line plaintext (owner decisions 20.09 + 28.09)", {
@@ -236,7 +228,7 @@ async function mDM_send(
       note_to_self: noteToSelf,
     });
     const plainArgs: DmSendArgsExt = {
-      to: input.to,
+      to,
       threadId,
       payload,
       replyToId: input.reply_to_id,
@@ -278,16 +270,16 @@ async function mDM_send(
   // reply-linkage jedzie w dm.send({replyToId}) — surowy tekst nie ma koperty, w ktora
   // mozna by go wpakowac (zmiana formatu 2026-08-25, patrz packPlaintextPayload).
   const inner = packPlaintextPayload(input.text);
-  const sealed = await encryptForPeer(keys, dm, input.to, inner);
+  const sealed = await encryptForPeer(keys, dm, to, inner);
 
   // "s1." only where the reader of that copy is MCP itself: never on a human key (see above).
   const selfPayload = selfKind !== "human" && ourIdentityIsPublished ? await sealForSelf(keys, inner) : null;
   let recipientSelfPayload: string | null = null;
   // The recipient opens "r1." with OUR PUBLISHED identity, so it is written only when the
   // directory holds exactly our key. A note-to-self needs none.
-  if (ourIdentityIsPublished && input.to !== selfId) {
+  if (ourIdentityIsPublished && to !== selfId) {
     try {
-      const peer = await fetchVerifiedBundle(dm, input.to);
+      const peer = await fetchVerifiedBundle(dm, to);
       if (peer) recipientSelfPayload = await sealForPeerRecoverable(keys, peer, inner);
     } catch (err) {
       ctx.log("warn", "mDM_send skipped the recipient copy", { error: String(err) });
@@ -303,7 +295,7 @@ async function mDM_send(
   });
 
   const sendArgs: DmSendArgsExt = {
-    to: input.to,
+    to,
     threadId,
     payload: sealed,
     replyToId: input.reply_to_id,
@@ -341,7 +333,7 @@ async function mDM_send_unencrypted(
   // conversation with a fleet line and with the account owner (owner decision 28.09). Stays forever.
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const threadId = dmThreadId(selfId, input.to, input.thread_label);
+  const { peerId: to, threadId } = dmTarget(selfId, input.to, input.thread_label);
   const payload = packPlaintextPayload(input.text);
 
   ctx.log("debug", "mDM_send_unencrypted (plaintext) via DmProvider", {
@@ -350,7 +342,7 @@ async function mDM_send_unencrypted(
   });
 
   const plainArgs: DmSendArgsExt = {
-    to: input.to,
+    to,
     threadId,
     payload,
     replyToId: input.reply_to_id,
@@ -419,7 +411,7 @@ async function mDM_list(
 }> {
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const threadId = dmThreadId(selfId, input.contact_id, input.thread_label);
+  const { peerId: contactId, threadId } = dmTarget(selfId, input.contact_id, input.thread_label);
 
   ctx.log("debug", "mDM_list via DmProvider", { thread_id: threadId });
 
@@ -463,7 +455,7 @@ async function mDM_list(
         if (own) {
           return { ...base, text: formatVoiceIfAny(unpackPayload(own).text), encrypted: true };
         }
-        if (input.contact_id === selfId) {
+        if (contactId === selfId) {
           try {
             const inner = await decryptFromPeer(keys, selfId, m.payload);
             return { ...base, text: formatVoiceIfAny(unpackPayload(inner).text), encrypted: true };
@@ -592,7 +584,7 @@ async function mDM_edit(
   readSupabaseEnv();
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const threadId = dmThreadId(selfId, input.to, input.thread_label);
+  const { threadId } = dmTarget(selfId, input.to, input.thread_label);
 
   // Locate the target message before editing. mDM is E2EE by default and the
   // Double Ratchet is FORWARD-ONLY (strict in-order, no skipped keys) — an edit

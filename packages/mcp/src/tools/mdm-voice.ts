@@ -18,6 +18,7 @@
  * path mTALK uses); signalling reuses ctx.providers.dm.send.
  */
 
+import { dmTarget, dmThreadId } from "./dm-target.js";
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 
@@ -59,11 +60,7 @@ const mDM_voice_note_input = z.object({
 
 // ---- Helpers ----
 
-/** Deterministic DM thread id (sorted pair) — must match mdm.ts dmThreadId. */
-function dmThreadId(selfId: string, otherId: string, label?: string): string {
-  const [a, b] = [selfId, otherId].sort();
-  return label ? `dm:${a}:${b}:${label}` : `dm:${a}:${b}`;
-}
+// dmThreadId / dmTarget: ./dm-target.ts (`to` may also be a DM thread id you are part of — 2026-12-08).
 
 /** Pack a mosadd.chat.v1 control/voice envelope into the opaque payload bytes. */
 function packEnvelope(obj: Record<string, unknown>): Uint8Array {
@@ -79,10 +76,10 @@ async function signalDm(
 ): Promise<{ message_id?: string; thread_id: string }> {
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const threadId = dmThreadId(selfId, to, threadLabel);
+  const { peerId, threadId } = dmTarget(selfId, to, threadLabel);
   // DmProvider.send returns DmSendResult { id, deliveredAt } — read `id` (the old
   // `message_id` lookup was always undefined, so the echoed id never populated).
-  const res = await dm.send({ to, threadId, payload: packEnvelope(envelope) });
+  const res = await dm.send({ to: peerId, threadId, payload: packEnvelope(envelope) });
   return { message_id: (res as { id?: string })?.id, thread_id: threadId };
 }
 
@@ -109,12 +106,14 @@ async function mDM_call_start(
   // are always present — the livekit-token gate authorizes by full-id inclusion, so
   // truncating an id would lock a real participant out. (thread_label still routes
   // the call_invite message below, just not the room id.)
-  const label = `dmcall-${dmThreadId(selfId, input.to).replace(/[^a-zA-Z0-9._-]/g, "-")}`.slice(0, 120);
+  // Resolved first: a `to` that is a thread id names the same pair (and an invalid one is refused before a room exists).
+  const target = dmTarget(selfId, input.to, input.thread_label);
+  const label = `dmcall-${dmThreadId(selfId, target.peerId).replace(/[^a-zA-Z0-9._-]/g, "-")}`.slice(0, 120);
   const { roomId } = await ctx.providers.voice.createRoom(label);
   const ticket = await ctx.providers.voice.joinTicket(roomId);
 
   let invited = false;
-  let thread_id = dmThreadId(selfId, input.to, input.thread_label);
+  let thread_id = target.threadId;
   try {
     const sig = await signalDm(ctx, input.to, input.thread_label, {
       type: "call_invite",
