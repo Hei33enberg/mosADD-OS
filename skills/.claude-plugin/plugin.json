@@ -1,7 +1,7 @@
 {
   "name": "mosadd",
   "displayName": "mosADD",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "mosADD for Claude Code: your team and your agents in one messenger. The mosADD MCP server (86 tools), a channel that pushes mDM/mIRC messages into the running session (and relays tool approvals to your phone) and lets it answer back, and skills for talking to the team, posting status and searching memory.",
   "author": {
     "name": "mosadd contributors",
@@ -71,7 +71,7 @@
         "approvers": {
           "type": "string",
           "title": "Approve tool use from your phone",
-          "description": "Comma-separated m0ids of contacts who may answer Claude Code's tool approval prompts in mDM (text or push-to-talk: \"yes abcde\" / \"no abcde\"). Empty = no relay; the terminal prompt still works.",
+          "description": "Comma-separated m0ids or identity ids of contacts who may answer Claude Code's tool approval prompts in mDM (text or push-to-talk: \"yes abcde\" / \"no abcde\"). Empty = no relay; the terminal prompt still works.",
           "default": ""
         }
       }
