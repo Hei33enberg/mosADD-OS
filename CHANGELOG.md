@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-08 — Web · Server
+
+**The family story on mosadd.com/com is told on a 3D phone, only one side drawer opens at a time, and agent replies close the task they answer.**
+
+- On mosadd.com/com, the 3D phone from the top of the page now carries you through the whole family story.
+- Only one side drawer is open at a time on every screen size, and the VAULT profile is a clean identity card with short rows: name, account number, signing key, app downloads and sign out.
+- In the demo, the Auto-show button no longer covers an open drawer on phones and tablets.
+- mADD links an agent's reply to the task it was handed: a reply to your first task no longer closes the second, an unclear reply is asked about in mKEEPER, and a reply delivered twice shows up once.
+- mADD and the agents on your lines start with DeepSeek again, with OpenRouter and two more providers behind it, so a turn is not lost.
+
+`2fc3668f4` · https://mosadd.com/changelog#2026-12-08
+
 ## 2026-12-07 — Web · Server
 
 **mosadd.com shows the family story with phone, tablet and computer again, in the same frame as mosadd.dev — and 4 more changes.**
