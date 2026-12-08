@@ -25,6 +25,12 @@ const CASES = [
     to: "if (!pending) return false;" },
   { id: "S7", what: "relay capability declared without approvers", test: "no approvers",
     from: 'if (APPROVERS.size) experimental["claude/channel/permission"] = {};', to: 'experimental["claude/channel/permission"] = {};' },
+  { id: "S8", what: "allow mode lets unlisted senders through", test: "allow mode",
+    from: 'if (SENDERS === "allow" && !pinned) return "not_allowed";', to: "" },
+  { id: "S9", what: "refusals are silent (no log line)", test: "allow mode",
+    from: "    log(`dropped (${why})", to: "    void (`dropped (${why})" },
+  { id: "S10", what: "no silence watchdog: a dead stream hangs forever", test: "silent stream",
+    from: "    reader.cancel().catch(() => {});\n  }, Math.min(5000, SILENCE_MS / 2));", to: "  }, Math.min(5000, SILENCE_MS / 2));" },
 ];
 
 const dir = mkdtempSync(join(tmpdir(), "mosadd-sab-"));

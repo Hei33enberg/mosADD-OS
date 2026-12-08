@@ -11,6 +11,7 @@ export async function startFakeHub({ contacts = [], channels = [], streamStatus 
   const sent = []; // mDM_send / mIRC_post_message calls
   const acks = [];
   const streams = new Set();
+  const stalled = new Set(); // streams whose network "died" without a reset: open, but nothing gets through any more
   let serverCursor = null; // last acked cursor
   let seq = 0;
   const state = { streamStatus, connects: 0, lastEventIds: [] };
@@ -68,10 +69,12 @@ export async function startFakeHub({ contacts = [], channels = [], streamStatus 
     push(type, e) {
       const q = { cursor: `${new Date(Date.now() + ++seq).toISOString()}|${e.message_id}`, type, e: { created_at: new Date().toISOString(), ...e } };
       queue.push(q);
-      for (const s of streams) s.write(frame(q));
+      for (const s of streams) if (!stalled.has(s)) s.write(frame(q));
       return q;
     },
+    /** the network under every open stream dies silently: sockets stay open, no byte gets through */
+    stall: () => { for (const s of streams) stalled.add(s); },
     openStreams: () => streams.size,
-    close: () => { for (const s of streams) s.destroy(); return new Promise((r) => server.close(r)); },
+    close: () => { for (const s of [...streams, ...stalled]) s.destroy(); return new Promise((r) => server.close(r)); },
   };
 }

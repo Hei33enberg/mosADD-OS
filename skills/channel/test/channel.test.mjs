@@ -122,6 +122,38 @@ test("m0id mode: only senders with an m0id get through", async () => {
   await ch.kill(); await hub.close();
 });
 
+test("allow mode: only listed senders reach the session, in DMs and channels, and every refusal is logged", async () => {
+  const hub = await startFakeHub({ contacts: CONTACTS, channels: CHANNELS });
+  const ch = startChannel(hub, stateDir(), { MOSADD_SENDERS: "allow", MOSADD_ALLOW: ALICE });
+  await streamOpen(hub)(ch);
+  hub.push("message.received", { message_id: "a-bob-dm", thread_id: `dm:${BOB}:me`, from_identity_id: BOB, text: "contact, not listed" });
+  hub.push("channel.message", { message_id: "a-bob-ch", thread_id: "chat:c1", channel_id: "c1", from_identity_id: BOB, text: "member, not listed" });
+  hub.push("channel.message", { message_id: "a-alice-ch", thread_id: "chat:c1", channel_id: "c1", from_identity_id: ALICE, text: "listed, channel" });
+  hub.push("message.received", { message_id: "a-alice-dm", thread_id: `dm:${ALICE}:me`, from_identity_id: ALICE, text: "listed, dm" });
+  assert.ok(await ch.waitFor(() => ch.events().length >= 2));
+  await sleep(400);
+  assert.deepEqual(ch.events().map((e) => e.params.meta.message_id), ["a-alice-ch", "a-alice-dm"]);
+  assert.equal((ch.stderr().match(/dropped \(not_allowed\)/g) || []).length, 2, `refusals not logged\n${ch.stderr()}`);
+  await ch.kill(); await hub.close();
+});
+
+test("silent stream: a connection that dies without a reset is reopened from its cursor, nothing lost, nothing twice", async () => {
+  const hub = await startFakeHub({ contacts: CONTACTS, channels: CHANNELS });
+  const ch = startChannel(hub, stateDir(), { MOSADD_STREAM_SILENCE_S: "2" });
+  await streamOpen(hub)(ch);
+  hub.push("message.received", { message_id: "s-1", thread_id: `dm:${ALICE}:me`, from_identity_id: ALICE, text: "before" });
+  assert.ok(await ch.waitFor(() => ch.events().length === 1));
+  const connects = hub.state.connects;
+  hub.stall();
+  hub.push("message.received", { message_id: "s-2", thread_id: `dm:${ALICE}:me`, from_identity_id: ALICE, text: "sent into a dead connection" });
+  assert.ok(await ch.waitFor(() => ch.events().some((e) => e.params.meta.message_id === "s-2"), 8000), `not delivered after the silence\n${ch.stderr()}`);
+  assert.ok(hub.state.connects > connects, "the stream was never reopened");
+  assert.ok(hub.state.lastEventIds.at(-1), "reopened without Last-Event-ID");
+  await sleep(300);
+  assert.deepEqual(ch.events().map((e) => e.params.meta.message_id), ["s-1", "s-2"]);
+  await ch.kill(); await hub.close();
+});
+
 test("permission relay: only an approver's m0id, only an issued id, only once — by text or push-to-talk", async () => {
   const hub = await startFakeHub({ contacts: CONTACTS, channels: CHANNELS });
   const ch = startChannel(hub, stateDir(), { MOSADD_APPROVERS: ALICE_M0ID });

@@ -13,12 +13,16 @@
  * Zero dependencies: Node 18+ only.
  *
  * Config (environment, set by the plugin's userConfig or by hand):
- *   MOSADD_API_KEY       your line key (MOSADD_KEY also accepted).
+ *   MOSADD_API_KEY       your line key (MOSADD_KEY also accepted; MOSADD_KEY_FILE = path of a file holding it).
  *   MOSADD_CHANNELS      comma list of channel names or ids to watch, e.g. "team,ops". Empty = no channels.
  *   MOSADD_DM            "all" (default) = your accepted contacts, "off" = no DMs, or comma list of identity ids / m0ids.
  *   MOSADD_SENDERS       "contacts" (default): DMs only from accepted contacts, channel messages from members of a watched
  *                        channel. "m0id": in addition the sender must have an m0id (and be in MOSADD_ALLOW when it is set).
+ *                        "allow": ONLY the senders in MOSADD_ALLOW reach this session — DMs and watched channels alike.
+ *                        Every dropped message is logged (stderr) with its reason, so a refusal is never silent.
  *   MOSADD_ALLOW         comma list of m0ids (or identity ids) that may always reach this session.
+ *   MOSADD_STREAM_SILENCE_S  seconds without a byte on the stream before it counts as dead and is reopened from its
+ *                        cursor (the hub pings every 25 s), default 60 (min 2).
  *   MOSADD_APPROVERS     comma list of m0ids that may approve or deny tool use from their phone. Empty = no relay.
  *   MOSADD_TRANSPORT     "auto" (default: stream, poll when the stream is refused), "stream" or "poll".
  *   MOSADD_POLL_SECONDS  poll interval for the fallback, default 15 (min 5).
@@ -30,14 +34,16 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const VERSION = "2.0.0";
+const VERSION = "2.0.1";
 const list = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
-const KEY = (process.env.MOSADD_API_KEY || process.env.MOSADD_KEY || "").trim();
+const readKeyFile = (p) => { try { return p ? readFileSync(p, "utf8") : ""; } catch { return ""; } };
+const KEY = (process.env.MOSADD_API_KEY || process.env.MOSADD_KEY || readKeyFile(process.env.MOSADD_KEY_FILE) || "").trim();
 const HUB = (process.env.MOSADD_MCP_URL || "https://mcp.mosadd.com/mcp").trim();
 const EVENTS = (process.env.MOSADD_EVENTS_URL || new URL("/v1/events/stream", HUB).href).trim();
 const ACK_URL = new URL("/v1/events/ack", EVENTS).href;
 const POLL_MS = Math.max(5, Number(process.env.MOSADD_POLL_SECONDS || 15)) * 1000;
 const TRANSPORT = (process.env.MOSADD_TRANSPORT || "auto").trim().toLowerCase();
+const SILENCE_MS = Math.max(2, Number(process.env.MOSADD_STREAM_SILENCE_S || 60)) * 1000;
 const VOICE_HOLD_MS = 45_000;
 const WANT_CHANNELS = list(process.env.MOSADD_CHANNELS).map((s) => s.replace(/^#/, ""));
 const DM_MODE = (process.env.MOSADD_DM || "all").trim();
@@ -183,6 +189,7 @@ function gate({ kind, channelId, from }) {
     if (!m0) return "no_m0id";
     if (ALLOW.size && !pinned) return "stranger";
   }
+  if (SENDERS === "allow" && !pinned) return "not_allowed";
   return null;
 }
 
@@ -339,7 +346,11 @@ async function deliver(m) {
   if (m.from && !names.has(m.from)) await refreshContacts().catch(() => {});
   if (APPROVERS.size && tryVerdict(m.from, m.text)) return;
   const why = gate(m);
-  if (why) { dropped[why] = (dropped[why] || 0) + 1; return; }
+  if (why) {
+    dropped[why] = (dropped[why] || 0) + 1;
+    log(`dropped (${why}): ${m.kind} ${String(m.id).slice(0, 8)} from ${String(m.from || "unknown").slice(0, 8)}${m.kind === "mirc" ? ` in ${String(m.channelId || "?").slice(0, 8)}` : ""}`);
+    return;
+  }
   const meta = {
     chat_id: m.kind === "mirc" ? `irc:${watchedId(m.channelId) || m.channelId}` : `dm:${m.threadPeer || m.from}`,
     kind: m.kind,
@@ -415,9 +426,20 @@ async function streamOnce() {
   const reader = r.body.getReader();
   const dec = new TextDecoder();
   let buf = "";
+  // Silence watchdog: the hub pings every 25 s. A network that dies without a reset (Wi-Fi switch, NAT timeout, sleep)
+  // leaves read() waiting forever, so after SILENCE_MS without a byte the stream is cancelled and reopened from its cursor.
+  let lastByte = Date.now();
+  const watchdog = setInterval(() => {
+    if (Date.now() - lastByte < SILENCE_MS) return;
+    log(`stream silent for ${Math.round(SILENCE_MS / 1000)}s — reopening from the cursor`);
+    lastByte = Date.now();
+    reader.cancel().catch(() => {});
+  }, Math.min(5000, SILENCE_MS / 2));
+  try {
   for (;;) {
     const { value, done } = await reader.read();
     if (done) return "ended";
+    lastByte = Date.now();
     buf += dec.decode(value, { stream: true });
     let i;
     while ((i = buf.search(/\r?\n\r?\n/)) >= 0) {
@@ -439,6 +461,7 @@ async function streamOnce() {
       // ready / notice / reaction / pings: nothing to deliver
     }
   }
+  } finally { clearInterval(watchdog); }
 }
 
 async function runStream() {
@@ -563,6 +586,7 @@ async function start() {
     }
   }
   log(`ready: ${channels.size} channel(s), DMs ${DM_MODE}, senders ${SENDERS}, ${APPROVERS.size} approver(s), transport ${TRANSPORT}`);
+  if (SENDERS === "allow" && !ALLOW.size) log("MOSADD_SENDERS=allow with an empty MOSADD_ALLOW: nobody can reach this session");
   if (TRANSPORT === "poll") return startPolling();
   runStream();
 }

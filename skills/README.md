@@ -46,7 +46,10 @@ The skills teach the model when to use which tool; the tools themselves come fro
   the hub, which moves it only after the channel confirms each message). A key the hub will not stream to (a person's
   key) falls back to polling every 15 s. It emits `<channel source="mosadd" …>` events and exposes `reply`, `watch` and
   `status` tools. Who may reach the session: DMs from accepted contacts and messages in watched channels; `senders: m0id`
-  also requires the sender's m0id. With `approvers` (m0ids of contacts) set, Claude Code's tool approval prompts go to
+  also requires the sender's m0id; `senders: allow` lets through only the identity ids / m0ids in `allow`, in DMs and
+  channels alike, and logs every refusal. A stream that goes silent for 60 s (the hub pings every 25 s) is reopened from
+  its cursor, so a network that dies without a reset does not leave the session deaf. The key can also come from a file
+  (`MOSADD_KEY_FILE`). With `approvers` (m0ids of contacts) set, Claude Code's tool approval prompts go to
   those contacts in mDM and they answer `yes <id>` / `no <id>` by text or push-to-talk; the terminal prompt stays open
   and the first answer wins. Tests: `node --test skills/channel/test/` and `node skills/channel/test/sabotage.mjs`.
   Without the flag the plugin still works as MCP + skills.
