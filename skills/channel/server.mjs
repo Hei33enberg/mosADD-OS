@@ -23,7 +23,8 @@
  *   MOSADD_ALLOW         comma list of m0ids (or identity ids) that may always reach this session.
  *   MOSADD_STREAM_SILENCE_S  seconds without a byte on the stream before it counts as dead and is reopened from its
  *                        cursor (the hub pings every 25 s), default 60 (min 2).
- *   MOSADD_APPROVERS     comma list of m0ids that may approve or deny tool use from their phone. Empty = no relay.
+ *   MOSADD_APPROVERS     comma list of m0ids or identity ids that may approve or deny tool use from their phone.
+ *                        Empty = no relay. (Most lines have no m0id yet, so an identity id is the reliable way to name one.)
  *   MOSADD_TRANSPORT     "auto" (default: stream, poll when the stream is refused), "stream" or "poll".
  *   MOSADD_POLL_SECONDS  poll interval for the fallback, default 15 (min 5).
  *   MOSADD_MCP_URL       default https://mcp.mosadd.com/mcp (the stream lives on the same host: /v1/events/stream).
@@ -34,7 +35,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const VERSION = "2.0.1";
+const VERSION = "2.0.2";
 const list = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
 const readKeyFile = (p) => { try { return p ? readFileSync(p, "utf8") : ""; } catch { return ""; } };
 const KEY = (process.env.MOSADD_API_KEY || process.env.MOSADD_KEY || readKeyFile(process.env.MOSADD_KEY_FILE) || "").trim();
@@ -280,7 +281,7 @@ async function callTool(name, args) {
       hub: HUB, delivery: mode, self, ready, cursor, poll_seconds: mode === "poll" ? POLL_MS / 1000 : undefined,
       channels: [...channels.values()].map((n) => "#" + n),
       senders: SENDERS, dm: DM_MODE, allow: [...ALLOW],
-      approvers: [...APPROVERS].map((m) => ({ m0id: m, reachable: !!identityOf(m) })),
+      approvers: [...APPROVERS].map((m) => ({ approver: m, reachable: !!identityOf(m) })),
       pending_approvals: [...relay.keys()], dropped, last_error: lastError,
     }, null, 1);
   }
@@ -313,14 +314,16 @@ async function onPermissionRequest(p) {
     if (!to) continue;
     try { await sendDm(to, text); reached++; } catch (e) { lastError = `approval to ${m}: ${e.message}`; }
   }
-  if (!reached) log(`permission ${id}: no approver reachable (approvers must be accepted contacts with an m0id)`);
+  if (!reached) log(`permission ${id}: no approver reachable (approvers must be accepted contacts, named by m0id or identity id)`);
   saveState();
 }
 
 /** A message from an approver that answers a pending request → verdict to Claude Code. True = consumed. */
 function tryVerdict(fromId, text) {
-  const m0 = m0ids.get(String(fromId || "").toLowerCase());
-  if (!m0 || !APPROVERS.has(m0)) return false;
+  const fromKey = String(fromId || "").toLowerCase();
+  const m0 = m0ids.get(fromKey);
+  // An approver is named by m0id or by identity id (the hub sets the sender id; most lines have no m0id yet).
+  if (!APPROVERS.has(fromKey) && !(m0 && APPROVERS.has(m0))) return false;
   const v = VERDICT_RE.exec(String(text || ""));
   if (!v) return false;
   const id = v[2].toLowerCase();

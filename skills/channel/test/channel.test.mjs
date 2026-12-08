@@ -177,6 +177,23 @@ test("permission relay: only an approver's m0id, only an issued id, only once â€
   await ch.kill(); await hub.close();
 });
 
+test("approver by identity id: a contact without an m0id, named by its id, can answer; nobody else can", async () => {
+  const hub = await startFakeHub({ contacts: CONTACTS, channels: CHANNELS });
+  const ch = startChannel(hub, stateDir(), { MOSADD_APPROVERS: BOB });
+  await streamOpen(hub)(ch);
+  ch.send({ jsonrpc: "2.0", method: "notifications/claude/channel/permission_request",
+    params: { request_id: "fghij", tool_name: "Bash", description: "git push", input_preview: '{"command":"git push"}' } });
+  assert.ok(await ch.waitFor(() => hub.sent.some((s) => s.name === "mDM_send" && s.to === BOB && /yes fghij/.test(s.text))), `approver not asked
+${ch.stderr()}`);
+  hub.push("message.received", { message_id: "i-alice", thread_id: `dm:${ALICE}:me`, from_identity_id: ALICE, text: "yes fghij" });
+  await sleep(400);
+  assert.equal(ch.verdicts().length, 0, "a contact who is not an approver decided");
+  hub.push("message.received", { message_id: "i-bob", thread_id: `dm:${BOB}:me`, from_identity_id: BOB, text: "no fghij" });
+  assert.ok(await ch.waitFor(() => ch.verdicts().length === 1));
+  assert.deepEqual(ch.verdicts()[0].params, { request_id: "fghij", behavior: "deny" });
+  await ch.kill(); await hub.close();
+});
+
 test("no approvers: the channel does not offer permission relay", async () => {
   const hub = await startFakeHub({ contacts: CONTACTS, channels: CHANNELS });
   const ch = startChannel(hub, stateDir());
