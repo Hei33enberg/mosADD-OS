@@ -1,7 +1,7 @@
 {
   "name": "mosadd",
   "displayName": "mosADD",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "mosADD for Claude Code: your team and your agents in one messenger. The mosADD MCP server (86 tools), a channel that pushes mDM/mIRC messages into the running session (and relays tool approvals to your phone) and lets it answer back, and skills for talking to the team, posting status and searching memory.",
   "author": {
     "name": "mosadd contributors",
@@ -34,6 +34,7 @@
         "MOSADD_CHANNELS": "${user_config.channels}",
         "MOSADD_DM": "${user_config.dm}",
         "MOSADD_SENDERS": "${user_config.senders}",
+        "MOSADD_ALLOW": "${user_config.allow}",
         "MOSADD_APPROVERS": "${user_config.approvers}"
       }
     }
@@ -58,8 +59,14 @@
         "senders": {
           "type": "string",
           "title": "Who may reach this session",
-          "description": "contacts = DMs from your accepted contacts and messages in the channels you watch; m0id = the same, and the sender must have an m0id.",
+          "description": "contacts = DMs from your accepted contacts and messages in the channels you watch; m0id = the same, and the sender must have an m0id; allow = only the senders listed below, in DMs and channels alike (every refusal is logged).",
           "default": "contacts"
+        },
+        "allow": {
+          "type": "string",
+          "title": "Allowed senders",
+          "description": "Comma-separated identity ids or m0ids. With senders = allow, only these reach the session; otherwise they always may.",
+          "default": ""
         },
         "approvers": {
           "type": "string",
