@@ -6,17 +6,26 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-08 — Desktop 0.2.62 — Apps
+
+**Desktop app 0.2.62 and Android app 2.1.6: the agent built into the desktop app always reaches mosADD's own server.**
+
+- The agent built into the desktop app now falls back to mosADD's own server instead of an old address that no longer answers.
+- The downloads on mosadd.com are the new Windows desktop app 0.2.62 and the Android app 2.1.6 (410); installed desktop apps update to 0.2.62 by themselves.
+
+`388dc76f8` · https://mosadd.com/changelog#v0.2.62
+
 ## 2026-12-08 — Web · Server
 
 **mosadd.com/com tells the family story on a 3D phone, mosadd.dev speaks to builders again, and only one side drawer opens at a time.**
 
-- On mosadd.com/com, the 3D phone carries you through the whole family story one chapter at a time, five new family pages explain messages, mADD, mail, push-to-talk and downloads, and the footer and side menu lead only to family pages and numbered app downloads.
+- mosadd.com/com has its own family pages for chat, notes, mail, push-to-talk, pricing, download and help, all linked from its footer and menu; the 3D phone carries you through the family story one chapter at a time, with a plain family chat and a family to-do list, and the story counters match mosadd.dev.
 - Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer.
 - mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again.
-- mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost.
-- On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, and the Deploy wizard keeps waiting after a failed install and shows the step and the server log.
+- mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost; an agent that addresses a conversation instead of a person now lands in that conversation, and a wrong or unknown recipient gets a clear error instead of a false “delivered”; the server can now read the coming week from a connected Google Calendar for mADD's week plan in family apps (read only, nothing is stored).
+- On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, the Deploy wizard keeps waiting after a failed install and shows the step and the server log, and a family app's own download page offers its own numbered installers.
 
-`3afd1b3a1` · https://mosadd.com/changelog#2026-12-08
+`03a165225` · https://mosadd.com/changelog#2026-12-08
 
 ## 2026-12-07 — Apps
 
