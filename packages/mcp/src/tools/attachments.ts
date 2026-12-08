@@ -17,6 +17,7 @@
  * mDM voice additionally needs client-side E2EE sealing before upload (TODO).
  */
 
+import { dmTarget } from "./dm-target.js";
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
@@ -49,11 +50,8 @@ const ThreadLabel = z
 
 // ---- Helpers ----
 
-/** Deterministic DM thread id (sorted pair) — must match mdm.ts dmThreadId. */
-export function dmThreadId(selfId: string, otherId: string, label?: string): string {
-  const [a, b] = [selfId, otherId].sort();
-  return label ? `dm:${a}:${b}:${label}` : `dm:${a}:${b}`;
-}
+/** Deterministic DM thread id (sorted pair) and `to` resolution — one source: ./dm-target.ts. */
+export { dmThreadId, dmTarget } from "./dm-target.js";
 
 /**
  * Post an attachment message through `message-send`.
@@ -149,7 +147,7 @@ const mDM_send_file_input = z.object({
 async function mDM_send_voice(input: z.infer<typeof mDM_send_voice_input>, ctx: MosaddToolContext) {
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const thread_id = dmThreadId(selfId, input.to, input.thread_label);
+  const { peerId: to, threadId: thread_id } = dmTarget(selfId, input.to, input.thread_label);
   // TODO(Lane A/E2EE): mDM is client-encrypted — seal these bytes per-recipient
   // via @mosadd/crypto and pass the wrapped content key as key_ref BEFORE upload.
   // Uploading plaintext here is a scaffold-only shortcut.
@@ -167,14 +165,14 @@ async function mDM_send_voice(input: z.infer<typeof mDM_send_voice_input>, ctx: 
     attachment,
     caption: input.caption,
     reply_to_id: input.reply_to_id,
-    recipient_account_id: input.to,
+    recipient_account_id: to,
   });
 }
 
 async function mDM_send_file(input: z.infer<typeof mDM_send_file_input>, ctx: MosaddToolContext) {
   const dm = ctx.providers.dm;
   const selfId = await dm.selfId();
-  const thread_id = dmThreadId(selfId, input.to, input.thread_label);
+  const { peerId: to, threadId: thread_id } = dmTarget(selfId, input.to, input.thread_label);
   // TODO(Lane A/E2EE): seal as above for mDM.
   const attachment = await uploadBlob({
     kind: "file",
@@ -190,7 +188,7 @@ async function mDM_send_file(input: z.infer<typeof mDM_send_file_input>, ctx: Mo
     attachment,
     caption: input.caption,
     reply_to_id: input.reply_to_id,
-    recipient_account_id: input.to,
+    recipient_account_id: to,
   });
 }
 

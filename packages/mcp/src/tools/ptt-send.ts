@@ -22,7 +22,8 @@
 import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { uploadBlob, decodeBase64Body } from "../providers/blob-upload.js";
-import { dmThreadId, resolveLinkedSpaceId, sendAttachmentMessage } from "./attachments.js";
+import { resolveLinkedSpaceId, sendAttachmentMessage } from "./attachments.js";
+import { dmTarget } from "./dm-target.js";
 
 /** Server floor limit (mtalk_floor.max_hold_ms). An over may not be longer than one turn on the floor. */
 export const PTT_MAX_OVER_MS = 30_000;
@@ -137,9 +138,9 @@ const mIRC_send_ptt_input = z.object({
 
 async function mDM_send_ptt(input: z.infer<typeof mDM_send_ptt_input>, ctx: MosaddToolContext) {
   const selfId = await ctx.providers.dm.selfId();
-  const thread_id = dmThreadId(selfId, input.to, input.thread_label);
+  const { peerId: to, threadId: thread_id } = dmTarget(selfId, input.to, input.thread_label);
   const bytes = decodeBase64Body(input.audio_base64);
-  return withFloor(ctx, dmPttRoom(selfId, input.to), input.wait_ms, async () => {
+  return withFloor(ctx, dmPttRoom(selfId, to), input.wait_ms, async () => {
     const attachment = await uploadBlob({ kind: "voice", bytes, mime: input.mime, prefix: thread_id, duration_ms: input.duration_ms });
     return sendAttachmentMessage(ctx, {
       space_id: "dm",
@@ -148,7 +149,7 @@ async function mDM_send_ptt(input: z.infer<typeof mDM_send_ptt_input>, ctx: Mosa
       attachment,
       caption: input.transcript,
       reply_to_id: input.reply_to_id,
-      recipient_account_id: input.to,
+      recipient_account_id: to,
     });
   }, input.duration_ms);
 }
