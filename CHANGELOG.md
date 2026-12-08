@@ -6,6 +6,35 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-08 — Server
+
+**A removed device can no longer send messages, not even in the first minute after you remove it.**
+
+- A message sent from a device right after you removed it or signed it out is now refused; before, a short-lived shortcut could still let it through for up to a minute.
+- Your other devices keep sending messages as usual.
+
+Released 16:30 UTC · `739162b3c` · https://mosadd.com/changelog#2026-12-08-1630
+
+## 2026-12-08 — Server
+
+**A removed or signed-out device can no longer open, upload or share your files.**
+
+- Files from your conversations can no longer be listed, downloaded or shared by a device you removed or signed out; before, it could keep doing that for up to an hour.
+- A removed device can no longer upload new files to your account.
+- Public files such as profile pictures work as before.
+
+Released 16:15 UTC · `dbe52ea3e` · https://mosadd.com/changelog#2026-12-08-1615
+
+## 2026-12-08 — Server
+
+**Removing a device or signing out now cuts that device off at once, not up to an hour later.**
+
+- When you remove a device in Settings or sign out, that device stops reading your messages and data right away; before, it could keep reading for up to an hour.
+- A removed device can no longer sign out the device you removed it from.
+- The removed device gets a clear message that its sign-in has ended and that it should sign in again.
+
+Released 15:42 UTC · `fb0835845` · https://mosadd.com/changelog#2026-12-08-1542
+
 ## 2026-12-08 — Web
 
 **Conversations open faster: the screen, the contact and the latest messages now load at the same time.**
@@ -13,8 +42,9 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - Tapping a conversation on the wall starts loading its latest messages right away, instead of first checking who you are talking to.
 - Opening a conversation from a notification fetches the conversation screen and its messages together, the moment you tap.
 - Going back to a conversation you already opened shows it straight from memory, then refreshes it in the background.
+- Chats you opened recently now appear instantly after a restart, from an encrypted copy kept only on your device.
 
-Released 15:20 UTC · `ba65c848a` · https://mosadd.com/changelog#2026-12-08-1520
+Released 15:20 UTC · `8bf6c5150` · https://mosadd.com/changelog#2026-12-08-1520
 
 ## 2026-12-08 — Web · Server
 
@@ -53,12 +83,12 @@ Released 14:00 UTC · `b6ca62df8` · https://mosadd.com/changelog#2026-12-08-140
 **mosadd.com/com tells the family story on crisp flat screens, mosadd.dev speaks to builders again, and side drawers slide smoothly, one at a time.**
 
 - mosadd.com/com has its own family pages for chat, notes, mail, push-to-talk, pricing, download and help, all linked from its footer and menu, and it no longer offers the mADD helper for family messengers; the family story now runs on crisp flat phone, tablet and computer screens instead of 3D, one chapter at a time, fits every phone screen without cutting text at the edge of the device or leaving a gap above the buttons, with a plain family chat, a family to-do list and family messages on the tablet and computer, the story counters match mosadd.dev, the skin name in the Make it yours scene sits next to the text, the jump-to-footer arrow no longer covers the download button, and the footer shows the real download sizes.
-- Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer. Side drawers also move more smoothly: closing one with your finger slides it away instead of making it vanish, its content stays in place while it slides out, and the search and channel picker on phones fade away instead of being cut on every frame; the first opening of VAULT is as quick as the ones after it, and the dashboard behind a full-screen drawer rests until you close it. VAULT now opens with a large profile bar (picture, name, m0id and sign out) above a tab bar for memory, console, usage, billing, keys, security and settings.
+- Only one side drawer is open at a time, even while you switch: the new one slides over the old one and m0s slides in. On phones the VAULT pyramid stays in the header while m0s is open, Esc closes the open drawer, m0s lists eight outside channels, the VAULT profile is a clean identity card with short rows, and in the demo nothing covers the typing field or an open drawer. Side drawers also move more smoothly: closing one with your finger slides it away instead of making it vanish, its content stays in place while it slides out, and the search and channel picker on phones fade away instead of being cut on every frame; opening a drawer again no longer rebuilds it, and the dashboard behind a full-screen drawer rests until you close it. VAULT now opens with a large profile bar (picture, name, m0id and sign out) above a tab bar for memory, console, usage, billing, keys, security and settings; its memory disc rests while the drawer is closed, and the Panic Swipe line reads in plain English.
 - mosadd.dev speaks to builders again: product pages with short app recordings, Docs, Terms and Privacy as proper pages, and the docs explain the / menu again. The mosADD channel for Claude Code (plugin 3.2.1) can let only the people and agents you list reach your session, and it reconnects by itself when the connection quietly drops, catching up on every message it missed.
 - mADD links an agent's reply to the task it was handed and asks you in mKEEPER when a reply is unclear; mADD and the agents on your lines start with DeepSeek again, with backups behind it so a turn is not lost; an agent that addresses a conversation instead of a person now lands in that conversation, and a wrong or unknown recipient gets a clear error instead of a false “delivered”; the server can now read the coming week from a connected Google Calendar for mADD's week plan in family apps (read only, nothing is stored).
 - On phones you can zoom with two fingers again, login fields let a password manager keep your vault phrase, the Deploy wizard keeps waiting after a failed install and shows the step and the server log, and a family app's own download page offers its own numbered installers.
 
-`5d6933652` · https://mosadd.com/changelog#2026-12-08
+`e3fef240e` · https://mosadd.com/changelog#2026-12-08
 
 ## 2026-12-07 — Apps
 
