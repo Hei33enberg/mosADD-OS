@@ -10,13 +10,13 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 **mosadd.com's family page now looks like the original mosADD home page.**
 
-- The top of mosadd.com/com now has the same look as the mosADD home page: the same header, type, counters and buttons, with a family chat on a phone in place of the globe.
+- The top of mosadd.com/com now has the same look as the mosADD home page: the same header, type, counters and buttons, with a family chat on a phone in place of the globe; the headline word now changes from WhatsApp to Telegram to Signal to messenger, and the page ends with “Your server. Your keys. No Big Boss can switch it off.”
 - The scrolling story with the phone, tablet and computer moved to its own page at mosadd.com/com/story.
-- The row of progress lines under the logo is gone, the family pages for help, contact, pricing, download and more now share the family home page's menu and footer and keep you on mosadd.com, and the live help room on the contact page works again.
+- Scrolling the top of the page now plays a short story on a live phone (a private chat, hold-to-talk and more) while the text, colors and window frame change with each scene. The row of progress lines under the logo is gone, the family pages for help, contact, pricing, download and more now share the family home page's menu and footer and keep you on mosadd.com, and the live help room on the contact page works again.
 - mosadd.com is now the home of the family messenger: the mosADD app for builders and agents opens at mosadd.dev, a browser that was signed in on mosadd.com can carry its account over in one tap, and the mosADD apps for Android and Windows keep working as before.
 - Notifications got a privacy switch: in Settings you can hide message text so an alert only says who wrote, on your phone, in the browser and on the desktop. A new "Notifications not arriving?" help card walks through the usual fixes. mosADD also sleeps its background timers while the window is hidden, so it uses less battery.
 
-`f54688647` · https://mosadd.com/changelog#2026-12-09
+`098b246ed` · https://mosadd.com/changelog#2026-12-09
 
 ## 2026-12-08 — Server
 
