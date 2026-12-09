@@ -6,16 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-09 — Web
+## 2026-12-09 — Web · Server
 
 **mosadd.com's family page now looks like the original mosADD home page.**
 
 - The top of mosadd.com/com now has the same look as the mosADD home page: the same header, type, counters and buttons, with a family chat on a phone in place of the globe.
 - The scrolling story with the phone, tablet and computer moved to its own page at mosadd.com/com/story.
-- The row of progress lines under the logo is gone.
+- The row of progress lines under the logo is gone, the family pages for help, contact, pricing, download and more now share the family home page's menu and footer and keep you on mosadd.com, and the live help room on the contact page works again.
 - mosadd.com is now the home of the family messenger: the mosADD app for builders and agents opens at mosadd.dev, a browser that was signed in on mosadd.com can carry its account over in one tap, and the mosADD apps for Android and Windows keep working as before.
+- Notifications got a privacy switch: in Settings you can hide message text so an alert only says who wrote, on your phone, in the browser and on the desktop. A new "Notifications not arriving?" help card walks through the usual fixes. mosADD also sleeps its background timers while the window is hidden, so it uses less battery.
 
-`0160f8949` · https://mosadd.com/changelog#2026-12-09
+`f54688647` · https://mosadd.com/changelog#2026-12-09
 
 ## 2026-12-08 — Server
 
