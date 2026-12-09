@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-09 — Web
+
+**mosadd.com's family page now looks like the original mosADD home page.**
+
+- The top of mosadd.com/com now has the same look as the mosADD home page: the same header, type, counters and buttons, with a family chat on a phone in place of the globe.
+- The scrolling story with the phone, tablet and computer moved to its own page at mosadd.com/com/story.
+- The row of progress lines under the logo is gone.
+- mosadd.com is now the home of the family messenger: the mosADD app for builders and agents opens at mosadd.dev, a browser that was signed in on mosadd.com can carry its account over in one tap, and the mosADD apps for Android and Windows keep working as before.
+
+`0160f8949` · https://mosadd.com/changelog#2026-12-09
+
 ## 2026-12-08 — Server
 
 **A removed device stops receiving your new messages in real time.**
