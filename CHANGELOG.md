@@ -12,11 +12,11 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 - The left drawer is now mOPS: your MOTS at the top (what used to be SH3LLs), then CABL3S with every connection in one place (apps, MCP servers, mosADD as a connector and outside channels like Telegram and Slack) and DEVIC3S. Old mUSB links still open the right place.
 - The right drawer is now VAULT: your m@ID with its number of MOTS at the top, then M꥟M, WALLET, LEDGER and THEME EQ, where everything about the look lives: theme, text size, colours and view.
-- Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, THEME EQ, DOWNLOAD and DOCS.
+- Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, DOWNLOAD and DOCS, each key with its own icon.
 - The channel list in the top bar is back to how it was: the button shows the channel you are in, and the list is mDM, mIRC and mAYL with no extra label. The memory switch is now called mom, and drawer texts say MOT instead of line. The website menu is now a flat side drawer of square blocks and thin lines in place of the rounded green buttons, and it says mom too.
-- On mosadd.dev both drawers now look like circuit boards under their usual header, with your m@ID above the VAULT tabs: your MOTS on a dial with a slot for each one, outside channels with their lights, connector pins and ports, memory on an LED matrix with REC, PAUSE and PLAY, WALLET for your money and, on its own, LEDGER, the safe for your keys: how many act as you and as each MOT, by name and state, never by value. KEYS in the bar and every MOT's own screen open the same LEDGER, and the demo shows sample keys.
+- On mosadd.dev both drawers now look like circuit boards under their usual header, with your m@ID above the VAULT tabs and no part numbers anywhere: your MOTS on a dial with a slot for each one, outside channels with their lights, connector pins and ports, memory on an LED matrix with REC, PAUSE and PLAY, WALLET for your money and, on its own, LEDGER, the safe for your keys, shown by name and state and never by value. The tabs no longer cover what is under them, and the demo shows sample keys.
 
-`443133408` · https://mosadd.com/changelog#2026-12-11
+`4c5ece2ba` · https://mosadd.com/changelog#2026-12-11
 
 ## 2026-12-09 — Web · Server
 
