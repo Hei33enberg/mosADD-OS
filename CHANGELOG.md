@@ -13,10 +13,10 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - The left drawer is now mOPS: your MOTS at the top (what used to be SH3LLs), then CABL3S with every connection in one place (apps, MCP servers, mosADD as a connector and outside channels like Telegram and Slack) and DEVIC3S. Old mUSB links still open the right place.
 - The right drawer is now VAULT: your m@ID with its number of MOTS at the top, then M꥟M, WALLET, LEDGER and THEME EQ, where everything about the look lives: theme, text size, colours and view.
 - Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, THEME EQ, DOWNLOAD and DOCS.
-- The channel list in the top bar is back to how it was: the button shows the channel you are in, and the list is mDM, mIRC and mAYL with no extra label. The memory switch is now called mom, and drawer texts say MOT instead of line. The website menu is now a flat side drawer of square blocks and thin lines in place of the rounded green buttons, and it says mom too.
+- The channel list in the top bar is back to how it was: the button shows the channel you are in, and the list is mDM, mIRC and mAYL with no extra label. The memory switch is now called mom, and drawer texts say MOT instead of line. The website menu is now the same VAULT drawer you see after signing in, with Download, Sign in, See it live, mom, Pricing, Docs, MCP toolkit, theme and language.
 - LEDGER in VAULT is now the safe for your keys: what acts as you and as each MOT, shown by name and state and never by value, and KEYS in the bar opens the same place. Every MOT's own screen shows its LEDGER, money history stays in WALLET, and the demo shows sample keys. The short-lived circuit-board look of both drawers is gone.
 
-`f2159b645` · https://mosadd.com/changelog#2026-12-11
+`f6ab25e41` · https://mosadd.com/changelog#2026-12-11
 
 ## 2026-12-09 — Web · Server
 
