@@ -8,15 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-11 — Web
 
-**The two drawers and the top bar now use their new names: mOPS on the left, VAULT on the right and D3CK for your deck.**
+**The two drawers now use their new names: mOPS on the left and VAULT on the right.**
 
 - The left drawer is now mOPS: your MOTS at the top (what used to be SH3LLs), then CABL3S with every connection in one place (apps, MCP servers, mosADD as a connector and outside channels like Telegram and Slack) and DEVIC3S. Old mUSB links still open the right place.
 - The right drawer is now VAULT: your m@ID with its number of MOTS at the top, then M꥟M, WALLET, LEDGER and THEME EQ, where everything about the look lives: theme, text size, colours and view.
 - Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, THEME EQ, DOWNLOAD and DOCS.
-- The deck menu in the top bar is now D3CK: mDM, mIRC and mAYL, plus mADD to reach your admiral and m+ to start a new conversation. The memory switch is now called mom, and drawer texts say MOT instead of line.
+- The channel list in the top bar is back to how it was: the button shows the channel you are in, and the list is mDM, mIRC and mAYL with no extra label. The memory switch is now called mom, and drawer texts say MOT instead of line.
 - On mosadd.dev both drawers now look like circuit boards under their usual header and tabs: your MOTS on a dial with a slot for each one, outside channels with their lights, connector pins and ports, memory on an LED matrix with REC, PAUSE and PLAY, your wallet, and LEDGER, the safe for your keys: how many act as you and as each MOT, by name and never by value. KEYS in the bar and every MOT's own screen open the same LEDGER, and money history stays in WALLET.
 
-`6e98c9686` · https://mosadd.com/changelog#2026-12-11
+`22db53846` · https://mosadd.com/changelog#2026-12-11
 
 ## 2026-12-09 — Web · Server
 
