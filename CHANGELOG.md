@@ -14,9 +14,9 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - The right drawer is now VAULT: your m@ID with its number of MOTS at the top, then M꥟M, WALLET, LEDGER and THEME EQ, where everything about the look lives: theme, text size, colours and view.
 - Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, THEME EQ, DOWNLOAD and DOCS.
 - The deck menu in the top bar is now D3CK: mDM, mIRC and mAYL, plus mADD to reach your admiral and m+ to start a new conversation. The memory switch is now called mom, and drawer texts say MOT instead of line.
-- On mosadd.dev both drawers now look like circuit boards under their usual header and tabs: your MOTS on a dial with a slot for each one, cables as connector pins and ports, memory on an LED matrix with REC, PAUSE and PLAY, and wallet and ledger side by side. Every block opens its full screen.
+- On mosadd.dev both drawers now look like circuit boards under their usual header and tabs: your MOTS on a dial with a slot for each one, outside channels with their lights, connector pins and ports, memory on an LED matrix with REC, PAUSE and PLAY, your wallet, and LEDGER, the safe for your keys: how many act as you and as each MOT, by name and never by value. KEYS in the bar and every MOT's own screen open the same LEDGER, and money history stays in WALLET.
 
-`c12b2e14c` · https://mosadd.com/changelog#2026-12-11
+`6e98c9686` · https://mosadd.com/changelog#2026-12-11
 
 ## 2026-12-09 — Web · Server
 
