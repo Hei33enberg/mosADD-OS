@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-11 — Web
+
+**The two drawers and the top bar now use their new names: mOPS on the left, VAULT on the right and D3CK for your deck.**
+
+- The left drawer is now mOPS: your MOTS at the top (what used to be SH3LLs), then CABL3S with every connection in one place (apps, MCP servers, mosADD as a connector and outside channels like Telegram and Slack) and DEVIC3S. Old mUSB links still open the right place.
+- The right drawer is now VAULT: your m@ID with its number of MOTS at the top, then M꥟M, WALLET, LEDGER and THEME EQ, where everything about the look lives: theme, text size, colours and view.
+- Under the VAULT tabs a bar opens SETTINGS, SECURITY, TRAFFIC (calls through each MOT today), USAGE, BILLING, KEYS, THEME EQ, DOWNLOAD and DOCS.
+- The deck menu in the top bar is now D3CK: mDM, mIRC and mAYL, plus mADD to reach your admiral and m+ to start a new conversation. The memory switch is now called mom, and drawer texts say MOT instead of line.
+
+`a8814943a` · https://mosadd.com/changelog#2026-12-11
+
 ## 2026-12-09 — Web · Server
 
 **mosadd.com's family page now looks like the original mosADD home page.**
