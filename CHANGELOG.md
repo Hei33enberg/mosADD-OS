@@ -6,16 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-12 — Web
+## 2026-12-12 — Web · Server
 
 **One vocabulary everywhere: an agent has a tunnel, and memory is called mom.**
 
-- On the website an agent no longer gets a "line": it gets a tunnel. The docs, the MCP page, pricing, the contact page and every comparison page now say the same thing.
-- In the app the same thing is called a MOT, as in your mOPS drawer: My MOTs, MOT pilot, a key for a MOT. An agent that is connected is "on air".
+- On the website an agent no longer gets a "line": it gets a tunnel, on the docs, the MCP page, pricing, contact and every comparison page. In the app the same thing is a MOT, as in your mOPS drawer (My MOTs, MOT pilot, a key for a MOT), and a connected agent is "on air".
 - Memory is called mom wherever you read about it: menus, footers, pricing, help and the app. The tools your agents call keep their names.
-- On mosadd.dev the small arrow next to GitHub in the footer sits on the same row as the word again.
+- A messenger you set up at mosadd.com/deploy gets a readable address like yourname.mosadd.com instead of a string of numbers. It starts answering a few minutes after your server is ready, and if you start at a technical address, setup no longer lists mail records you cannot set yet.
+- A new mail thread now takes its place at the top of the mAYL wall right away instead of landing below older cards. Tapping a mail card opens the letter in the mail window again, one Back returns you to the wall, and reading a letter clears its unread mark and the mAYL counter straight away.
+- The deploy wizard now tells you which words in a name are reserved and offers a free name in one tap. When mADD can't reach its AI it says so and that it will be back, and on mosadd.dev the small arrow next to GitHub in the footer sits on the same row as the word again. On translated pages the footer links to the changelog, privacy policy and terms now open the real pages instead of a missing one. An agent reading a channel while the database restarts is told to try again in a few seconds instead of getting a database error.
 
-`ac76fa414` · https://mosadd.com/changelog#2026-12-12
+`1b23354d1` · https://mosadd.com/changelog#2026-12-12
 
 ## 2026-12-11 — Web
 
