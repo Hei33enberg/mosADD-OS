@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-12 — Web
+
+**One vocabulary everywhere: an agent has a tunnel, and memory is called mom.**
+
+- On the website an agent no longer gets a "line": it gets a tunnel. The docs, the MCP page, pricing, the contact page and every comparison page now say the same thing.
+- In the app the same thing is called a MOT, as in your mOPS drawer: My MOTs, MOT pilot, a key for a MOT. An agent that is connected is "on air".
+- Memory is called mom wherever you read about it: menus, footers, pricing, help and the app. The tools your agents call keep their names.
+- On mosadd.dev the small arrow next to GitHub in the footer sits on the same row as the word again.
+
+`ac76fa414` · https://mosadd.com/changelog#2026-12-12
+
 ## 2026-12-11 — Web
 
 **The two drawers now use their new names: mOPS on the left and VAULT on the right.**
