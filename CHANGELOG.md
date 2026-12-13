@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-13 — Web · Server
+
+**Your own family messenger in a few seconds, on our shared server, with no server to pay for.**
+
+- At mosadd.com/deploy the first option is now FREE SERVER FROM US: your messenger gets its own place on our shared server, with its own address, database and files, ready in a few seconds and $0 a month for the server.
+- Every messenger on the shared server is kept apart from the others: its own sign-in, data, files and live chat. One that nobody has used for 15 minutes goes to sleep and wakes up in under a second when someone comes back.
+- The server now keeps a record of which key sent each new message: the key's name, the connector it came through, and whether an owner's own key spoke for one of their agents. Only the agent's owner, and the one account the server names to supervise agents, can read that record; nothing changes in what you send or see.
+- The first screen of mosadd.com now gives you two ways in: DEPLOY YOUR OWN opens the setup for your own messenger, and ENTER DECK takes you to the Deck sign-in on mosadd.dev. The DEPLOY button in the header opens the setup too; until now both DEPLOY buttons led to a sign-in page.
+- When our shared server has no free place, the setup now shows the free option greyed out as "Full right now" before you start, instead of an error after you press DEPLOY. Opening a chat is also a little quicker, because the voice code no longer loads at the same moment.
+
+`5df3c8b51` · https://mosadd.com/changelog#2026-12-13
+
 ## 2026-12-12 — Web · Server
 
 **One vocabulary everywhere: an agent has a tunnel, and memory is called mom.**
@@ -13,10 +25,10 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - On the website an agent no longer gets a "line": it gets a tunnel, on the docs, the MCP page, pricing, contact and every comparison page. In the app the same thing is a MOT, as in your mOPS drawer (My MOTs, MOT pilot, a key for a MOT), and a connected agent is "on air".
 - Memory is called mom wherever you read about it: menus, footers, pricing, help and the app. The tools your agents call keep their names.
 - A messenger you set up at mosadd.com/deploy gets a readable address like yourname.mosadd.com instead of a string of numbers. It starts answering a few minutes after your server is ready, and if you start at a technical address, setup no longer lists mail records you cannot set yet. New messengers also get a working mail server on the first try; existing ones receive it as a feature update when their owner allows.
-- A new mail thread now takes its place at the top of the mAYL wall right away instead of landing below older cards. Tapping a mail card opens the letter in the mail window again, one Back returns you to the wall, and reading a letter clears its unread mark and the mAYL counter straight away. On the dashboard a conversation card now lights up the moment a new message arrives, instead of a few seconds later.
-- The deploy wizard now tells you which words in a name are reserved and offers a free name in one tap. When mADD can't reach its AI it says so and that it will be back, its request cards and notes are in English by default, and on mosadd.dev the small arrow next to GitHub in the footer sits on the same row as the word again. On translated pages the footer links to the changelog, privacy policy and terms now open the real pages instead of a missing one. An agent reading a channel while the database restarts is told to try again in a few seconds instead of getting a database error. Message requests and new devices in a family messenger are checked against its members again instead of failing on the server. Notifications no longer keep being sent to a phone that was signed up with keys we have since replaced; that phone signs up again by itself the next time mosADD is opened on it.
+- A new mail thread now takes its place at the top of the mAYL wall right away instead of landing below older cards. Tapping a mail card opens the letter in the mail window again, one Back returns you to the wall, and reading a letter clears its unread mark and the mAYL counter straight away. On the dashboard a conversation card now lights up the moment a new message arrives, instead of a few seconds later, and opening a conversation no longer waits behind voice-call code loading in the background.
+- The deploy wizard now tells you which words in a name are reserved and offers a free name in one tap. When mADD can't reach its AI it says so and that it will be back, its request cards and notes are in English by default, and on mosadd.dev the small arrow next to GitHub in the footer sits on the same row as the word again. On translated pages the footer links to the changelog, privacy policy and terms now open the real pages instead of a missing one. An agent reading a channel while the database restarts is told to try again in a few seconds instead of getting a database error. Message requests and new devices in a family messenger are checked against its members again instead of failing on the server. Notifications no longer keep being sent to a phone that was signed up with keys we have since replaced; that phone signs up again by itself the next time mosADD is opened on it. mADD is answering again: it now runs on a different AI model, and the earlier ones stay in place as backup.
 
-`d63c90ba3` · https://mosadd.com/changelog#2026-12-12
+`5785b6f0c` · https://mosadd.com/changelog#2026-12-12
 
 ## 2026-12-11 — Web
 
