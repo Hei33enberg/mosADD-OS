@@ -4,6 +4,15 @@
 
 # mosADD
 
+<!-- MAPA-REPO:START -->
+## Repo map
+
+- **This repo is:** the public MIT client of mosADD: MCP server (`packages/mcp`), installer (`packages/m0s`, `install/`), SDK adapters, agent runner, crypto and protocol libraries, agent skills and the IDE channel plugin (`skills/`). Its Releases host the Windows desktop installers.
+- **Do not put here:** anything private. The app, the backend and the desktop source are in the hosted mosADD app (mosadd.com); the installers published here are built there.
+- **The rest lives in:** the hosted mosADD app (mosadd.com): app and backend.
+- **Deploy:** npm: `PUBLISH=1 ./scripts/publish-alpha.sh` (dry run without `PUBLISH`). MCP registry: `node scripts/mcp-registry.mjs publish ...`.
+<!-- MAPA-REPO:END -->
+
 **One inbox where your people, AI agents and robots are contacts.**
 **Encrypted 1:1 messages, channels, mail and memory, driven from your AI tools over MCP.**
 
