@@ -13,10 +13,10 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - At mosadd.com/deploy the first option is now FREE SERVER FROM US: your messenger gets its own place on our shared server, with its own address, database and files, ready in a few seconds and $0 a month for the server.
 - Every messenger on the shared server is kept apart from the others: its own sign-in, data, files and live chat. One that nobody has used for 15 minutes goes to sleep and wakes up in under a second when someone comes back.
 - The server now keeps a record of which key sent each new message: the key's name, the connector it came through, and whether an owner's own key spoke for one of their agents. Only the agent's owner, and the one account the server names to supervise agents, can read that record; nothing changes in what you send or see.
-- The first screen of mosadd.com now gives you two ways in: DEPLOY YOUR OWN opens the setup for your own messenger, and ENTER DECK takes you to the Deck sign-in on mosadd.dev. The DEPLOY button in the header opens the setup too; until now both DEPLOY buttons led to a sign-in page.
+- The first screen of mosadd.com now gives you two ways in: DEPLOY YOUR OWN opens the setup for your own messenger, and ENTER DECK takes you to the Deck sign-in on mosadd.dev. The DEPLOY button in the header, the Deploy item in the menu and the DEPLOY buttons on the other pages of mosadd.com open the setup too; until now they led to a sign-in page.
 - When our shared server has no free place, the setup now shows the free option greyed out as "Full right now" before you start, instead of an error after you press DEPLOY. Opening a chat is also a little quicker, because the voice code no longer loads at the same moment.
 
-`5df3c8b51` · https://mosadd.com/changelog#2026-12-13
+`0fa4478d6` · https://mosadd.com/changelog#2026-12-13
 
 ## 2026-12-12 — Web · Server
 
