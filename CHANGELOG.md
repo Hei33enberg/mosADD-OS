@@ -11,9 +11,10 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 **The mosadd.com home page opens straight to the point.**
 
 - The animated phone picture under the headline is gone; the buttons to deploy your own messenger or enter the deck sit right under the text.
+- On a wide screen the headline, counters and buttons now sit centered in the middle of the page.
 - The same change is on every language version of the page.
 
-Released 16:40 UTC · `1b1d57338` · https://mosadd.com/changelog#2026-12-14-1640
+Released 16:40 UTC · `4070fc25c` · https://mosadd.com/changelog#2026-12-14-1640
 
 ## 2026-12-14 — Web · Server
 
