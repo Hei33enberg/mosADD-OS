@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web · Server
+
+**Selecting mail works on whole conversations, and menus behave the same everywhere: Back closes them and every item does what it says.**
+
+- Marking several letters as read now clears whole conversations, not just the newest letter, and no longer tells the senders you opened them. If saving fails you see it, and the unread counters change only after the save.
+- Delete, Spam and Archive on selected letters now apply to the mail itself and to every letter in the conversation. The selection bar has ALL, the UNREAD folder has Mark all read, Select is in the card menu, and on a phone the bar is a compact row of icons.
+- A card menu now fits on screen: Snooze and Mute are one row each with three choices, Reply is called Open, and snoozing several cards is three plain buttons.
+- Back closes every menu. Customizing the + menu moved to VAULT, Machine voice and app settings open their place in VAULT, channel connectors open in mOPS, the / menu filters instead of expanding, and Forward has one name everywhere.
+- In the demo, actions on selected letters work and there are more letters to try them on; menu items that cannot work in the demo are hidden.
+
+Released 04:32 UTC · `cc58a8e82` · https://mosadd.com/changelog#2026-12-14-0432
+
 ## 2026-12-14 — Web
 
 **Reading mail is safer and clearer: a letter shows on its own white page, images from the web wait for your OK, and replying no longer loses the letter.**
