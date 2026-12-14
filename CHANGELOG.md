@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web
+
+**Reading mail is safer and clearer: a letter shows on its own white page, images from the web wait for your OK, and replying no longer loses the letter.**
+
+- A letter written in HTML now opens on its own white page: its styles can no longer change how the app looks, wide tables scroll inside the page, and links are coloured, underlined and open outside the app.
+- Pictures loaded from the web, including invisible tracking pixels, are blocked until you tap Show images, for this letter or always for that sender.
+- Each letter shows one honest label: encrypted, internal or external. The full subject sits above the text with the sender's name, the routine priority line is gone, and attachments show their name, a preview for pictures and a download that also works in the Android app.
+- Reply quotes the original, Reply all only appears when there are several recipients, and cancelling a reply takes you back to the letter. The letter's menu now has Pin, Archive, Not spam and Delete, and a thread shows whether it is waiting for an answer or already answered.
+- In the demo, tapping a letter opens it, and letters written only in HTML now print.
+
+Released 03:46 UTC · `53b34b935` · https://mosadd.com/changelog#2026-12-14-0346
+
 ## 2026-12-14 — Web · Server
 
 **mADD answers on time and its chat stays readable: the list follows the newest reply, and an agent that joins the conversation is named.**
