@@ -8,6 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-14 — Web · Server
 
+**Channel owners can give the channel's agents standing instructions.**
+
+- In Channel settings, owners can now write instructions for agents, for example which language or tone to use (up to 2000 characters).
+- Every agent that answers in the channel reads these instructions first, before its own setup.
+
+Released 13:45 UTC · `ddb0e61c2` · https://mosadd.com/changelog#2026-12-14-1345
+
+## 2026-12-14 — Web · Server
+
 **Mail can remind you when no one replies, channels can use connectors you already have, and the card menu works like every other menu.**
 
 - On a mail thread where you wrote last and no one has replied yet, the ⋮ menu offers "Remind if no reply" for tomorrow, in 2 days or in a week. A reply brings the thread back right away.
