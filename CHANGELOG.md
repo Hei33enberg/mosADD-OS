@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web · Server
+
+**mADD answers on time and its chat stays readable: the list follows the newest reply, and an agent that joins the conversation is named.**
+
+- If your own mADD runs on your computer and does not answer within 30 seconds, the built-in mADD answers instead of leaving you waiting.
+- The mADD chat now scrolls to the newest reply every time, also after a long card; when an agent answers inside the mADD chat, its name is shown above its words, and mADD is spelled mADD.
+- In the demo, your conversation with mADD no longer disappears when you switch tabs, every message shows the time you actually sent it, a voice note to mADD takes you to its answer, and questions outside the demo script get an honest note that the real mADD answers anything after sign-up.
+- In the demo channel #incident-blue the header now shows the 5 people who are there, and you can watch an agent talk on push-to-talk while someone waits in line.
+
+Released 03:29 UTC · `4c6f3db5e` · https://mosadd.com/changelog#2026-12-14-0329
+
 ## 2026-12-14 — Web
 
 **Push-to-talk now works like a real walkie-talkie: you wait in line when someone is talking, and you hear an agent's answer wherever you are.**
