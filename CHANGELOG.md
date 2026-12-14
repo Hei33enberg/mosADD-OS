@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web · Server
+
+**mADD saves what you ask it to right away, typed or spoken.**
+
+- In your notes, "@mADD save: …" now puts the item on your TO-DO list within seconds, and mADD's reply confirms it.
+- A voice note to mADD that says "save …" lands on your TO-DO list a few seconds after you send it, not a minute later.
+- In the demo, "@mADD save: …" adds the item to the demo TO-DO list and mADD confirms what it saved.
+
+Released 12:25 UTC · `29d1bd8a5` · https://mosadd.com/changelog#2026-12-14-1225
+
 ## 2026-12-14 — Web
 
 **On a phone, every menu now opens the same way.**
