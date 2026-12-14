@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-14 — Web · Server
 
+**Mail can remind you when no one replies, channels can use connectors you already have, and the card menu works like every other menu.**
+
+- On a mail thread where you wrote last and no one has replied yet, the ⋮ menu offers "Remind if no reply" for tomorrow, in 2 days or in a week. A reply brings the thread back right away.
+- In a channel's connector settings, the connectors you already set up on your account are listed with "Add to channel", so you don't type the address and key again.
+- On a computer, the card menu now opens, stays on screen and closes the same way as the other menus.
+
+Released 13:20 UTC · `407a0a33d` · https://mosadd.com/changelog#2026-12-14-1320
+
+## 2026-12-14 — Web · Server
+
 **mADD saves what you ask it to right away, typed or spoken.**
 
 - In your notes, "@mADD save: …" now puts the item on your TO-DO list within seconds, and mADD's reply confirms it.
