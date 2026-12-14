@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web
+
+**The mosadd.com home page opens straight to the point.**
+
+- The animated phone picture under the headline is gone; the buttons to deploy your own messenger or enter the deck sit right under the text.
+- The same change is on every language version of the page.
+
+Released 16:40 UTC · `1b1d57338` · https://mosadd.com/changelog#2026-12-14-1640
+
 ## 2026-12-14 — Web · Server
 
 **Channel owners can give the channel's agents standing instructions.**
