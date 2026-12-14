@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web
+
+**Push-to-talk now works like a real walkie-talkie: you wait in line when someone is talking, and you hear an agent's answer wherever you are.**
+
+- Holding PUSH TO TALK in a chat with an agent now sends a push-to-talk message instead of a voice note: the key turns red with ON AIR and lets go by itself after 30 seconds. Holding the space bar does the same.
+- When someone else is talking in a channel or a one-to-one chat, the key no longer goes grey. Hold it and you wait in line (QUEUED — position 2); when your turn comes you hear the go-ahead and talk. Letting go takes you out of the line. The bar above the key is now the one place that shows who is talking and who is waiting.
+- What was said in a push-to-talk message now appears under its player, as it already did for voice notes. When an agent answers you by push-to-talk you hear it anywhere in the app, not only with that chat open, and your own recordings no longer play right after the agent's reply.
+- Holding PUSH TO TALK in mKEEPER records again; until now it stopped the moment it started. In the demo, PUSH TO TALK in a channel records on your device like in chats, and the channel shows an agent on air with someone waiting in line.
+
+`c13c32fce` · https://mosadd.com/changelog#2026-12-14
+
 ## 2026-12-13 — Web · Server
 
 **Your own family messenger in a few seconds, on our shared server, with no server to pay for.**
