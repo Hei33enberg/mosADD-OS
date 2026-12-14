@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web
+
+**On a phone, every menu now opens the same way.**
+
+- On a phone the message, card and mail menus open in the same full-screen sheet as the chat and channel menus, with a title and a close button.
+- The message menu keeps its reactions at the top of the sheet, and Back closes any of these menus with one press.
+
+Released 04:47 UTC · `5f6759b4c` · https://mosadd.com/changelog#2026-12-14-0447
+
 ## 2026-12-14 — Web · Server
 
 **Selecting mail works on whole conversations, and menus behave the same everywhere: Back closes them and every item does what it says.**
