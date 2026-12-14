@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-14 — Web · Server
+
+**No more plans: your wallet and top-ups are the only way to pay.**
+
+- The billing page now opens your wallet: balance, Top up, rates and history. The old plan card and the See plans buttons are gone.
+- When an account reaches its device limit, the bar now opens your device list, so you can remove an old device.
+- Accounts without a plan get a small free amount of AI use every day; only use above it comes out of your balance.
+- The messenger page no longer shows the old monthly plans.
+
+Released 18:00 UTC · `c9a29892d` · https://mosadd.com/changelog#2026-12-14-1800
+
 ## 2026-12-14 — Web
 
 **One price for a server from us: $16.80 a month, the same on every page.**
