@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-14 — Web
 
+**One price for a server from us: $16.80 a month, the same on every page.**
+
+- When you deploy your own messenger, the first choice is now your own server: one command on a machine you have, or your own provider account.
+- A server from us costs $16.80 a month from your balance and opens with top-ups; the free shared server option is gone.
+- The pricing page now says it plainly: the app is free, you pay only for what you use by topping up your balance.
+
+Released 17:40 UTC · `995aa2d59` · https://mosadd.com/changelog#2026-12-14-1740
+
+## 2026-12-14 — Web
+
 **The mosadd.com home page opens straight to the point.**
 
 - The animated phone picture under the headline is gone; the buttons to deploy your own messenger or enter the deck sit right under the text.
