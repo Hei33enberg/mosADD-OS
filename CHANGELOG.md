@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-15 — Web
+
+**The side drawers are back to their classic look.**
+
+- mVAULT is a plain list again: Keys, Settings, Telemetry, Notifications, Billing and Security, with your m@ID and the memory saving switch as simple rows.
+- mOPS opens from the left with tunnels, live agents, outside channels, the shared connection pool, shells and devices in one list.
+- Billing opens your wallet with Top up and your history, in the same plain rows.
+- The header shows the original drawer icons again, and the drawers still slide in smoothly under the top bar.
+
+Released 03:10 UTC · `5ec4e9f5d` · https://mosadd.com/changelog#2026-12-15-0310
+
 ## 2026-12-14 — Web · Server
 
 **No more plans: your wallet and top-ups are the only way to pay.**
