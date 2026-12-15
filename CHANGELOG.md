@@ -8,6 +8,25 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-15 — Web
 
+**Every language on the site speaks for itself — the hero included.**
+
+- The hero on the site — the subtitle, the “Connect your AI” line and both buttons — is translated in all 24 languages, not only Polish.
+- The copy-to-clipboard label on the npx snippet and the four comparison lines are translated as well.
+- English is untouched, and nothing about the shape or wording of the English page changed.
+
+Released 08:22 UTC · `63ab710` · https://mosadd.com/changelog#2026-12-15-0822
+
+## 2026-12-15 — Web
+
+**The pricing page is available in all 24 languages again.**
+
+- The pricing page is available in all 24 languages again.
+- Shipped as 1 change to the website; newest commit 5453ab96c.
+
+Released 06:53 UTC · `5453ab96c` · https://mosadd.com/changelog#2026-12-15-0653
+
+## 2026-12-15 — Web
+
 **Search engines and AI assistants can now read every page for families.**
 
 - Every page of the family site is listed in a sitemap, so search engines find all of them.
