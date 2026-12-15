@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-15 — Web
 
+**The website: 1 change.**
+
+- Website files: 1 changed.
+- Web app: 1 changed.
+- Shipped as 1 change to the website; newest commit 8bf8ff1b5.
+
+Released 08:59 UTC · `8bf8ff1b5` · https://mosadd.com/changelog#2026-12-15-0859
+
+## 2026-12-15 — Web
+
 **Every language on the site speaks for itself — the hero included.**
 
 - The hero on the site — the subtitle, the “Connect your AI” line and both buttons — is translated in all 24 languages, not only Polish.
