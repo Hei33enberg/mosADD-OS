@@ -8,14 +8,25 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-15 — Web
 
+**The website: 1 new feature and 1 fix.**
+
+- Web app: 1 new, 1 fixed, 1 changed.
+- Website files: 1 fixed.
+- Shipped as 3 changes to the website; newest commit 952cdfa99.
+
+Released 05:40 UTC · `952cdfa99` · https://mosadd.com/changelog#2026-12-15-0540
+
+## 2026-12-15 — Web
+
 **Pricing shows every rate per unit, with no monthly price for the server.**
 
 - The pricing page lists each rate: traffic per GB, memory per GB and month, push-to-talk and call minutes, email, your own address, skins and installers.
 - A server from us costs the provider's price plus a flat margin, shown before you confirm; the monthly price is gone from every page.
 - The free allowances you start with are listed: 5 GB of traffic, 0.5 GB of memory, 300 minutes and 100 emails per app.
 - The deploy wizard says the same about the server from us.
+- The pricing page for your own app has proper margins and spacing again.
 
-Released 05:20 UTC · `5f95fffa7` · https://mosadd.com/changelog#2026-12-15-0520
+Released 05:20 UTC · `48ec64914` · https://mosadd.com/changelog#2026-12-15-0520
 
 ## 2026-12-15 — Web · Server
 
