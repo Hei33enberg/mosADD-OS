@@ -6,7 +6,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-15 — Web
+## 2026-12-15 — Web · Server
 
 **The side drawers are back to their classic look, with every feature kept.**
 
@@ -14,8 +14,9 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - Memory, Traffic, Download, Docs, the View switch and Customize actions each have their own row, and Billing shows your usage next to Top up.
 - mOPS opens from the left with tunnels, live agents, outside channels, the shared connection pool, shells and devices in one list.
 - The header shows the original drawer icons again, and the drawers still slide in smoothly under the top bar.
+- Family apps are now only for people: no assistant, agent lists, outside connectors, developer pages or key tools, on the screen or on the server.
 
-Released 03:10 UTC · `bfe46a0a7` · https://mosadd.com/changelog#2026-12-15-0310
+Released 04:40 UTC · `861d121f1` · https://mosadd.com/changelog#2026-12-15-0440
 
 ## 2026-12-14 — Web · Server
 
