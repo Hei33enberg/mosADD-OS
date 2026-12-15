@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-15 — Web
+
+**Pricing shows every rate per unit, with no monthly price for the server.**
+
+- The pricing page lists each rate: traffic per GB, memory per GB and month, push-to-talk and call minutes, email, your own address, skins and installers.
+- A server from us costs the provider's price plus a flat margin, shown before you confirm; the monthly price is gone from every page.
+- The free allowances you start with are listed: 5 GB of traffic, 0.5 GB of memory, 300 minutes and 100 emails per app.
+- The deploy wizard says the same about the server from us.
+
+Released 05:20 UTC · `5f95fffa7` · https://mosadd.com/changelog#2026-12-15-0520
+
 ## 2026-12-15 — Web · Server
 
 **The side drawers are back to their classic look, with every feature kept.**
@@ -31,10 +42,10 @@ Released 18:00 UTC · `c9a29892d` · https://mosadd.com/changelog#2026-12-14-180
 
 ## 2026-12-14 — Web
 
-**One price for a server from us: $16.80 a month, the same on every page.**
+**One way to pay for a server from us, the same on every page.**
 
 - When you deploy your own messenger, the first choice is now your own server: one command on a machine you have, or your own provider account.
-- A server from us costs $16.80 a month from your balance and opens with top-ups; the free shared server option is gone.
+- A server from us is paid from your balance and opens with top-ups; the free shared server option is gone.
 - The pricing page now says it plainly: the app is free, you pay only for what you use by topping up your balance.
 
 Released 17:40 UTC · `995aa2d59` · https://mosadd.com/changelog#2026-12-14-1740
