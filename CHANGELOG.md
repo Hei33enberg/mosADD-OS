@@ -6,6 +6,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-15 — Web
+
+**Search engines and AI assistants can now read every page for families.**
+
+- Every page of the family site is listed in a sitemap, so search engines find all of them.
+- Answers on Help and Contact are shown to search engines and AI assistants as questions and answers, exactly as written on the page.
+- The download page lists the current Android and Windows versions in a form search engines understand.
+- A short plain-text summary of the site is available for AI assistants.
+
+Released 06:45 UTC · `f6fa0dfe0` · https://mosadd.com/changelog#2026-12-15-0645
+
 ## 2026-12-15 — Web · Server
 
 **Pages no longer make a failed request in the background when you are signed out.**
