@@ -8,6 +8,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-15 — Web
 
+**The top bar and the billing page look the way they did before this morning's update.**
+
+- The top bar shows two drawer icons again, with no extra cube in the search field.
+- The search field and the channel arrow use the same lettering and icons as before.
+- The billing page has its previous look and still shows your usage under the balance.
+
+Released 06:10 UTC · `3597374c3` · https://mosadd.com/changelog#2026-12-15-0610
+
+## 2026-12-15 — Web
+
 **The website: 1 new feature and 1 fix.**
 
 - Web app: 1 new, 1 fixed, 1 changed.
