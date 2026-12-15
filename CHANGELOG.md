@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-15 — Web · Server
+
+**Pages no longer make a failed request in the background when you are signed out.**
+
+- Pages no longer make a failed request in the background when you are signed out.
+- Shipped as 2 changes to the website and the server; newest commit 44e0e00c7.
+
+Released 06:25 UTC · `44e0e00c7` · https://mosadd.com/changelog#2026-12-15-0625
+
 ## 2026-12-15 — Web
 
 **The top bar and the billing page look the way they did before this morning's update.**
@@ -18,16 +27,6 @@ Released 06:10 UTC · `3597374c3` · https://mosadd.com/changelog#2026-12-15-061
 
 ## 2026-12-15 — Web
 
-**The website: 1 new feature and 1 fix.**
-
-- Web app: 1 new, 1 fixed, 1 changed.
-- Website files: 1 fixed.
-- Shipped as 3 changes to the website; newest commit 952cdfa99.
-
-Released 05:40 UTC · `952cdfa99` · https://mosadd.com/changelog#2026-12-15-0540
-
-## 2026-12-15 — Web
-
 **Pricing shows every rate per unit, with no monthly price for the server.**
 
 - The pricing page lists each rate: traffic per GB, memory per GB and month, push-to-talk and call minutes, email, your own address, skins and installers.
@@ -36,7 +35,7 @@ Released 05:40 UTC · `952cdfa99` · https://mosadd.com/changelog#2026-12-15-054
 - The deploy wizard says the same about the server from us.
 - The pricing page for your own app has proper margins and spacing again.
 
-Released 05:20 UTC · `48ec64914` · https://mosadd.com/changelog#2026-12-15-0520
+Released 05:20 UTC · `952cdfa99` · https://mosadd.com/changelog#2026-12-15-0520
 
 ## 2026-12-15 — Web · Server
 
