@@ -13,8 +13,10 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - When every paid model refuses, mADD now tries a free one before giving up. That one can be slow or busy.
 - Your memory never goes to that free model. If no trusted model is available, you still get the sources.
 - The chat waits longer before it marks a message to mADD as unanswered, so you are not nudged to send it twice.
+- Memory now runs on our own engine: new notes and files are searchable by meaning again, not only by exact words.
+- A new memory is saved and findable by its words at once; search by meaning follows within a couple of minutes.
 
-`b51d85b68` · https://mosadd.com/changelog#2026-12-22
+`166bc0318` · https://mosadd.com/changelog#2026-12-22
 
 ## 2026-12-15 — Web
 
