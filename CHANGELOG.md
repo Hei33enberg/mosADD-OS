@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-22 — Web · Server
+
+**mADD gets a free fallback for when every paid model refuses.**
+
+- When every paid model refuses, mADD now tries a free one before giving up. That one can be slow or busy.
+- Your memory never goes to that free model. If no trusted model is available, you still get the sources.
+- The chat waits longer before it marks a message to mADD as unanswered, so you are not nudged to send it twice.
+
+`b51d85b68` · https://mosadd.com/changelog#2026-12-22
+
 ## 2026-12-15 — Web
 
 **The website: 1 change.**
