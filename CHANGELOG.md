@@ -557,10 +557,10 @@ Released 20:16 UTC · `730d5603f` · https://mosadd.com/changelog#2026-12-06-201
 
 ## 2026-12-03 — Desktop 0.2.58 — Apps
 
-**Desktop 0.2.58: screen protection stays on in every window, and mDM keeps working over your local network even without internet.**
+**Desktop 0.2.58: screen protection stays on in every window.**
 
 - Screen protection is now always on for every window with no switch to turn it off, so other apps cannot watch what you type or read.
-- mDM now runs over your local network even when there is no internet, so messages keep flowing between your own devices.
+- Groundwork for mDM over your local network without internet ships inside the app, but it is switched off for now.
 
 `f30b39f03` · https://mosadd.com/changelog#v0.2.58
 
