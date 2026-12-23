@@ -11,12 +11,12 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 **Push to talk takes turns, your board matches your conversations, and your profile photo no longer says where it was taken.**
 
 - In a channel one person holds push to talk at a time: if someone is already talking, you wait your turn. In mDM, a card says ON AIR only while someone is really holding the button.
-- A photo you set as your profile picture no longer carries the place where it was taken. A balance that can't be read shows a dash instead of $0.00, and mail to someone on mosADD is marked NOT E2EE while you write it.
+- A photo you set as your profile picture no longer carries the place where it was taken. A balance that can't be read shows a dash instead of $0.00, and mail to someone on mosADD is marked NOT E2EE while you write it. In the Android app you can now allow screenshots under Settings: it is off until you turn it on, and recovery phrases and new keys stay hidden.
 - A message you delete also leaves the other person's open conversation, a file you send shows on the board as a file, letters from a contact sit in that contact's Mail tab and stay in your inbox after you reply, and messages guests write in a web room stay there after a refresh.
 - mADD's window sends from a brand-new account, and tells you if mADD isn't answering there yet. Text you type while a conversation is still opening stays put, and Escape closes only the menu on top.
 - A correction: our December 3 note said mDM works without internet. That part ships inside the desktop app but is switched off, and the note now says so.
 
-`e9052abe2` · https://mosadd.com/changelog#2026-12-23
+`f09f0382e` · https://mosadd.com/changelog#2026-12-23
 
 ## 2026-12-22 — Web · Server
 
