@@ -8,13 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-23 — Web · Server
 
-**Android app 2.1.9 brings fingerprint sign-in to your phone — and 1 more change.**
+**Start online without a server of your own, or give your family server an address at m0s.app.**
 
-- Android app 2.1.9 brings fingerprint sign-in to your phone.
-- You can now add a passphrase with 12 recovery words to an existing account, and sign in with your fingerprint, face or Windows Hello.
-- Shipped as 12 changes to the website and the server; newest commit e73cd6eb2.
+- No server of your own? The deploy wizard now starts with "Online, no server": pick a name, use mosADD right away, and set up your own server whenever you like.
+- New family servers now get their address at <name>.m0s.app, and the server IPv4 field says where to find the address.
+- If you add a key, a device or a pairing where you didn't sign in with your passphrase, the message now says which device to use instead.
+- In mAYL, letters between mosadd.com, m0id.com and m0.ink addresses carry the same storage label as other letters inside mosADD. An m0id written with @m0.ink is recognised too.
+- In the deploy wizard, a home box behind a router is now clearly marked as coming soon, so you no longer pick an option that can't finish yet.
 
-Released 18:34 UTC · `e73cd6eb2` · https://mosadd.com/changelog#2026-12-23-1834
+Released 19:29 UTC · `85b48ee35` · https://mosadd.com/changelog#2026-12-23-1929
 
 ## 2026-12-23 — Web · Server · Apps
 
@@ -25,6 +27,17 @@ Released 18:34 UTC · `e73cd6eb2` · https://mosadd.com/changelog#2026-12-23-183
 - Android app 2.1.9 brings fingerprint sign-in to your phone. It installs over the one you have.
 
 Released 18:30 UTC · `ba4c534de` · https://mosadd.com/changelog#2026-12-23-1830
+
+## 2026-12-23 — Server
+
+**Your own family server: the install page opens again, and the app wears your family's colour and mark.**
+
+- The page that helps your family install the app opens again. It used to end with "Server error." on every family server.
+- In browsers that support it, the install page has one button that installs the app.
+- The colour you picked for your server is now used inside the app instead of mosADD green, a little lighter or darker where that makes it easier to read.
+- Your mark sits in the top bar and on the loading screen, with the name beside it on wider screens. On iPhone, the start screens show your brand too.
+
+Released 17:55 UTC · `6a1622215` · https://mosadd.com/changelog#2026-12-23-1755
 
 ## 2026-12-23 — Web · Server · Apps
 
