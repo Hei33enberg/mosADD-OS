@@ -405,6 +405,7 @@ async function mDM_list(
     voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
     attachments?: MessageAttachment[];
     reactions?: MessageReaction[];
+    mask?: string;
   }>;
   next_cursor: string | null;
   threads: string[];
@@ -442,6 +443,7 @@ async function mDM_list(
         ...(m.files?.length ? { attachments: m.files } : {}),
         // 30.11: reakcje (👍 na wpis) — prawa czytającego
         ...(m.reactions?.length ? { reactions: m.reactions } : {}),
+        ...(m.mask ? { mask: m.mask } : {}),
       };
       // Legacy plaintext envelope (deprecated path) — unpack directly.
       if (!isE2eeEnvelope(m.payload)) {
