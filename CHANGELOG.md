@@ -6,6 +6,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-23 — Desktop 0.2.64 — Apps
+
+**Desktop app 0.2.64: you decide whether screenshots of mosADD are allowed.**
+
+- On Windows, Settings has a new switch, Allow screenshots. It is off until you turn it on, so nothing changes if you leave it alone.
+- When it is on, screenshots and screen sharing show mosADD, conversations included. Recovery phrases and new keys stay hidden either way.
+- Installed desktop apps update to 0.2.64 by themselves, and the Windows download on mosadd.com is 0.2.64.
+
+Released 08:04 UTC · `0c3bdee4c` · https://mosadd.com/changelog#v0.2.64
+
 ## 2026-12-23 — Web · Server
 
 **Push to talk takes turns, your board matches your conversations, and your profile photo no longer says where it was taken.**
