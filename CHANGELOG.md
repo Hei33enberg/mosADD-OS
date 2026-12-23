@@ -6,6 +6,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-23 — Web
+
+**Developer demo now uses placeholder names.**
+
+- Sample data in the developer demo now uses placeholder names and addresses.
+- The developer demo's files are no longer part of the public website.
+
+Released 14:30 UTC · `83a9afdae` · https://mosadd.com/changelog#2026-12-23-1430
+
 ## 2026-12-23 — Desktop 0.2.64 — Apps
 
 **Desktop app 0.2.64: you decide whether screenshots of mosADD are allowed.**
