@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-23 — Web
+
+**Push to talk takes turns, your board matches your conversations, and we correct one of our own notes.**
+
+- In a channel one person holds push to talk at a time: if someone is already talking, you wait your turn. In mDM, a card says ON AIR only while someone is really holding the button.
+- A message you delete also leaves the other person's open conversation, and a file you send shows on the board as a file.
+- Letters from a contact show up in that contact's Mail tab under their name, and stay in your inbox after you reply.
+- mADD's window sends from a brand-new account, and tells you if mADD isn't answering there yet. Text you type while a conversation is still opening stays put, and Escape closes only the menu on top.
+- A correction: our December 3 note said mDM works without internet. That part ships inside the desktop app but is switched off, and the note now says so.
+
+`4eccfaa9b` · https://mosadd.com/changelog#2026-12-23
+
 ## 2026-12-22 — Web · Server
 
 **mADD gets a free fallback for when every paid model refuses.**
