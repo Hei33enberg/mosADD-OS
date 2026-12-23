@@ -6,6 +6,29 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-23 — Web · Server · Apps
+
+**Signing out now affects only the device you are using.**
+
+- Signing out, or typing the wrong PIN five times, closes mosADD on that device only. Your other devices stay signed in.
+- Entering a code from your authenticator app no longer signs out your other devices, and your vault passphrase is now better protected on your device.
+- There's a new Android app, 2.1.8. Update it from the download page, and it installs over the one you have.
+- You can try our new layout early: open mosadd.com/dashboard?rama=1 for two drawers beside your conversation and one bar at the bottom. Open it with ?rama=0 to go back. It stays off until you turn it on.
+- In the deploy wizard, the example app name now fits on a phone, and the Letters field shows the same initial as the preview instead of an empty box.
+
+Released 16:45 UTC · `e1bedb29c` · https://mosadd.com/changelog#2026-12-23-1645
+
+## 2026-12-23 — Server · Web
+
+**mADD answers push to talk out loud, right after you let go.**
+
+- Hold push to talk in your conversation with mADD, say what you need and let go: mADD answers by voice. Until now the answer came as text, about half a minute later.
+- Press the button again while mADD is talking and it stops to listen to you.
+- When mADD has to look something up, it says so and gives you the answer when it's ready. The quick spoken answer isn't written down yet; mADD's written answer still arrives in the conversation.
+- Adding a device, a new key or a second sign-in step now has to be done on a device where you signed in with your passphrase. If you're on another one, mosADD tells you.
+
+Released 14:45 UTC · `bf9fcede7` · https://mosadd.com/changelog#2026-12-23-1445
+
 ## 2026-12-23 — Web
 
 **Developer demo now uses placeholder names.**
@@ -14,6 +37,16 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - The developer demo's files are no longer part of the public website.
 
 Released 14:30 UTC · `83a9afdae` · https://mosadd.com/changelog#2026-12-23-1430
+
+## 2026-12-23 — Server · Web
+
+**Answers from your memory and from mADD no longer depend on one AI company.**
+
+- When one AI company cannot answer, the next one does, so mADD and answers from your memory keep working.
+- From December 23, answers from your memory can also come from outside AI models, including ones in China. Our privacy policy lists them.
+- If you run your own family server, models in China stay off there unless you allow them.
+
+Released 14:04 UTC · `e55cf5e44` · https://mosadd.com/changelog#2026-12-23-1404
 
 ## 2026-12-23 — Desktop 0.2.64 — Apps
 
@@ -30,10 +63,10 @@ Released 08:04 UTC · `0c3bdee4c` · https://mosadd.com/changelog#v0.2.64
 **Push to talk takes turns, your board matches your conversations, and your profile photo no longer says where it was taken.**
 
 - In a channel one person holds push to talk at a time: if someone is already talking, you wait your turn. In mDM, a card says ON AIR only while someone is really holding the button.
-- A photo you set as your profile picture no longer carries the place where it was taken. A balance that can't be read shows a dash instead of $0.00, and mail to someone on mosADD is marked NOT E2EE while you write it. In the Android app you can now allow screenshots under Settings: it is off until you turn it on, and recovery phrases and new keys stay hidden.
+- A photo you set as your profile picture no longer carries the place where it was taken. A balance that can't be read shows a dash instead of $0.00, and mail to someone on mosADD is marked NOT E2EE while you write it. A letter still waiting to go out says QUEUED in your sent list, not SENT. In the Android app you can now allow screenshots under Settings: it is off until you turn it on, and recovery phrases and new keys stay hidden.
 - A message you delete also leaves the other person's open conversation, a file you send shows on the board as a file, letters from a contact sit in that contact's Mail tab and stay in your inbox after you reply, and messages guests write in a web room stay there after a refresh.
-- mADD's window sends from a brand-new account, and tells you if mADD isn't answering there yet. Text you type while a conversation is still opening stays put, and Escape closes only the menu on top.
-- A correction: our December 3 note said mDM works without internet. That part ships inside the desktop app but is switched off, and the note now says so.
+- mADD's window sends from a brand-new account, and tells you if mADD isn't answering there yet. Text you type while a conversation is still opening stays put, and Escape closes only the menu on top. A correction: our December 3 note said mDM works without internet. That part ships inside the desktop app but is switched off, and the note now says so.
+- If you run your own family server: live voice works through it from the 23 December package on (earlier packages had none), one person can have bigger buttons, and when an update goes wrong your messages and accounts come back as they were before it. The Terms and Privacy pages on your server now say that you run it, not us. The Terms there list the house rules, and Help opens inside the app.
 
 `f09f0382e` · https://mosadd.com/changelog#2026-12-23
 
