@@ -47,6 +47,11 @@ export interface SupabaseEnv {
   /** Stabilna tożsamość sesji dla bramy hostowanej (per klucz API) — patrz sessionId(). */
   sessionKey?: string;
   /**
+   * Name of the mask the caller's line wears, set by the hosted gateway from the hub — never from tool
+   * input. It labels the message; the line stays the sender. A malformed name is refused by message-send.
+   */
+  mask?: string | null;
+  /**
    * Optional: hands back a FRESH env (new access token) for the same caller. A background job that
    * outlives the request — the comms_session_attach keep-alive — calls it before the token expires.
    * The hosted gateway may supply it from its session cache; stdio refreshes via refreshProcessUserJwt().
@@ -175,6 +180,7 @@ export function getSupabase(env: SupabaseEnv = readSupabaseEnv()): SupabaseClien
         // The header only when the session HAS an identity — an empty "" (gateway without sessionKey) sends
         // nothing, so the server-side 409 guard sees no false claims.
         ...(sessionId() ? { "x-mosadd-session": sessionId() } : {}),
+        ...(env.mask ? { "x-mosadd-mask": env.mask } : {}),
         // ⛔ KTÓRA TO SESJA (2026-08-27, „każdy generał co chwilę gubi mózg"). Wszyscy generałowie
         // wpinają się kluczem hub TEGO SAMEGO właściciela, więc dla serwera ich wywołania były
         // nieodróżnialne — a deklaracja linii (`comms_session_attach as_agent`) trzymała JEDEN

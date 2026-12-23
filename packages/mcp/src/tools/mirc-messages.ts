@@ -12,6 +12,7 @@ import { z } from "zod";
 import type { MosaddTool, MosaddToolContext } from "../types.js";
 import { invokeFunction, readSupabaseEnv } from "../providers/supabase.js";
 import { attachmentsFrom, formatVoiceIfAny, reactionsFrom, voiceFields, voiceText, type MessageAttachment, type MessageReaction } from "./voice-format.js";
+import { maskFrom } from "./line-mask.js";
 import { readAttachment } from "./file-read.js";
 import { decryptChannelPayload, encryptChannelPayload, unwrapEnvelopeText } from "../crypto/channel-e2ee.js";
 import { decodeStoredPayloadText } from "./channel-payload.js";
@@ -144,6 +145,8 @@ type MircListedMessage = {
   voice?: { transcript: string | null; audio_url: string | null; duration_ms: number | null };
   attachments?: MessageAttachment[];
   reactions?: MessageReaction[];
+  /** The line's mask this message was signed with (line-mask.ts). */
+  mask?: string;
 };
 
 async function mIRC_list_messages(
@@ -170,6 +173,8 @@ async function mIRC_list_messages(
       duration_ms?: number | null;
       files?: unknown;
       reactions?: unknown;
+      mosadd_via?: string | null;
+      mosadd_ext_author?: unknown;
     }>;
     next_before?: string | null;
     cursor?: string | null;
@@ -193,6 +198,7 @@ async function mIRC_list_messages(
     });
     const pliki = attachmentsFrom(m.files);
     const reakcje = reactionsFrom(m.reactions);
+    const mask = maskFrom(m);
     messages.push({
       id: m.id,
       sender_identity_id: m.sender_identity_id,
@@ -203,6 +209,7 @@ async function mIRC_list_messages(
       ...(pliki ? { attachments: pliki } : {}),
       // 30.11: reakcje (👍 na wpis) — prawa czytającego, z message-list
       ...(reakcje ? { reactions: reakcje } : {}),
+      ...(mask ? { mask } : {}),
     });
   }
 

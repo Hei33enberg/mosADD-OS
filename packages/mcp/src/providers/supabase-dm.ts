@@ -20,6 +20,7 @@ import type {
   DmMessage,
 } from "@mosadd/providers";
 import { getSupabase, invokeFunction, readSupabaseEnv } from "./supabase.js";
+import { maskFrom } from "../tools/line-mask.js";
 import { attachmentsFrom, reactionsFrom, type MessageAttachment, type MessageReaction } from "../tools/voice-format.js";
 
 const PROTOCOL_VERSION = "mosadd.chat.v1";
@@ -71,6 +72,8 @@ export interface DmMessageExt extends DmMessage {
   files?: MessageAttachment[];
   /** 30.11: reakcje z message-list (reactionEnrich.ts w mosADD) — prawa czytającego. */
   reactions?: MessageReaction[];
+  /** The line's mask this message was signed with (line-mask.ts). */
+  mask?: string;
 }
 
 export class SupabaseDmProvider implements DmProvider {
@@ -185,6 +188,8 @@ export class SupabaseDmProvider implements DmProvider {
         duration_ms?: number | null;
         files?: unknown;
         reactions?: unknown;
+        mosadd_via?: string | null;
+        mosadd_ext_author?: unknown;
       }>;
       cursor?: string | null;
       has_more?: boolean;
@@ -213,6 +218,7 @@ export class SupabaseDmProvider implements DmProvider {
         durationMs: m.duration_ms ?? null,
         files: attachmentsFrom(m.files),
         reactions: reactionsFrom(m.reactions),
+        mask: maskFrom(m),
       })),
       // history mode (`before`) returns `next_before`; incremental (`since`) returns `cursor`+`has_more`.
       nextCursor: data?.next_before ?? (data?.has_more ? (data?.cursor ?? null) : null),
