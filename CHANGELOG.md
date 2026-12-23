@@ -6,6 +6,26 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-23 — Web · Server
+
+**Android app 2.1.9 brings fingerprint sign-in to your phone — and 1 more change.**
+
+- Android app 2.1.9 brings fingerprint sign-in to your phone.
+- You can now add a passphrase with 12 recovery words to an existing account, and sign in with your fingerprint, face or Windows Hello.
+- Shipped as 12 changes to the website and the server; newest commit e73cd6eb2.
+
+Released 18:34 UTC · `e73cd6eb2` · https://mosadd.com/changelog#2026-12-23-1834
+
+## 2026-12-23 — Web · Server · Apps
+
+**Sign in with your fingerprint, and protect an existing account with 12 recovery words.**
+
+- Already have an account without a passphrase? Open VAULT, then Security, to set one and get 12 recovery words. Keep the words somewhere safe: they let you back in if you forget the passphrase.
+- Add your device in the same place, and next time sign in with your fingerprint, face or Windows Hello. There's nothing to remember.
+- Android app 2.1.9 brings fingerprint sign-in to your phone. It installs over the one you have.
+
+Released 18:30 UTC · `ba4c534de` · https://mosadd.com/changelog#2026-12-23-1830
+
 ## 2026-12-23 — Web · Server · Apps
 
 **Signing out now affects only the device you are using.**
