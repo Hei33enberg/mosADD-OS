@@ -6,14 +6,38 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
-## 2026-12-24 — Web · Server
+## 2026-12-24 — Web
 
-**Diagnostics without your screen, and stricter checks on decision links.**
+**Clearer setup of your own server, and diagnostics without your screen.**
 
 - Diagnostics don't include what's on your screen.
+- If the page reloads or an order fails, Deploy keeps your app's name and lets you try again without ordering a second server.
+
+Released 05:20 UTC · `ce36a1208` · https://mosadd.com/changelog#2026-12-24-0520
+
+## 2026-12-24 — Server
+
+**Setting up your own server: a second press of Deploy no longer orders a second server.**
+
+- If your connection drops while your server is being ordered, press Deploy again on the same page. It continues the same setup. Before, it said the name was taken.
+- Before ordering, we check your provider account for a server left from an earlier try with the same name, and use it. If we can't check, we order nothing.
+- If the web address for your server can't be set up, the log says so in plain words and tells you where to write.
+- If you close the page while your server is being set up, it still finishes and gets its web address.
+- If your provider account has no credit, the log says so in plain words.
+
+Released 04:25 UTC · `b569f8f5b` · https://mosadd.com/changelog#2026-12-24-0425
+
+## 2026-12-24 — Web · Server
+
+**Signing in on a new device and setting up your own server now tell you in plain words what went wrong.**
+
+- Your 12 recovery words now work with capital letters, extra spaces or the numbers from your list. If the connection drops, the app says so. Before, it could tell you to make a new account.
+- When signing in fails, you now see why: this device doesn't have your account yet, the number has a typo, or the passphrase is wrong. A button takes you straight to recovery when that is the way in.
+- Type a wrong server address, or one from your home network, and the setup page says so before you press DEPLOY.
+- If we can't check whether a server name is free, or your connection drops, the setup page says that. Before, every name could look taken.
 - Stricter checks on decision links.
 
-Released 05:20 UTC · `f3869b2e9` · https://mosadd.com/changelog#2026-12-24-0520
+Released 03:00 UTC · `0305aa7e0` · https://mosadd.com/changelog#2026-12-24-0300
 
 ## 2026-12-24 — Web · Server
 
