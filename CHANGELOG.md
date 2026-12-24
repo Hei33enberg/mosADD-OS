@@ -8,6 +8,15 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-24 — Web · Server
 
+**Diagnostics without your screen, and stricter checks on decision links.**
+
+- Diagnostics don't include what's on your screen.
+- Stricter checks on decision links.
+
+Released 05:20 UTC · `f3869b2e9` · https://mosadd.com/changelog#2026-12-24-0520
+
+## 2026-12-24 — Web · Server
+
 **Coming in the next family-server update: your server connects to far fewer places on the internet.**
 
 - Apart from its own updates, a family server will reach the internet only for its certificate, notifications, mail, calls and, if you turn them on, error reports. Everything else is blocked.
