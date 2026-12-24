@@ -6,6 +6,38 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-24 — Web · Apps
+
+**The website and the apps: 1 fix.**
+
+- Windows and macOS app: 1 fixed, 1 changed.
+- Website pages: 1 changed.
+- Website files: 1 changed.
+- Web app: 1 changed.
+- Shipped as 3 changes to the website and the apps; newest commit e28e42d34.
+
+Released 18:07 UTC · `e28e42d34` · https://mosadd.com/changelog#2026-12-24-1807
+
+## 2026-12-24 — Desktop 0.2.66 — Apps
+
+**Desktop app 0.2.66: the app tells you when an update is ready.**
+
+- From this version on, the desktop app tells you when an update is ready even if it has been running for days, and one click restarts it into the new version.
+- When there is no connection, the desktop app now opens an up-to-date copy of mosADD instead of an older one.
+- The mADD window on your computer stops checking in the background while it is hidden.
+- Installed desktop apps download 0.2.66 by themselves. This time, choose Quit in the tray menu to install it: closing the window only hides the app.
+
+Released 17:53 UTC · `784c73310` · https://mosadd.com/changelog#v0.2.66
+
+## 2026-12-24 — Server
+
+**Incoming email is not lost when it can't be saved right away.**
+
+- If an incoming email can't be saved right away, the sending server is asked to try again, so the message isn't lost.
+- If the same email is then delivered again after it was saved, it still shows up only once.
+
+Released 17:20 UTC · `915f0a372` · https://mosadd.com/changelog#2026-12-24-1720
+
 ## 2026-12-24 — Web
 
 **Calls that recover, recordings that keep your last word, and menus that do what they say.**
@@ -16,7 +48,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - In a conversation, the gallery button now lets you pick videos as well as photos.
 - If an edit in a channel fails, the message goes back to its original text.
 
-Released 18:00 UTC · `07f59510d` · https://mosadd.com/changelog#2026-12-24-1800
+Released 17:09 UTC · `07f59510d` · https://mosadd.com/changelog#2026-12-24-1709
 
 ## 2026-12-24 — Server
 
