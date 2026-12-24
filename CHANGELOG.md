@@ -8,12 +8,33 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-24 — Web
 
-**The website: 2 fixes.**
+**Calls that recover, recordings that keep your last word, and menus that do what they say.**
 
-- Web app: 2 fixed.
-- Shipped as 2 changes to the website; newest commit 56b315b2c.
+- Calls recover more reliably after you leave and come back, and a new version of the app no longer interrupts a call in progress.
+- Voice messages and push-to-talk no longer cut off the end of your last word, and push-to-talk now tells you when nothing was recorded.
+- Menu actions now do what they say: Unblock really unblocks, muting a channel silences it everywhere, and forwarding to a channel arrives there. If a change can't be saved, mosADD tells you and puts things back.
+- In a conversation, the gallery button now lets you pick videos as well as photos.
+- If an edit in a channel fails, the message goes back to its original text.
 
-Released 08:06 UTC · `56b315b2c` · https://mosadd.com/changelog#2026-12-24-0806
+Released 18:00 UTC · `07f59510d` · https://mosadd.com/changelog#2026-12-24-1800
+
+## 2026-12-24 — Server
+
+**Setting up your own server: it shows as live only once it answers from the internet.**
+
+- Your own server shows as live only once it answers from the internet; until then the setup screen says what to set.
+- If your provider account already has a server with this name from an earlier setup, we order nothing and tell you which one, so you don't pay twice.
+
+Released 09:30 UTC · `254823437` · https://mosadd.com/changelog#2026-12-24-0930
+
+## 2026-12-24 — Server
+
+**Stricter checks on connector addresses.**
+
+- We check a connector's address more strictly every time it is used.
+- Nothing changes in how the app looks.
+
+Released 09:12 UTC · `f711e2f16` · https://mosadd.com/changelog#2026-12-24-0912
 
 ## 2026-12-24 — Web
 
@@ -28,6 +49,16 @@ Released 05:20 UTC · `4e20e4c14` · https://mosadd.com/changelog#2026-12-24-052
 
 ## 2026-12-24 — Server
 
+**Setting up your own server: Deploy only uses servers it ordered for your app.**
+
+- Deploy never takes over a server it didn't order for this app. If your provider account already has one with the same name, it orders nothing and tells you.
+- A name that never got a server frees up after 24 hours.
+- If you enter the address of one of our own servers by mistake, Deploy says so in plain words.
+
+Released 04:46 UTC · `6aa75cf9e` · https://mosadd.com/changelog#2026-12-24-0446
+
+## 2026-12-24 — Server
+
 **Setting up your own server: a second press of Deploy no longer orders a second server.**
 
 - If your connection drops while your server is being ordered, press Deploy again on the same page. It continues the same setup. Before, it said the name was taken.
@@ -36,7 +67,29 @@ Released 05:20 UTC · `4e20e4c14` · https://mosadd.com/changelog#2026-12-24-052
 - If you close the page while your server is being set up, it still finishes and gets its web address.
 - If your provider account has no credit, the log says so in plain words.
 
-Released 04:25 UTC · `b569f8f5b` · https://mosadd.com/changelog#2026-12-24-0425
+Released 04:25 UTC · `6ec43fd1b` · https://mosadd.com/changelog#2026-12-24-0425
+
+## 2026-12-24 — Server
+
+**A small security update for family servers.**
+
+- Stricter checks on decision links.
+- Your family server installs this update on its own within about 6 hours, even if you chose to be asked before new features.
+- Nothing changes in how the app looks or works.
+
+Released 03:23 UTC · `7c1b01c96` · https://mosadd.com/changelog#2026-12-24-0323
+
+## 2026-12-24 — Web
+
+**Opening a chat from a notification now shows you what is new.**
+
+- Messages count as read only after you have seen them on screen. Before, opening the chat was enough.
+- Only new messages are highlighted, including the ones that arrived while the chat was open in the background.
+- A message sent just before you leave a chat no longer appears twice when you come back.
+- If a message can't be sent, it no longer looks sent, and your text goes back into that chat's message box.
+- Older messages you have loaded stay in place when the chat refreshes.
+
+Released 03:02 UTC · `3aaf1642a` · https://mosadd.com/changelog#2026-12-24-0302
 
 ## 2026-12-24 — Web · Server
 
