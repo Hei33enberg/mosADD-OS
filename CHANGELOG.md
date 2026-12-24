@@ -8,12 +8,23 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-24 — Web
 
-**Clearer setup of your own server, and diagnostics without your screen.**
+**The website: 2 fixes.**
 
+- Web app: 2 fixed.
+- Shipped as 2 changes to the website; newest commit 56b315b2c.
+
+Released 08:06 UTC · `56b315b2c` · https://mosadd.com/changelog#2026-12-24-0806
+
+## 2026-12-24 — Web
+
+**The caller hears you after you answer, and calls after fingerprint sign-in have sound again.**
+
+- In calls between two people, the caller now hears the other person after they answer. Before, the caller often heard nothing.
+- If you sign in with your fingerprint or approve a new device from your phone, voice calls have sound again. They run over the regular encrypted connection, not end-to-end, and the call screen says so. Sign in with your passphrase or 12 words to get end-to-end encryption back.
 - Diagnostics don't include what's on your screen.
 - If the page reloads or an order fails, Deploy keeps your app's name and lets you try again without ordering a second server.
 
-Released 05:20 UTC · `ce36a1208` · https://mosadd.com/changelog#2026-12-24-0520
+Released 05:20 UTC · `4e20e4c14` · https://mosadd.com/changelog#2026-12-24-0520
 
 ## 2026-12-24 — Server
 
