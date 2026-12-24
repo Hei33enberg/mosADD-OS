@@ -8,6 +8,41 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-23 — Web · Server
 
+**mADD now answers on every account.**
+
+- Write to mADD in a direct message and it writes back. Until now it answered only on a few accounts.
+- Every account gets a small free allowance each day. After that mADD uses your balance, up to a daily limit.
+- Conversations with mADD are not end-to-end encrypted, because mADD has to read them to answer.
+- The app now tells you more plainly what is private: calls and chats between two people are end-to-end encrypted, while our server can read open channels.
+
+Released 22:09 UTC · `8365be4f6` · https://mosadd.com/changelog#2026-12-23-2209
+
+## 2026-12-23 — Web · Server
+
+**Talk to mADD with push-to-talk and hear the answer sooner.**
+
+- mADD now works out your words while you are still talking, at every short pause, so there is less to wait for when you let go of the button.
+- In an ordinary conversation mADD starts speaking as soon as its first sentence is ready, instead of waiting for the whole answer.
+- While mADD is speaking it holds the channel, so you can see who is talking.
+- Topping up in VAULT no longer offers test payment methods that would not add to your balance.
+- In the deploy wizard on a phone, the hint in the server address field is no longer cut off.
+
+Released 22:05 UTC · `51fe1ef4b` · https://mosadd.com/changelog#2026-12-23-2205
+
+## 2026-12-23 — Server
+
+**Family servers stop sending error reports to us, and setup works with a firewall turned on.**
+
+- Until now, when something failed on a family server, it could send a technical report to our account at Sentry in the USA. The report could include the error text and an internal user ID. This update turns that off.
+- Setup no longer stops at the Docker step on a new Ubuntu server that has its firewall turned on.
+- If a download breaks off during setup, setup tries again by itself, up to three times.
+- If setup does stop, the message now names the command that failed.
+- Already running a family server? The update installs on its own within about 6 hours.
+
+Released 21:43 UTC · `cf0505a7d` · https://mosadd.com/changelog#2026-12-23-2143
+
+## 2026-12-23 — Web · Server
+
 **Start online without a server of your own, or give your family server an address at m0s.app.**
 
 - No server of your own? The deploy wizard now starts with "Online, no server": pick a name, use mosADD right away, and set up your own server whenever you like.
@@ -37,7 +72,7 @@ Released 18:30 UTC · `ba4c534de` · https://mosadd.com/changelog#2026-12-23-183
 - The colour you picked for your server is now used inside the app instead of mosADD green, a little lighter or darker where that makes it easier to read.
 - Your mark sits in the top bar and on the loading screen, with the name beside it on wider screens. On iPhone, the start screens show your brand too.
 
-Released 17:55 UTC · `6a1622215` · https://mosadd.com/changelog#2026-12-23-1755
+Released 17:41 UTC · `6a1622215` · https://mosadd.com/changelog#2026-12-23-1741
 
 ## 2026-12-23 — Web · Server · Apps
 
