@@ -6,6 +6,28 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-24 — Web · Server
+
+**Coming in the next family-server update: your server connects to far fewer places on the internet.**
+
+- Apart from its own updates, a family server will reach the internet only for its certificate, notifications, mail, calls and, if you turn them on, error reports. Everything else is blocked.
+- The code it runs on ships inside the package, so it no longer downloads it from other companies when it starts.
+- On your own server you will be able to turn update checks off completely.
+- Calls and push-to-talk can travel through your private network, such as Tailscale. This stays off until you turn it on.
+
+Released 00:53 UTC · `71ca70cc7` · https://mosadd.com/changelog#2026-12-24-0053
+
+## 2026-12-24 — Desktop 0.2.65 — Apps
+
+**Desktop app 0.2.65: reinstalling keeps you signed in.**
+
+- Reinstalling the desktop app keeps you signed in, with your keys and conversations in place.
+- Uninstalling on Windows now asks before deleting your data. If you say no, everything stays for the next install.
+- Opening the desktop app from the tray no longer flashes a white window.
+- Installed desktop apps update to 0.2.65 by themselves, and the Windows download on mosadd.com is 0.2.65.
+
+Released 00:12 UTC · `1e8b60836` · https://mosadd.com/changelog#v0.2.65
+
 ## 2026-12-23 — Web · Server
 
 **mADD now answers on every account.**
