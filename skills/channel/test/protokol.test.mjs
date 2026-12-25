@@ -91,6 +91,7 @@ test("dual discover: 2026-07-28 with the events extension; an unknown revision g
   const l = await s.modern("events/list");
   assert.equal(l.result.events[0].name, "message.new");
   assert.deepEqual(l.result.events[0].delivery, ["push", "poll"]);
+  assert.deepEqual(l.result.events[0].payloadSchema.required, ["kind", "message_id", "chat_id", "ts"], "fields shared with the hub gateway");
   const tl = await s.modern("tools/list");
   assert.equal(tl.result.resultType, "complete");
   assert.ok(tl.result.tools.some((t) => t.name === "reply"));
@@ -113,6 +114,7 @@ test("dual push: a contact's message arrives as an MCP event on the stream, not 
   assert.equal(ev.params.data.text, "text e-1");
   assert.equal(ev.params.data.chat_id, `dm:${ALICE}`);
   assert.match(ev.params.cursor, /^e\d+$/);
+  for (const k of ["kind", "message_id", "chat_id", "ts"]) assert.ok(ev.params.data[k], `event without ${k}`);
   assert.ok(await s.waitFor(() => hub.acks.includes("e-1"), 2000), "no ack");
   assert.ok(await s.waitFor(() => s.out.some((m) => m.method === "notifications/events/heartbeat" && m.params._meta[SUB] === rid), 3000), "no heartbeat");
   await sleep(300);
