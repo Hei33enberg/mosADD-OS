@@ -8,6 +8,17 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 ## 2026-12-25 — Web
 
+**Chats open without a false “No messages yet”, mail drafts keep their files, and limits are explained in plain words.**
+
+- Opening a conversation no longer flashes “No messages yet” for a moment before the messages load.
+- Mail: a draft keeps its attached files, deleting a draft has Undo, Read and Unread in the reader cover the whole thread, Pin, Archive and Snooze tell you when a change could not be saved, and the formatting buttons work from the keyboard.
+- The full card swipe, including Pin, works for everyone, and so do robots, choosing your sender address in mail and keeping device data for 90 days. When mail, call minutes or memory hit a limit, the app says plainly what happened instead of offering a plan.
+- The memory section is called M0M. The website shows the right .m0s.app addresses, says that a server from us is not available yet, and the download page shows the SHA-256 checksum of the Android app.
+
+Released 17:00 UTC · `c5a0f33c4` · https://mosadd.com/changelog#2026-12-25-1700
+
+## 2026-12-25 — Web
+
 **Hanging up while a call connects really ends it, both drawers open from the right, and menus use plain words.**
 
 - Hanging up while a call is still connecting now ends it right away and turns your microphone off, and there is an END button while it connects.
@@ -16,7 +27,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - In a one-to-one chat, push-to-talk lets one person talk at a time again, and in the browser on Windows pressing the key pauses a voice message that is playing. A channel invitation shows up even while a conversation is open, and after a call between two people the app no longer sends its recording to our server.
 - A mail draft opened from Drafts keeps its hidden (BCC) recipients, and Delete, Spam and Restore in a mail's menu work like the toolbar, with Undo after Delete. The “Can't reach mosADD” bar no longer flickers or stays up over a working app.
 
-Released 13:20 UTC · `f3d459d99` · https://mosadd.com/changelog#2026-12-25-1320
+Released 16:04 UTC · `f3d459d99` · https://mosadd.com/changelog#2026-12-25-1604
 
 ## 2026-12-25 — Server
 
@@ -64,7 +75,6 @@ Released 03:15 UTC · `ea90e616c` · https://mosadd.com/changelog#2026-12-25-031
 - Push-to-talk starts recording when you press the key, without waiting for our server's answer, so less of your first word gets lost. How much depends on your device: in our tests on a Windows laptop it was about a tenth of a second plugged in, and about half a second on battery.
 - “Tap to accept” on an invitation card now accepts the invitation and opens the conversation. Before, it only opened a window, and your reply wouldn't send.
 - An incoming call shows the caller's name, if they've set one, instead of their email address.
-- An email that's still waiting to go out now says so, instead of “mAYL sent”. If it can't be delivered, the app tells you why in plain words.
 - A voice message waiting for a connection survives closing the app and stays encrypted on your device until it's sent. Signing out without a connection now ends the session on that device.
 
 Released 01:47 UTC · `f8dd5c86b` · https://mosadd.com/changelog#2026-12-25-0147
