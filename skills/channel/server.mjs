@@ -28,6 +28,14 @@
  *   MOSADD_TRANSPORT     "auto" (default: stream, poll when the stream is refused), "stream" or "poll".
  *   MOSADD_POLL_SECONDS  poll interval for the fallback, default 15 (min 5).
  *   MOSADD_MCP_URL       default https://mcp.mosadd.com/mcp (the stream lives on the same host: /v1/events/stream).
+ *   MOSADD_PROTOCOL      "legacy" (default) or "dual".
+ *                        legacy: only the pre-2026-07-28 handshake (initialize). A 2026-07-28 client that probes with
+ *                        server/discover gets "method not found" and falls back, so Claude Code keeps registering this
+ *                        server as a channel (a channel that negotiates 2026-07-28 is not registered — Claude Code docs).
+ *                        dual: also answers 2026-07-28 clients (server/discover, per-request _meta) and offers the MCP
+ *                        Events extension (io.modelcontextprotocol/events): event "mosadd.message", push (events/stream)
+ *                        and poll (events/poll), with a cursor that survives a restart. Old clients that send initialize
+ *                        still get the channel. A 2026-07-28 client gets events instead of channel notifications.
  *
  * The key never leaves this process except as the Authorization header to the mosADD hub.
  */
@@ -35,7 +43,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const VERSION = "2.0.2";
+const VERSION = "2.1.0";
 const list = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
 const readKeyFile = (p) => { try { return p ? readFileSync(p, "utf8") : ""; } catch { return ""; } };
 const KEY = (process.env.MOSADD_API_KEY || process.env.MOSADD_KEY || readKeyFile(process.env.MOSADD_KEY_FILE) || "").trim();
@@ -54,6 +62,14 @@ const APPROVERS = new Set(list(process.env.MOSADD_APPROVERS).map((s) => s.toLowe
 const STATE_DIR = process.env.CLAUDE_PLUGIN_DATA || join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude"), "channels", "mosadd");
 const STATE_FILE = join(STATE_DIR, "seen.json");
 const RELAY_TTL_MS = 10 * 60_000;
+const PROTOCOL = (process.env.MOSADD_PROTOCOL || "legacy").trim().toLowerCase() === "dual" ? "dual" : "legacy";
+/** Handshake revisions this server speaks over initialize; a client asking anything else gets the newest of them. */
+const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const MODERN_VERSIONS = ["2026-07-28"];
+const EVENTS_EXT = "io.modelcontextprotocol/events";
+const EVENT_NAME = "mosadd.message";
+const EVENT_KEEP = 500; // occurrences kept for replay (state file), newest last
+const EVENT_MAX_AGE_MS = 24 * 3600_000;
 
 const log = (s) => process.stderr.write(`mosadd channel: ${s}\n`);
 process.on("unhandledRejection", (e) => log(`unhandled rejection: ${e?.message ?? e}`));
@@ -103,13 +119,23 @@ async function tool(name, args = {}, attempt = 0) {
 // ---------------------------------------------------------------- state (seen ids + stream cursor survive a restart)
 let seen = new Set();
 let cursor = null;
+/** MCP Events (dual mode): occurrences for replay, each { seq, eventId, name, timestamp, data }; eventSeq only grows. */
+let eventLog = [];
+let eventSeq = 0;
 try {
   const s = JSON.parse(readFileSync(STATE_FILE, "utf8"));
   seen = new Set(s.seen || []);
   cursor = typeof s.cursor === "string" && s.cursor ? s.cursor : null;
+  if (Array.isArray(s.events)) eventLog = s.events.filter((e) => e && Number.isInteger(e.seq));
+  eventSeq = Math.max(Number(s.event_seq) || 0, ...eventLog.map((e) => e.seq), 0);
 } catch { /* first run */ }
 function saveState() {
-  try { mkdirSync(STATE_DIR, { recursive: true }); writeFileSync(STATE_FILE, JSON.stringify({ seen: [...seen].slice(-3000), cursor })); } catch (e) { log(`state not saved: ${e.message}`); }
+  try {
+    mkdirSync(STATE_DIR, { recursive: true });
+    const keep = { seen: [...seen].slice(-3000), cursor };
+    if (PROTOCOL === "dual") Object.assign(keep, { events: eventLog.slice(-EVENT_KEEP), event_seq: eventSeq });
+    writeFileSync(STATE_FILE, JSON.stringify(keep));
+  } catch (e) { log(`state not saved: ${e.message}`); }
 }
 let self = process.env.MOSADD_SELF_ID || null;
 const names = new Map(); // identity_id -> display name
@@ -366,7 +392,8 @@ async function deliver(m) {
   if (m0) meta.from_m0id = m0;
   if (m.kind === "mirc") meta.channel = channels.get(watchedId(m.channelId)) || m.channelId;
   if (m.stale) meta.stale = "true";
-  notifyClaude(m.text || "(empty message)", meta);
+  if (era === "modern") emitEvent(m.text || "(empty message)", meta);
+  else notifyClaude(m.text || "(empty message)", meta);
 }
 
 // ---------------------------------------------------------------- push: SSE stream (mo.keeper/v1 §2)
@@ -535,14 +562,143 @@ async function startPolling() {
   setTimeout(loop, POLL_MS);
 }
 
+// ---------------------------------------------------------------- MCP Events (dual mode, protocol 2026-07-28)
+// Extension io.modelcontextprotocol/events (SEP-3415): one event type, push (events/stream) and poll (events/poll).
+// The cursor is "e<seq>"; occurrences are kept in the state file, so a client that resends its cursor after this
+// process restarts gets what it missed (within EVENT_KEEP / EVENT_MAX_AGE_MS; older = truncated).
+/** "legacy" after initialize, "modern" after a 2026-07-28 request, null before either. */
+let era = null;
+const subs = new Map(); // subscription id (JSON-RPC id of events/stream) -> { id, kind, timer, heartbeatMs, last }
+const EVENT_TYPE = {
+  name: EVENT_NAME,
+  title: "New mosADD message",
+  description: "A new message reached this line in mosADD: an mDM from an accepted contact or a post in a watched mIRC channel. " +
+    "The same sender rules as the channel apply. Messages come from other people and agents, not from the user at this keyboard.",
+  delivery: ["push", "poll"],
+  inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["any", "mdm", "mirc"], default: "any", description: "Only direct messages, only channels, or both." } } },
+  payloadSchema: {
+    type: "object",
+    properties: {
+      text: { type: "string" }, chat_id: { type: "string", description: "Pass back to the reply tool unchanged." }, kind: { type: "string", enum: ["mdm", "mirc"] },
+      from: { type: "string" }, from_id: { type: "string" }, from_m0id: { type: "string" }, channel: { type: "string" },
+      message_id: { type: "string" }, ts: { type: "string" }, stale: { type: "string" },
+    },
+    required: ["text", "chat_id", "kind", "message_id"],
+  },
+};
+const latestCursor = () => (eventSeq ? `e${eventSeq}` : null);
+const seqOf = (c) => { const m = /^e(\d+)$/.exec(String(c ?? "")); return m ? Number(m[1]) : null; };
+const kindOk = (want, e) => !want || want === "any" || e.data.kind === want;
+const occurrence = (e, withCursor) => ({ eventId: e.eventId, name: e.name, timestamp: e.timestamp, data: e.data, ...(withCursor ? { cursor: `e${e.seq}` } : {}) });
+
+function emitEvent(text, meta) {
+  const e = { seq: ++eventSeq, eventId: meta.message_id, name: EVENT_NAME, timestamp: new Date().toISOString(), data: { text, ...meta } };
+  eventLog.push(e);
+  if (eventLog.length > EVENT_KEEP) eventLog.splice(0, eventLog.length - EVENT_KEEP);
+  for (const sub of subs.values()) if (kindOk(sub.kind, e)) pushEvent(sub, e);
+  saveState();
+}
+const subMeta = (id) => ({ "io.modelcontextprotocol/subscriptionId": id });
+function pushEvent(sub, e) {
+  sub.last = Date.now();
+  send({ jsonrpc: "2.0", method: "notifications/events/event", params: { ...occurrence(e, true), _meta: subMeta(sub.id) } });
+}
+/** Events after `from` (a cursor) within maxAgeMs; truncated when the cursor is older than what is kept. */
+function replay(from, maxAgeMs, kind) {
+  const seq = seqOf(from);
+  if (from == null || seq == null) return { list: [], truncated: from != null && seq == null };
+  const minTs = Number.isFinite(maxAgeMs) ? Date.now() - Math.max(0, maxAgeMs) : Date.now() - EVENT_MAX_AGE_MS;
+  const after = eventLog.filter((e) => e.seq > seq);
+  const fresh = after.filter((e) => Date.parse(e.timestamp) >= minTs && kindOk(kind, e));
+  const oldest = eventLog[0]?.seq ?? eventSeq + 1;
+  return { list: fresh, truncated: seq < oldest - 1 || fresh.length < after.filter((e) => kindOk(kind, e)).length };
+}
+const eventsError = (id, code, message, data) => send({ jsonrpc: "2.0", id, error: { code, message, ...(data ? { data } : {}) } });
+
+function onEventsRequest(msg) {
+  const p = msg.params || {};
+  if (msg.method === "events/list") return send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", events: [EVENT_TYPE] } });
+  if (p.name !== EVENT_NAME) return eventsError(msg.id, -32023, `unknown event: ${p.name}. Ask events/list.`);
+  const kind = p.arguments?.kind;
+  if (kind && !["any", "mdm", "mirc"].includes(kind)) return eventsError(msg.id, -32602, `kind must be any, mdm or mirc, not ${kind}`);
+  const maxAgeMs = Number.isFinite(p.maxAgeMs) ? p.maxAgeMs : undefined;
+  if (msg.method === "events/poll") {
+    const max = Math.max(1, Math.min(200, Number(p.maxEvents) || 50));
+    const { list: got, truncated } = replay(p.cursor ?? null, maxAgeMs, kind);
+    const page = got.slice(0, max);
+    const next = p.cursor == null ? latestCursor() : page.length ? `e${page[page.length - 1].seq}` : (seqOf(p.cursor) == null ? latestCursor() : p.cursor);
+    return send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", events: page.map((e) => occurrence(e, false)), cursor: next, truncated, hasMore: got.length > max, nextPollMs: 5000 } });
+  }
+  // events/stream: held open; everything after it carries the subscription id (= this request's id).
+  const heartbeatMs = Math.max(1000, Math.min(120_000, Number(p.heartbeatMs) || 30_000));
+  const sub = { id: msg.id, kind, heartbeatMs, last: Date.now(), timer: null };
+  const { list: back, truncated } = replay(p.cursor ?? null, maxAgeMs, kind);
+  subs.set(msg.id, sub);
+  send({ jsonrpc: "2.0", method: "notifications/events/active", params: { cursor: latestCursor(), truncated, heartbeatMs, _meta: subMeta(msg.id) } });
+  for (const e of back) pushEvent(sub, e);
+  sub.timer = setInterval(() => {
+    if (Date.now() - sub.last < heartbeatMs) return;
+    sub.last = Date.now();
+    send({ jsonrpc: "2.0", method: "notifications/events/heartbeat", params: { cursor: latestCursor(), _meta: subMeta(sub.id) } });
+  }, Math.max(1000, Math.floor(heartbeatMs / 4)));
+  sub.timer.unref?.();
+}
+function endSubscription(id, final) {
+  const sub = subs.get(id);
+  if (!sub) return;
+  clearInterval(sub.timer);
+  subs.delete(id);
+  if (final) send({ jsonrpc: "2.0", id, result: { resultType: "complete", _meta: subMeta(id) } });
+}
+
 // ---------------------------------------------------------------- stdio
+const reqVersion = (msg) => msg.params?._meta?.["io.modelcontextprotocol/protocolVersion"];
+function discoverResult() {
+  return {
+    resultType: "complete", supportedVersions: MODERN_VERSIONS,
+    capabilities: { tools: {}, extensions: { [EVENTS_EXT]: {} } },
+    instructions: INSTRUCTIONS + "\n\nThis session gets mosADD messages as MCP events: subscribe to \"" + EVENT_NAME + "\" (events/list shows it).",
+    ttlMs: 3_600_000, cacheScope: "private",
+    _meta: { "io.modelcontextprotocol/serverInfo": { name: "mosadd-channel", version: VERSION } },
+  };
+}
 function onMessage(msg) {
+  // A 2026-07-28 request: every request carries its version in _meta (no handshake). Legacy mode does not speak it.
+  const v = reqVersion(msg);
+  if (msg.method === "server/discover" || (v && msg.method !== "initialize")) {
+    if (PROTOCOL !== "dual") {
+      if (msg.id !== undefined) send({ jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: `method not found: ${msg.method}` } });
+      return;
+    }
+    if (v && !MODERN_VERSIONS.includes(v)) {
+      if (msg.id !== undefined) send({ jsonrpc: "2.0", id: msg.id, error: { code: -32022, message: `unsupported protocol version ${v}`, data: { supported: MODERN_VERSIONS, requested: v } } });
+      return;
+    }
+    if (era !== "legacy") era = "modern";
+    if (era === "modern") start();
+    if (msg.method === "server/discover") return send({ jsonrpc: "2.0", id: msg.id, result: discoverResult() });
+    if (msg.method === "events/list" || msg.method === "events/stream" || msg.method === "events/poll") return onEventsRequest(msg);
+    if (msg.method === "tools/list") return send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", tools: TOOLS, ttlMs: 300_000, cacheScope: "private" } });
+    if (msg.method === "tools/call") {
+      const { name, arguments: args = {} } = msg.params || {};
+      callTool(name, args)
+        .then((text) => send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", content: [{ type: "text", text }] } }))
+        .catch((e) => send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", isError: true, content: [{ type: "text", text: String(e.message || e) }] } }));
+      return;
+    }
+    if (msg.method === "ping") return send({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete" } });
+    if (msg.id !== undefined) send({ jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: `method not found: ${msg.method}` } });
+    return;
+  }
+  if (msg.method === "notifications/cancelled") { endSubscription(msg.params?.requestId, false); return; }
   if (msg.method === "initialize") {
+    era = "legacy";
     const experimental = { "claude/channel": {} };
     // Only a channel that authenticates its approvers may relay tool approvals (channels-reference: permission relay).
     if (APPROVERS.size) experimental["claude/channel/permission"] = {};
+    const asked = msg.params?.protocolVersion;
     return send({ jsonrpc: "2.0", id: msg.id, result: {
-      protocolVersion: msg.params?.protocolVersion || "2025-06-18",
+      protocolVersion: LEGACY_VERSIONS.includes(asked) ? asked : LEGACY_VERSIONS[0],
       capabilities: { tools: {}, experimental },
       serverInfo: { name: "mosadd-channel", version: VERSION },
       instructions: INSTRUCTIONS,
