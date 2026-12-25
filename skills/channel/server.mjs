@@ -582,8 +582,11 @@ const EVENT_TYPE = {
       text: { type: "string" }, chat_id: { type: "string", description: "Pass back to the reply tool unchanged." }, kind: { type: "string", enum: ["mdm", "mirc"] },
       from: { type: "string" }, from_id: { type: "string" }, from_m0id: { type: "string" }, channel: { type: "string" },
       message_id: { type: "string" }, ts: { type: "string" }, stale: { type: "string" },
+      message_type: { type: "string", description: "Set by the hub gateway's events; this channel leaves it out." },
     },
-    required: ["text", "chat_id", "kind", "message_id"],
+    // The fields both providers of message.new give (this channel and the hub gateway); the rest is optional there:
+    // the gateway's event log has ids only (mDM is end-to-end encrypted), so the agent reads the text with mDM_list.
+    required: ["kind", "message_id", "chat_id", "ts"],
   },
 };
 const latestCursor = () => (eventSeq ? `e${eventSeq}` : null);
