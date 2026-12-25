@@ -6,6 +6,36 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-25 — Web
+
+**Hanging up while a call connects really ends it, both drawers open from the right, and menus use plain words.**
+
+- Hanging up while a call is still connecting now ends it right away and turns your microphone off, and there is an END button while it connects.
+- Both side drawers now open from the right edge, on phones and on computers.
+- Menus use plain words: “Agent status”, “Agent is online”, “Read agent messages aloud”, “Mute this contact”.
+- In a one-to-one chat, push-to-talk lets one person talk at a time again, and in the browser on Windows pressing the key pauses a voice message that is playing. A channel invitation shows up even while a conversation is open, and after a call between two people the app no longer sends its recording to our server.
+- A mail draft opened from Drafts keeps its hidden (BCC) recipients, and Delete, Spam and Restore in a mail's menu work like the toolbar, with Undo after Delete. The “Can't reach mosADD” bar no longer flickers or stays up over a working app.
+
+Released 13:20 UTC · `f3d459d99` · https://mosadd.com/changelog#2026-12-25-1320
+
+## 2026-12-25 — Server
+
+**Our server no longer accepts recordings of 1:1 calls.**
+
+- When a recorded 1:1 call ended, the app sent the recording to our server to turn it into text. The call itself was end-to-end encrypted, but that copy wasn't. Our server now refuses it, so it's never turned into text or saved there.
+- The app still tries to send it until its next update, which stops that too. Voice notes and push-to-talk work as before.
+
+Released 09:04 UTC · `d4d66719a` · https://mosadd.com/changelog#2026-12-25-0904
+
+## 2026-12-25 — Server
+
+**Behind the scenes: our server can now confirm top-ups, while topping up stays closed.**
+
+- The part of our server that confirms a top-up payment is now in place. Topping up itself stays closed, so nothing changes for you yet.
+- When topping up opens, the payment page will bring you back to Billing in the app.
+
+Released 06:24 UTC · `d7d044317` · https://mosadd.com/changelog#2026-12-25-0624
+
 ## 2026-12-25 — Web · Server
 
 **Faster push-to-talk on Windows, channel invitations that show up on their own, and a notification question your browser actually shows.**
