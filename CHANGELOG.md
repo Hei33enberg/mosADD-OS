@@ -6,6 +6,18 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-26 — Web
+
+**Truthful words about recording and encryption, invitations to private channels for everyone, and no false “identity missing” warning.**
+
+- Settings and help now describe recording, voice-to-text and call encryption the way the app works: calls are not turned into text, and a one-to-one call is end-to-end encrypted once both devices agree on a key, as the badge during the call shows.
+- Opening voice no longer flashes a false “identity missing” warning while your account is still loading, and opening a push-to-talk notification plays the recording much sooner.
+- People can now be invited to private encrypted channels even if they have never created a channel themselves.
+- When you call someone who doesn't pick up, your history says “No answer” right away instead of “Missed”, and the desktop app tells you about messages that arrived while your computer was asleep or offline.
+- The device notice at the bottom no longer covers the message box, double-clicking a message with the mouse selects a word instead of starting a reply, and the download buttons on the changelog page work again.
+
+`7144e4845` · https://mosadd.com/changelog#2026-12-26
+
 ## 2026-12-25 — Web
 
 **Chats open without a false “No messages yet”, mail drafts keep their files, and limits are explained in plain words.**
@@ -15,7 +27,7 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 - The full card swipe, including Pin, works for everyone, and so do robots, choosing your sender address in mail and keeping device data for 90 days. When mail, call minutes or memory hit a limit, the app says plainly what happened instead of offering a plan.
 - The memory section is called M0M. The website shows the right .m0s.app addresses, says that a server from us is not available yet, and the download page shows the SHA-256 checksum of the Android app.
 
-Released 17:00 UTC · `c5a0f33c4` · https://mosadd.com/changelog#2026-12-25-1700
+Released 18:07 UTC · `c5a0f33c4` · https://mosadd.com/changelog#2026-12-25-1807
 
 ## 2026-12-25 — Web
 
