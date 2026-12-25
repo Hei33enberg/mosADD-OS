@@ -151,7 +151,7 @@ async function mp0st_send(
 ): Promise<{ message_id: string; status: string; is_internal: boolean }> {
   readSupabaseEnv();
   if (!input.body_text && !input.body_html) {
-    throw new Error("mp0st_send requires at least one of body_text or body_html.");
+    throw new Error("mAYL_send requires at least one of body_text or body_html.");
   }
   ctx.log("debug", "mp0st_send invoking mp0st-send", { to: input.to });
   // mp0st-send returns { ok, email_id, status, is_internal } — remap email_id to the
