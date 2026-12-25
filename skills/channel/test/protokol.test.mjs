@@ -52,7 +52,7 @@ function spawnServer(hub, dir, env = {}) {
 const dm = (id, from = ALICE, text = `text ${id}`) => ["message.received", { message_id: id, thread_id: `dm:${from}:me`, from_identity_id: from, text }];
 async function openStream(s, hub, params = {}) {
   const rid = 900 + Math.floor(Math.random() * 99);
-  s.send({ jsonrpc: "2.0", id: rid, method: "events/stream", params: { name: "mosadd.message", cursor: null, ...params, _meta: META() } });
+  s.send({ jsonrpc: "2.0", id: rid, method: "events/stream", params: { name: "message.new", cursor: null, ...params, _meta: META() } });
   const active = await s.waitFor(() => s.out.find((m) => m.method === "notifications/events/active" && m.params?._meta?.[SUB] === rid));
   assert.ok(active, `no notifications/events/active\n${s.stderr()}`);
   assert.ok(await s.waitFor(() => hub.openStreams() >= 1), `hub stream not open\n${s.stderr()}`);
@@ -89,7 +89,7 @@ test("dual discover: 2026-07-28 with the events extension; an unknown revision g
   assert.equal(bad.error.code, -32022);
   assert.deepEqual(bad.error.data.supported, ["2026-07-28"]);
   const l = await s.modern("events/list");
-  assert.equal(l.result.events[0].name, "mosadd.message");
+  assert.equal(l.result.events[0].name, "message.new");
   assert.deepEqual(l.result.events[0].delivery, ["push", "poll"]);
   const tl = await s.modern("tools/list");
   assert.equal(tl.result.resultType, "complete");
@@ -134,7 +134,7 @@ test("dual cancel: notifications/cancelled ends the stream, nothing more is push
   assert.ok(await s.waitFor(() => hub.acks.includes("c-2"), 3000), "message after cancel not taken from the hub");
   await sleep(200);
   assert.equal(s.events().length, 1, "event pushed after cancel");
-  const p = await s.modern("events/poll", { name: "mosadd.message", cursor: s.events()[0].params.cursor });
+  const p = await s.modern("events/poll", { name: "message.new", cursor: s.events()[0].params.cursor });
   assert.deepEqual(p.result.events.map((e) => e.eventId), ["c-2"], "poll after cancel must still return what came in");
   await s.kill(); await hub.close();
 });
