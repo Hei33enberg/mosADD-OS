@@ -6,6 +6,27 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-25 — Web · Server
+
+**Faster push-to-talk on Windows, channel invitations that show up on their own, and a notification question your browser actually shows.**
+
+- Push-to-talk recording starts when you press, without waiting for the server. On Windows computers it no longer waits for the speakers to wake up either, so less of your first word gets lost.
+- On Windows computers, sound playing from your speakers may be heard in a push-to-talk recording. With headphones it isn't.
+- When someone invites you to a channel, the invitation now shows up on its own, without refreshing the page. New mail in a contact's mail tab does too.
+- Chat and contact panels opened from an invitation card now show the right person. The mTXT tab no longer says “No messages yet” above a conversation that so far has only voice messages.
+- On iPhone and in Firefox, the question about allowing notifications now appears when you tap, so the browser actually shows it. A device that was never really asked gets the question once more.
+
+Released 04:32 UTC · `e3ce708d5` · https://mosadd.com/changelog#2026-12-25-0432
+
+## 2026-12-25 — Server
+
+**Message notifications now wait up to a day for a phone or browser that was offline.**
+
+- In the browser and on iPhone, a notification for a message, mail or channel post used to expire after one minute if your device had no connection. It now waits up to a day and arrives when you're back online. Several missed messages still show as one notification.
+- Calls and push-to-talk wake-ups still expire after one minute, so you're never rung for a call that's already over.
+
+Released 03:15 UTC · `ea90e616c` · https://mosadd.com/changelog#2026-12-25-0315
+
 ## 2026-12-25 — Web
 
 **Push-to-talk records from the moment you press, and “Tap to accept” accepts.**
