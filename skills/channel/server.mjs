@@ -33,7 +33,7 @@
  *                        server/discover gets "method not found" and falls back, so Claude Code keeps registering this
  *                        server as a channel (a channel that negotiates 2026-07-28 is not registered — Claude Code docs).
  *                        dual: also answers 2026-07-28 clients (server/discover, per-request _meta) and offers the MCP
- *                        Events extension (io.modelcontextprotocol/events): event "mosadd.message", push (events/stream)
+ *                        Events extension (io.modelcontextprotocol/events): event "message.new", push (events/stream)
  *                        and poll (events/poll), with a cursor that survives a restart. Old clients that send initialize
  *                        still get the channel. A 2026-07-28 client gets events instead of channel notifications.
  *
@@ -67,7 +67,7 @@ const PROTOCOL = (process.env.MOSADD_PROTOCOL || "legacy").trim().toLowerCase() 
 const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN_VERSIONS = ["2026-07-28"];
 const EVENTS_EXT = "io.modelcontextprotocol/events";
-const EVENT_NAME = "mosadd.message";
+const EVENT_NAME = "message.new";
 const EVENT_KEEP = 500; // occurrences kept for replay (state file), newest last
 const EVENT_MAX_AGE_MS = 24 * 3600_000;
 
