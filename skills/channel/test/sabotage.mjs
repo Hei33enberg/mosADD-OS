@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = readFileSync(join(HERE, "..", "server.mjs"), "utf8").split("\r\n").join("\n");
 const TEST = join(HERE, "channel.test.mjs");
+const testFile = (c) => (c.file ? join(HERE, c.file) : TEST);
 
 const CASES = [
   { id: "S1", what: "reconnect without Last-Event-ID, from now", test: "sleeping agent",
@@ -33,6 +34,21 @@ const CASES = [
     from: "    log(`dropped (${why})", to: "    void (`dropped (${why})" },
   { id: "S10", what: "no silence watchdog: a dead stream hangs forever", test: "silent stream",
     from: "    reader.cancel().catch(() => {});\n  }, Math.min(5000, SILENCE_MS / 2));", to: "  }, Math.min(5000, SILENCE_MS / 2));" },
+  // protokol.test.mjs — both MCP eras and the Events extension
+  { id: "S12", what: "legacy mode answers server/discover (Claude Code would drop it as a channel)", test: "legacy handshake", file: "protokol.test.mjs",
+    from: 'if (PROTOCOL !== "dual") {', to: 'if (false) {' },
+  { id: "S13", what: "initialize echoes any revision, also 2026-07-28", test: "legacy handshake", file: "protokol.test.mjs",
+    from: "protocolVersion: LEGACY_VERSIONS.includes(asked) ? asked : LEGACY_VERSIONS[0],", to: 'protocolVersion: asked || "2025-06-18",' },
+  { id: "S14", what: "unknown revision served instead of -32022", test: "dual discover", file: "protokol.test.mjs",
+    from: "if (v && !MODERN_VERSIONS.includes(v)) {", to: "if (false) {" },
+  { id: "S15", what: "no replay after a kept cursor", test: "dual restart", file: "protokol.test.mjs",
+    from: "  for (const e of back) pushEvent(sub, e);", to: "" },
+  { id: "S16", what: "notifications/cancelled ignored", test: "dual cancel", file: "protokol.test.mjs",
+    from: 'if (msg.method === "notifications/cancelled") { endSubscription(msg.params?.requestId, false); return; }', to: 'if (msg.method === "notifications/cancelled") return;' },
+  { id: "S17", what: "a 2026-07-28 client gets channel notifications instead of events", test: "dual push", file: "protokol.test.mjs",
+    from: 'if (era === "modern") emitEvent(m.text || "(empty message)", meta);\n  else notifyClaude', to: 'notifyClaude' },
+  { id: "S18", what: "dual mode drops the channel for an old client", test: "dual with an old client", file: "protokol.test.mjs",
+    from: 'if (msg.method === "notifications/initialized") { start(); return; }', to: 'if (msg.method === "notifications/initialized") { if (PROTOCOL !== "dual") start(); return; }' },
 ];
 
 const dir = mkdtempSync(join(tmpdir(), "mosadd-sab-"));
@@ -46,7 +62,7 @@ for (const c of CASES) {
   if (!code) continue;
   const copy = join(dir, `server-${c.id}.mjs`);
   writeFileSync(copy, code);
-  const r = spawnSync(process.execPath, ["--test", "--test-name-pattern", c.test, TEST], { env: { ...process.env, CHANNEL_SERVER: copy }, encoding: "utf8", timeout: 120_000 });
+  const r = spawnSync(process.execPath, ["--test", "--test-name-pattern", c.test, testFile(c)], { env: { ...process.env, CHANNEL_SERVER: copy }, encoding: "utf8", timeout: 120_000 });
   const red = r.status !== 0;
   console.log(`${c.id} ${red ? "✓ RED" : "✗ still green"} — ${c.what} (test: ${c.test})`);
   if (!red) failed++;
