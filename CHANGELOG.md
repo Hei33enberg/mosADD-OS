@@ -6,6 +6,40 @@ Live page: https://mosadd.com/changelog · JSON: https://mosadd.com/changelog.js
 
 <!-- Generated from apps/web/src/data/changelog.ts by scripts/changelog-lustra.mjs. Do not edit by hand. -->
 
+## 2026-12-25 — Web
+
+**Push-to-talk records from the moment you press, and “Tap to accept” accepts.**
+
+- Push-to-talk starts recording when you press the key, without waiting for our server's answer, so less of your first word gets lost. How much depends on your device: in our tests on a Windows laptop it was about a tenth of a second plugged in, and about half a second on battery.
+- “Tap to accept” on an invitation card now accepts the invitation and opens the conversation. Before, it only opened a window, and your reply wouldn't send.
+- An incoming call shows the caller's name, if they've set one, instead of their email address.
+- An email that's still waiting to go out now says so, instead of “mAYL sent”. If it can't be delivered, the app tells you why in plain words.
+- A voice message waiting for a connection survives closing the app and stays encrypted on your device until it's sent. Signing out without a connection now ends the session on that device.
+
+Released 01:47 UTC · `f8dd5c86b` · https://mosadd.com/changelog#2026-12-25-0147
+
+## 2026-12-25 — Server
+
+**Calls, declines and “typing…” signals get through from the browser.**
+
+- When you call someone from the browser, the ring signal now reaches their open mosADD directly. Since 24 October the browser had been blocked from sending it, because our server didn't give it permission, so only a push notification could announce the call.
+- Declining a call in the browser now sends its signal to the caller, and so does the “typing…” line on a conversation's card.
+- When someone talks to you with push-to-talk, the live signal reaches your open mosADD even if that conversation is closed.
+
+Released 01:04 UTC · `0bc84a493` · https://mosadd.com/changelog#2026-12-25-0104
+
+## 2026-12-24 — Server
+
+**Family servers: calls that connect directly, recordings that survive a lost connection, and far fewer places your server connects to.**
+
+- Voice and video calls on your family server now use the direct route whenever your network allows it, and the caller hears the other person after they answer. If you sign in with your fingerprint, calls run over the regular encrypted connection, not end-to-end, and the call screen says so.
+- If a call between two people is recorded, its audio is not sent to your family server.
+- A voice message waiting for a connection survives closing the app. It stays encrypted on your device until it's sent, and it's sent once.
+- Apart from its own updates, your server now reaches the internet only for its certificate, notifications, mail, calls and, if you turn them on, error reports. If it can't send mail to the outside world, its mail check now says so and tells you what to set.
+- Your family server installs this security update on its own within about 7 hours, even if you chose to be asked before new features. The app is unavailable for a short time while it installs. If the new version can't send a test message on your server, the server goes back to the previous version by itself.
+
+Released 18:59 UTC · `a26bc018e` · https://mosadd.com/changelog#2026-12-24-1859
+
 ## 2026-12-24 — Web · Apps
 
 **The website and the apps: 1 fix.**
