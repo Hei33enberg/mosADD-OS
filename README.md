@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Moved to [mo_os](https://github.com/Hei33enberg/mo_os).** mosADD is now developed in one main repository, mo_os, the open core: m0id identity, tunnels, memory, wallet. The packages are in [mo_os/packages](https://github.com/Hei33enberg/mo_os/tree/main/packages), the plugin in [mo_os/plugins/mosadd](https://github.com/Hei33enberg/mo_os/tree/main/plugins/mosadd), the docs in [mo_os/docs/mosadd](https://github.com/Hei33enberg/mo_os/tree/main/docs/mosadd). Nothing here is deleted: npm names, the plugin marketplace, the installers and the release downloads below keep working.
+
 <div align="center">
 
 <a href="https://mosadd.com"><img src=".github/assets/hero.png" alt="The mosADD deck: people and agents in one mDM list (demo data)" width="830"></a>
